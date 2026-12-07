@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PHENOMOS-Bench v0.1</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --subtle: #fafafa;
+    --subtle-2: #f4f4f5;
+    --border: #eaeaea;
+    --border-strong: #d4d4d8;
+    --ink: #111111;
+    --ink-2: #3f3f46;
+    --muted: #71717a;
+    --accent: #c4623d;        /* Anthropic warm terracotta */
+    --accent-soft: #fdf4f0;
+    --serif: "Iowan Old Style", "Georgia", "Palatino Linotype", "Songti SC", "Noto Serif SC", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif;
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Minimal Topbar */
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1080px; margin: 0 auto; padding: 16px 28px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .brand {
+    display: flex; align-items: baseline; gap: 10px;
+    font-family: var(--serif); font-size: 19px; font-weight: 600;
+    letter-spacing: -0.01em; color: var(--ink); text-decoration: none;
+  }
+  .ver {
+    font-family: var(--mono); font-size: 11px; font-weight: 500;
+    color: var(--muted); padding: 1px 7px; border-radius: 999px;
+    border: 1px solid var(--border);
+  }
+  .nav { display: flex; align-items: center; gap: 26px; font-size: 13.5px; }
+  .nav a { color: var(--muted); text-decoration: none; font-weight: 500; transition: color .15s; }
+  .nav a:hover { color: var(--ink); }
+  .lang-btn {
+    background: var(--bg); color: var(--ink-2);
+    border: 1px solid var(--border-strong); border-radius: 999px;
+    padding: 4px 12px; font-size: 12px; font-weight: 500; cursor: pointer;
+    transition: all .15s;
+  }
+  .lang-btn:hover { border-color: var(--ink); color: var(--ink); }
+
+  /* Container */
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px 96px; }
+
+  /* Compact Editorial Hero — Immediate Above-the-Fold Narrative */
+  .hero {
+    padding: 34px 0 22px;
+  }
+  .hero-row {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 24px; flex-wrap: wrap;
+  }
+  .hero-kicker {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--accent); font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .hero h1 {
+    margin: 0;
+    font-family: var(--serif); font-weight: 500;
+    font-size: clamp(26px, 3.1vw, 36px); line-height: 1.2;
+    letter-spacing: -0.02em; color: var(--ink);
+    text-wrap: balance;
+  }
+  .hero-sub {
+    margin: 8px 0 0; font-size: 14.5px; color: var(--muted); max-width: 720px; line-height: 1.6;
+  }
+  .hero-chips {
+    display: flex; gap: 18px; flex-wrap: wrap;
+    font-family: var(--mono); font-size: 12px; color: var(--muted);
+    padding-bottom: 2px;
+  }
+  .hero-chips strong { color: var(--ink); font-weight: 650; }
+
+  /* Centerpiece Visual Stage (Pure White, Above the Fold) */
+  .stage {
+    border: 1px solid var(--border); border-radius: 16px;
+    background: var(--bg); padding: 24px 28px 22px;
+  }
+  .stage-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap; margin-bottom: 18px;
+    padding-bottom: 14px; border-bottom: 1px solid #f2f2f3;
+  }
+  .stage-title { font-size: 15px; font-weight: 650; color: var(--ink); }
+  .stage-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+  .stage-foot {
+    margin-top: 14px; padding-top: 14px; border-top: 1px solid #f2f2f3;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--ink-2);
+  }
+  .stage-foot strong { color: var(--ink); }
+
+  /* Sections */
+  section { padding-top: 56px; }
+  .sec-head {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 16px; margin-bottom: 24px; flex-wrap: wrap;
+  }
+  .sec-head h2 {
+    margin: 0; font-family: var(--serif); font-size: 26px; font-weight: 500;
+    letter-spacing: -0.015em; color: var(--ink);
+  }
+  .sec-head p { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
+
+  /* Segmented Pills (AA style) */
+  .pills {
+    display: inline-flex; gap: 4px; padding: 3px;
+    background: var(--subtle-2); border-radius: 999px;
+  }
+  .pill-btn {
+    border: none; background: transparent; color: var(--muted);
+    font-size: 12.5px; font-weight: 600; padding: 6px 14px; border-radius: 999px;
+    cursor: pointer; transition: all .15s;
+  }
+  .pill-btn:hover { color: var(--ink); }
+  .pill-btn.active {
+    background: var(--bg); color: var(--ink);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  }
+
+  /* AA-style Horizontal Hero Chart */
+  .chart-frame {
+    border: 1px solid var(--border); border-radius: 14px;
+    padding: 26px 28px 22px; background: var(--bg);
+  }
+  .hbar-row {
+    display: grid; grid-template-columns: 220px 1fr 110px;
+    align-items: center; gap: 18px; padding: 12px 0;
+    border-bottom: 1px solid #f2f2f3;
+  }
+  .hbar-row:last-child { border-bottom: none; }
+  .hbar-name { font-weight: 600; font-size: 14px; color: var(--ink); }
+  .hbar-sub { font-size: 11.5px; color: var(--muted); font-family: var(--mono); }
+  .hbar-track {
+    position: relative; height: 22px; background: var(--subtle);
+    border-radius: 6px; overflow: visible;
+  }
+  .hbar-fill {
+    height: 100%; border-radius: 6px; transition: width .35s cubic-bezier(.2,.8,.2,1);
+  }
+  .hbar-ci {
+    position: absolute; top: 5px; height: 12px;
+    border-left: 1.5px solid rgba(17,17,17,0.55);
+    border-right: 1.5px solid rgba(17,17,17,0.55);
+    pointer-events: none;
+  }
+  .hbar-ci::after {
+    content: ""; position: absolute; left: 0; right: 0; top: 50%;
+    border-top: 1px solid rgba(17,17,17,0.45);
+  }
+  .hbar-val {
+    text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums;
+  }
+  .hbar-num { font-size: 16px; font-weight: 700; color: var(--ink); }
+  .hbar-ci-txt { display: block; font-size: 10.5px; color: var(--muted); }
+
+  /* Minimal Table (No heavy shadows) */
+  .table-wrap {
+    overflow-x: auto; border: 1px solid var(--border); border-radius: 14px;
+    background: var(--bg);
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+  th, td { padding: 15px 16px; text-align: left; border-bottom: 1px solid var(--border); }
+  th {
+    background: var(--subtle); font-size: 11.5px; font-weight: 600; color: var(--muted);
+    letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap;
+  }
+  th.sortable { cursor: pointer; user-select: none; }
+  th.sortable:hover, th.sorted { color: var(--ink); }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: var(--subtle); }
+
+  .rank-txt { font-family: var(--mono); font-size: 12.5px; color: var(--muted); font-weight: 600; }
+  .swatch { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 10px; vertical-align: middle; }
+  .m-name { font-weight: 600; color: var(--ink); }
+  .m-sub { display: block; font-size: 11.5px; color: var(--muted); font-family: var(--mono); margin-left: 18px; }
+
+  .sc-main { font-weight: 650; color: var(--ink); font-family: var(--mono); font-size: 14px; }
+  .sc-ov { font-weight: 700; color: var(--ink); font-family: var(--mono); font-size: 15.5px; }
+  .sc-ci { display: block; font-size: 11px; color: var(--muted); font-family: var(--mono); margin-top: 2px; }
+  .acc-note { font-size: 11px; color: var(--muted); font-family: var(--mono); margin-left: 4px; }
+
+  /* Heatmap */
+  .heat {
+    text-align: center; font-family: var(--mono); font-size: 12px; font-weight: 600;
+    padding: 7px 5px; border-radius: 6px; display: block; text-decoration: none;
+    transition: transform .12s;
+  }
+  .heat:hover { transform: scale(1.06); }
+
+  /* Editorial Note (quiet left accent border, no colored box) */
+  .editorial-note {
+    margin-top: 22px; padding: 2px 0 2px 18px;
+    border-left: 2px solid var(--accent);
+    font-size: 14px; color: var(--ink-2); max-width: 820px;
+  }
+  .editorial-note strong { color: var(--ink); }
+
+  /* Methodology 4-col */
+  .method-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+    padding-top: 4px;
+  }
+  .method-item {
+    border-top: 1px solid var(--ink); padding-top: 14px;
+  }
+  .method-top {
+    display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px;
+  }
+  .method-top h3 { margin: 0; font-size: 15px; font-weight: 650; color: var(--ink); }
+  .method-top span { font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+  .formula {
+    font-family: var(--mono); font-size: 12px; color: var(--accent);
+    margin: 6px 0 8px;
+  }
+  .method-item p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .method-worlds {
+    margin-top: 12px; padding-top: 10px; border-top: 1px solid #f2f2f3;
+    font-family: var(--mono); font-size: 11.5px; line-height: 1.8; color: var(--border-strong);
+  }
+  .method-worlds a {
+    color: var(--muted); text-decoration: none; transition: color .15s;
+  }
+  .method-worlds a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+
+  /* Quiet Light Code Block */
+  .code-wrap { position: relative; margin-top: 28px; }
+  .copy-btn {
+    position: absolute; top: 12px; right: 12px;
+    background: var(--bg); color: var(--ink-2);
+    border: 1px solid var(--border-strong); border-radius: 7px;
+    padding: 4px 10px; font-size: 11.5px; font-weight: 500; cursor: pointer;
+  }
+  .copy-btn:hover { border-color: var(--ink); color: var(--ink); }
+  pre {
+    margin: 0; padding: 20px 22px;
+    background: var(--subtle); color: var(--ink);
+    border: 1px solid var(--border); border-radius: 12px;
+    overflow-x: auto; font-family: var(--mono); font-size: 12.5px; line-height: 1.7;
+  }
+
+  footer {
+    margin-top: 64px; padding-top: 22px; border-top: 1px solid var(--border);
+    font-size: 12.5px; color: var(--muted);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  }
+
+  @media (max-width: 860px) {
+    .hbar-row { grid-template-columns: 150px 1fr 86px; gap: 12px; }
+    .method-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .method-grid { grid-template-columns: 1fr; }
+    .nav a { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#">
+      <span>PHENOMOS-Bench</span>
+      <span class="ver" id="ver-badge">v0.1</span>
+    </a>
+    <nav class="nav">
+      <a href="#overview" data-i18n="nav_over">总览</a>
+      <a href="#leaderboard" data-i18n="nav_board">排行榜</a>
+      <a href="#profile" data-i18n="nav_prof">分项对比</a>
+      <a href="#methodology" data-i18n="nav_meth">规则与复现</a>
+      <button class="lang-btn" id="lang-toggle">EN</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- Compact Hero + Immediate Centerpiece Visual -->
+  <div class="hero" id="overview">
+    <div class="hero-kicker" data-i18n="kicker">Programmable Physical-Chemistry Worlds · Tool-Free Evaluation</div>
+    <div class="hero-row">
+      <div>
+        <h1 data-i18n="hero_title">PHENOMOS-Bench：自主科学发现评测基准</h1>
+        <p class="hero-sub" data-i18n="hero_desc">在完全隔离、规律已知的可编程化学实验室中，评估大模型通过自主实验完成机制辨别、前提纠偏、工艺优化与未观测预测的能力（统一归零至 [0, 1]）。</p>
+      </div>
+      <div class="hero-chips" id="hero-meta"></div>
+    </div>
+  </div>
+
+  <!-- Centerpiece Benchmark Visual (Above the Fold) -->
+  <div class="stage">
+    <div class="stage-head">
+      <div>
+        <div class="stage-title" data-i18n="sec_over_t">核心得分总览</div>
+        <div class="stage-sub" data-i18n="sec_over_s">标准 conversation 协议 · 84 单元 · 种子 11 / 23 / 47 · 附 95% 置信区间</div>
+      </div>
+      <div class="pills" id="metric-pills">
+        <button class="pill-btn active" data-metric="overall">Overall</button>
+        <button class="pill-btn" data-metric="discriminate">Discriminate</button>
+        <button class="pill-btn" data-metric="premise">Premise</button>
+        <button class="pill-btn" data-metric="optimize">Optimize</button>
+        <button class="pill-btn" data-metric="forecast">Forecast</button>
+      </div>
+    </div>
+    <div id="hero-vchart"></div>
+    <div class="stage-foot" id="ablation-note"></div>
+  </div>
+
+  <!-- Section 2: Leaderboard Table -->
+  <section id="leaderboard">
+    <div class="sec-head">
+      <div>
+        <h2 data-i18n="sec_board_t">完整评测榜单</h2>
+        <p data-i18n="sec_board_s">种子 11 / 23 / 47 · 点击表头排序 · 含 Token 与缓存命中实测参考</p>
+      </div>
+      <div class="pills" id="board-tabs">
+        <button class="pill-btn active" data-tab="standard" data-i18n="tab_std">标准四套件 (84)</button>
+        <button class="pill-btn" data-tab="pilot" data-i18n="tab_pilot">长流程 Pilot (6)</button>
+        <button class="pill-btn" data-tab="heatmap" data-i18n="tab_heat">18 世界矩阵</button>
+      </div>
+    </div>
+    <div class="table-wrap" id="board-container"></div>
+  </section>
+
+  <!-- Section 3: Grouped Suite Comparison -->
+  <section id="profile">
+    <div class="sec-head">
+      <div>
+        <h2 data-i18n="sec_prof_t">四套件能力剖面</h2>
+        <p data-i18n="sec_prof_s">同一标尺 [0, 1] 下的横向结构对比</p>
+      </div>
+    </div>
+    <div class="chart-frame">
+      <div id="suite-chart"></div>
+      <div id="chart-legend" style="display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin-top:12px;font-size:12.5px;color:var(--ink-2)"></div>
+    </div>
+  </section>
+
+  <!-- Section 4: Methodology & Quickstart -->
+  <section id="methodology">
+    <div class="sec-head">
+      <div>
+        <h2 data-i18n="sec_meth_t">计分规则、统计说明与复现</h2>
+        <p data-i18n="sec_meth_s">所有主指标统一以 0 代表无信息 / 盲猜 / 盲从基线，以 1 代表完美表现</p>
+      </div>
+    </div>
+    <div class="method-grid" id="method-grid"></div>
+    <div class="editorial-note" id="audit-note" style="margin-top:28px"></div>
+    <div class="code-wrap">
+      <button class="copy-btn" id="copy-cli">Copy</button>
+      <pre id="cli-code">export PYTHONPATH=.
+# 查看 84 单元设计清单（&lt; 1 秒）
+uv run --no-sync python -m benchmark manifest
+
+# 使用任意 OpenAI 兼容接口运行标准 conversation 基准
+uv run --no-sync python -m benchmark run runs/my-model \
+  --provider openai_compatible --base-url https://api.example.com/v1 \
+  --key-env OPENAI_API_KEY --model my-model-id --workers 4
+
+# 输出 Markdown 榜单与 JSON 明细
+uv run --no-sync python -m benchmark score MyModel=runs/my-model --json runs/my-model/scores.json</pre>
+    </div>
+  </section>
+
+  <footer>
+    <span>PHENOMOS-Bench v0.1</span>
+    <span id="gen-time"></span>
+  </footer>
+</main>
+
+<script src="data.js"></script>
+<script>
+const DATA = window.BENCHMARK_DATA;
+
+// Restrained, editorial Anthropic / AA palette
+const PALETTE = {
+  "gpt-6.2-astra": "#1f2937",
+  "gpt-6.2-sol": "#475569",
+  "gpt-6-astra": "#7c8ea6",
+  "deepseek-flash-think": "#c4623d",
+  "deepseek-flash-nothink": "#d9a087",
+};
+function colorOf(m) { return PALETTE[m.id] || m.color; }
+
+let LANG = "zh";
+let ACTIVE_METRIC = "overall";
+let CURRENT_TAB = "standard";
+let SORT_KEY = "overall";
+let SORT_DIR = -1;
+
+const I18N = {
+  zh: {
+    nav_over: "总览", nav_board: "排行榜", nav_tasks: "任务与轨迹", nav_prof: "分项对比", nav_meth: "规则与复现",
+    kicker: "Programmable Physical-Chemistry Worlds · Tool-Free Evaluation",
+    hero_title: "PHENOMOS-Bench：自主科学发现评测基准",
+    hero_desc: "在完全隔离、规律已知的可编程化学实验室中，评估大模型通过自主实验完成机制辨别、前提纠偏、工艺优化与未观测预测的能力（统一归零至 [0, 1]）。",
+    sec_over_t: "核心得分总览",
+    sec_over_s: "标准 conversation 协议 · 84 单元 · 种子 11 / 23 / 47 · 附 95% 置信区间",
+    side_title: "四维能力包络 (0.0 → 1.0)",
+    sec_board_t: "完整评测榜单",
+    sec_board_s: "种子 11 / 23 / 47 · 点击表头排序 · 切换至「18 世界矩阵」或「Pilot」可点开任意任务详述与轨迹",
+    tab_std: "标准四套件 (84)", tab_pilot: "长流程 Pilot (6)", tab_heat: "18 世界矩阵",
+    sec_prof_t: "四套件能力剖面",
+    sec_prof_s: "同一标尺 [0, 1] 下的横向结构对比",
+    sec_tasks_t: "任务详述与代表性轨迹",
+    sec_tasks_s: "点击任意任务在新标签页打开，查看公开实验台声明、逐单元表现与真实实验推理轨迹",
+    sec_meth_t: "计分规则、统计说明与复现",
+    sec_meth_s: "所有主指标统一以 0 代表无信息 / 盲猜 / 盲从基线，以 1 代表完美表现",
+    m1: "标准评测单元", m2: "有效分数跨度", m3: "未缓存输入 / 模型", m4: "Prompt 缓存命中率",
+  },
+  en: {
+    nav_over: "Overview", nav_board: "Leaderboard", nav_tasks: "Tasks & Traces", nav_prof: "Profile", nav_meth: "Methodology",
+    kicker: "Programmable Physical-Chemistry Worlds · Tool-Free Evaluation",
+    hero_title: "PHENOMOS-Bench: Autonomous Discovery Benchmark",
+    hero_desc: "Evaluating tool-free models inside isolated, programmable physical-chemistry laboratories across discrimination, premise correction, optimization, and forecasting (calibrated to [0, 1]).",
+    sec_over_t: "Benchmark Overview",
+    sec_over_s: "Standard conversation protocol · 84 units · seeds 11 / 23 / 47 · 95% confidence intervals",
+    side_title: "4-Suite Envelope (0.0 → 1.0)",
+    sec_board_t: "Full Leaderboard",
+    sec_board_s: "Seeds 11 / 23 / 47 · click headers to sort · switch to 18-World Matrix or Pilot to open task specs & traces",
+    tab_std: "Standard (84)", tab_pilot: "Process Pilot (6)", tab_heat: "18-World Matrix",
+    sec_prof_t: "Capability Profile",
+    sec_prof_s: "Side-by-side comparison across all four suites on the shared [0, 1] scale",
+    sec_tasks_t: "Task Specifications & Representative Trajectories",
+    sec_tasks_s: "Click any task to open in a new tab with its public laboratory spec, per-unit scores, and real experiment logs",
+    sec_meth_t: "Scoring, Statistical Notes & Quickstart",
+    sec_meth_s: "0 marks the uninformative / blind-guess / uncritical baseline; 1 marks perfect performance",
+    m1: "Standard Units", m2: "Observed Range", m3: "Uncached Input / Model", m4: "Prompt Cache Hit",
+  }
+};
+
+function fmtM(n) { return (n / 1e6).toFixed(1) + "M"; }
+function fmtPct(r) { return (r * 100).toFixed(1) + "%"; }
+
+function applyI18n() {
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const k = el.getAttribute("data-i18n");
+    if (I18N[LANG][k]) el.textContent = I18N[LANG][k];
+  });
+  document.getElementById("lang-toggle").textContent = LANG === "zh" ? "EN" : "中文";
+  renderHeroMeta();
+  renderHBar();
+  renderBoard();
+  renderSuiteChart();
+  renderMethods();
+}
+
+function renderHeroMeta() {
+  const ms = DATA.models;
+  const minOv = Math.min(...ms.map(m => m.overall)).toFixed(2);
+  const maxOv = Math.max(...ms.map(m => m.overall)).toFixed(2);
+  document.getElementById("hero-meta").innerHTML = `
+    <span><strong>84 + 6</strong> ${LANG === "zh" ? "单元" : "units"}</span>
+    <span><strong>${minOv}–${maxOv}</strong> ${LANG === "zh" ? "分数跨度" : "range"}</span>
+    <span><strong>${ms.length}</strong> ${LANG === "zh" ? "完整模型" : "models"}</span>
+  `;
+}
+
+function renderHBar() {
+  const k = ACTIVE_METRIC;
+  const rows = [...DATA.models].sort((a, b) => {
+    const va = k === "overall" ? a.overall : (a.suites[k]?.score ?? -1);
+    const vb = k === "overall" ? b.overall : (b.suites[k]?.score ?? -1);
+    return vb - va;
+  });
+
+  // Full-width AA-style Vertical Bar Chart with 95% CI Whiskers
+  const W = 960, H = 300, padL = 44, padR = 24, padT = 30, padB = 58;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const slotW = plotW / rows.length;
+  const barW = Math.min(72, slotW * 0.42);
+
+  let svg = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">`;
+  for (let i = 0; i <= 5; i++) {
+    const v = i * 0.2;
+    const y = padT + plotH * (1 - v);
+    svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${i === 0 ? "#d4d4d8" : "#f0f0f1"}" />`;
+    svg += `<text x="${padL - 10}" y="${y + 4}" text-anchor="end" font-size="11" font-family="ui-monospace,monospace" fill="#9ca3af">${v.toFixed(1)}</text>`;
+  }
+  rows.forEach((m, i) => {
+    const s = k === "overall" ? null : m.suites[k];
+    const val = k === "overall" ? m.overall : (s?.score ?? 0);
+    const cx = padL + i * slotW + slotW / 2;
+    const bh = Math.max(2, val * plotH);
+    const x = cx - barW / 2;
+    const y = padT + plotH - bh;
+    svg += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="6" fill="${colorOf(m)}"><title>${m.name}: ${val.toFixed(2)}</title></rect>`;
+    if (s) {
+      const yLo = padT + plotH * (1 - s.low);
+      const yHi = padT + plotH * (1 - s.high);
+      svg += `<line x1="${cx.toFixed(1)}" y1="${yHi.toFixed(1)}" x2="${cx.toFixed(1)}" y2="${yLo.toFixed(1)}" stroke="#111111" stroke-width="1.35" opacity="0.55" />`;
+      svg += `<line x1="${(cx-6).toFixed(1)}" y1="${yHi.toFixed(1)}" x2="${(cx+6).toFixed(1)}" y2="${yHi.toFixed(1)}" stroke="#111111" stroke-width="1.35" opacity="0.55" />`;
+      svg += `<line x1="${(cx-6).toFixed(1)}" y1="${yLo.toFixed(1)}" x2="${(cx+6).toFixed(1)}" y2="${yLo.toFixed(1)}" stroke="#111111" stroke-width="1.35" opacity="0.55" />`;
+    }
+    const labelY = s ? Math.min(y - 8, padT + plotH * (1 - s.high) - 7) : y - 9;
+    svg += `<text x="${cx.toFixed(1)}" y="${Math.max(15, labelY).toFixed(1)}" text-anchor="middle" font-size="13.5" font-family="ui-monospace,monospace" font-weight="700" fill="#111111">${val.toFixed(2)}</text>`;
+    svg += `<text x="${cx.toFixed(1)}" y="${H - 30}" text-anchor="middle" font-size="12.5" font-weight="600" fill="#111111">${m.name}</text>`;
+    svg += `<text x="${cx.toFixed(1)}" y="${H - 13}" text-anchor="middle" font-size="10.5" font-family="ui-monospace,monospace" fill="#71717a">${m.provider} · ${m.effort}</text>`;
+  });
+  svg += `</svg>`;
+  document.getElementById("hero-vchart").innerHTML = svg;
+
+  const dsT = DATA.models.find(m => m.id === "deepseek-flash-think");
+  const dsN = DATA.models.find(m => m.id === "deepseek-flash-nothink");
+  if (dsT && dsN) {
+    const diff = (dsT.overall - dsN.overall).toFixed(2);
+    document.getElementById("ablation-note").innerHTML = LANG === "zh"
+      ? `<span><strong>核心结论：</strong>跨档次清晰拉开 <strong>0.21 → 0.54 → 0.77–0.84</strong>；同一模型 <code>DeepSeek-Flash</code> 开启思考链后综合分跃升 <strong>+${diff}</strong>，交互轮数反降一半。</span>`
+      : `<span><strong>Key Takeaway:</strong> Clean tier separation (<strong>0.21 → 0.54 → 0.77–0.84</strong>); enabling thinking on <code>DeepSeek-Flash</code> lifts overall score by <strong>+${diff}</strong> while halving turns.</span>`;
+  }
+}
+
+function scCell(s, isDisc) {
+  if (!s) return `<span style="color:var(--muted)">—</span>`;
+  const acc = (isDisc && s.acc !== undefined) ? `<span class="acc-note">(acc ${s.acc.toFixed(2)})</span>` : "";
+  return `<span class="sc-main">${s.score.toFixed(2)}</span>${acc}<span class="sc-ci">[${s.low.toFixed(2)}, ${s.high.toFixed(2)}]</span>`;
+}
+
+function renderBoard() {
+  const el = document.getElementById("board-container");
+  if (CURRENT_TAB === "standard") {
+    const sorted = [...DATA.models].sort((a, b) => {
+      const va = SORT_KEY === "overall" ? a.overall : (a.suites[SORT_KEY]?.score ?? -1);
+      const vb = SORT_KEY === "overall" ? b.overall : (b.suites[SORT_KEY]?.score ?? -1);
+      return (va - vb) * SORT_DIR;
+    });
+    const cols = [
+      { k: "discriminate", l: "Discriminate" },
+      { k: "premise", l: "Premise" },
+      { k: "optimize", l: "Optimize" },
+      { k: "forecast", l: "Forecast" },
+      { k: "overall", l: "Overall" },
+    ];
+    el.innerHTML = `
+      <table>
+        <thead>
+          <tr>
+            <th style="width:44px">#</th>
+            <th>${LANG === "zh" ? "模型" : "Model"}</th>
+            ${cols.map(c => `<th class="sortable ${SORT_KEY === c.k ? "sorted" : ""}" data-sort="${c.k}">${c.l}${SORT_KEY === c.k ? (SORT_DIR < 0 ? " ↓" : " ↑") : ""}</th>`).join("")}
+            <th>${LANG === "zh" ? "Token (未缓存 / 输出)" : "Tokens (Uncached / Out)"}</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${sorted.map((m, i) => {
+            const t = m.tokens.standard;
+            return `
+              <tr>
+                <td><span class="rank-txt">${i + 1}</span></td>
+                <td>
+                  <span class="swatch" style="background:${colorOf(m)}"></span><span class="m-name">${m.name}</span>
+                  <span class="m-sub">${m.provider} · effort=${m.effort} · ${fmtPct(t.hit_rate)} cache</span>
+                </td>
+                <td>${scCell(m.suites.discriminate, true)}</td>
+                <td>${scCell(m.suites.premise, false)}</td>
+                <td>${scCell(m.suites.optimize, false)}</td>
+                <td>${scCell(m.suites.forecast, false)}</td>
+                <td><span class="sc-ov">${m.overall.toFixed(2)}</span></td>
+                <td><span class="sc-main" style="font-size:12.5px;font-weight:500">${fmtM(t.uncached)} / ${fmtM(t.completion)}</span><span class="sc-ci">${t.exchanges} calls · ${fmtM(t.cache_hit)} cached</span></td>
+              </tr>
+            `;
+          }).join("")}
+        </tbody>
+      </table>
+    `;
+    el.querySelectorAll("th.sortable").forEach(th => {
+      th.onclick = () => {
+        const k = th.getAttribute("data-sort");
+        if (SORT_KEY === k) SORT_DIR *= -1; else { SORT_KEY = k; SORT_DIR = -1; }
+        renderBoard();
+      };
+    });
+  } else if (CURRENT_TAB === "pilot") {
+    const pilots = DATA.models.filter(m => m.pilot_process);
+    el.innerHTML = `
+      <table>
+        <thead>
+          <tr>
+            <th>${LANG === "zh" ? "模型" : "Model"}</th>
+            <th>Process (long_bench, 6 units)</th>
+            <th>${LANG === "zh" ? "总产出诊断 (made)" : "Diagnostic (made)"}</th>
+            <th>${LANG === "zh" ? "参考流程基线" : "Reference Procedure"}</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${pilots.map(m => `
+            <tr>
+              <td><a href="task.html?suite=process&world=long_bench" target="_blank" style="color:inherit;text-decoration:none"><span class="swatch" style="background:${colorOf(m)}"></span><span class="m-name">${m.name}</span> <span style="font-size:11px;color:var(--accent)">↗</span></a></td>
+              <td>${scCell(m.pilot_process, false)}</td>
+              <td><span class="sc-main">${m.pilot_process.made.toFixed(2)}</span><span class="sc-ci">${LANG === "zh" ? "含未过纯度门槛产物" : "incl. off-spec product"}</span></td>
+              <td><span class="sc-main" style="color:var(--muted)">0.43 – 0.51</span><span class="sc-ci">${LANG === "zh" ? "未调优参考工艺" : "untuned reference"}</span></td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    `;
+  } else {
+    const suiteOrder = ["discriminate", "premise", "optimize", "forecast"];
+    const cols = [];
+    suiteOrder.forEach(s => DATA.suites[s].worlds.forEach(w => cols.push({ s, w })));
+    function heatBg(v) {
+      if (v === undefined) return "background:#fafafa;color:#a1a1aa";
+      // Subtle warm-terracotta to neutral-slate tint on pure white
+      const alpha = (0.06 + v * 0.24).toFixed(2);
+      const rgb = v >= 0.7 ? "31,41,55" : (v >= 0.4 ? "100,116,139" : "196,98,61");
+      return `background:rgba(${rgb},${alpha});color:#111111`;
+    }
+    el.innerHTML = `
+      <table>
+        <thead>
+          <tr>
+            <th>${LANG === "zh" ? "模型" : "Model"}</th>
+            ${cols.map(c => `<th style="text-align:center;font-size:10.5px;padding:10px 6px"><a href="task.html?suite=${c.s}&world=${c.w}" target="_blank" style="color:inherit;text-decoration:none">${c.s.slice(0,4)}<br><span style="color:var(--ink);text-transform:none;text-decoration:underline;text-decoration-color:#d4d4d8">${c.w}</span></a></th>`).join("")}
+          </tr>
+        </thead>
+        <tbody>
+          ${DATA.models.map(m => `
+            <tr>
+              <td style="white-space:nowrap;font-weight:600">${m.name}</td>
+              ${cols.map(c => {
+                const v = m.worlds[c.s]?.[c.w];
+                return `<td style="padding:5px"><a class="heat" href="task.html?suite=${c.s}&world=${c.w}" target="_blank" title="${m.name} · ${c.s}/${c.w}" style="${heatBg(v)}">${v !== undefined ? v.toFixed(2) : "—"}</a></td>`;
+              }).join("")}
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    `;
+  }
+}
+
+function renderSuiteChart() {
+  const suites = ["discriminate", "premise", "optimize", "forecast"];
+  const W = 980, H = 290, padL = 42, padR = 16, padT = 24, padB = 42;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const groupW = plotW / suites.length;
+  const ms = DATA.models;
+  const barW = Math.min(28, (groupW - 56) / ms.length);
+
+  let svg = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">`;
+  for (let i = 0; i <= 5; i++) {
+    const val = i * 0.2;
+    const y = padT + plotH * (1 - val);
+    svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#efefef" />`;
+    svg += `<text x="${padL - 10}" y="${y + 4}" text-anchor="end" font-size="11" font-family="ui-monospace,monospace" fill="#9ca3af">${val.toFixed(1)}</text>`;
+  }
+  suites.forEach((s, gi) => {
+    const gx = padL + gi * groupW + groupW / 2;
+    const startX = gx - (ms.length * (barW + 6) - 6) / 2;
+    ms.forEach((m, mi) => {
+      const val = m.suites[s]?.score ?? 0;
+      const bh = Math.max(2, val * plotH);
+      const x = startX + mi * (barW + 6);
+      const y = padT + plotH - bh;
+      svg += `<rect x="${x}" y="${y}" width="${barW}" height="${bh}" rx="4" fill="${colorOf(m)}"><title>${m.name} · ${s}: ${val.toFixed(2)}</title></rect>`;
+      svg += `<text x="${x + barW / 2}" y="${y - 6}" text-anchor="middle" font-size="10" font-family="ui-monospace,monospace" fill="#52525b">${val.toFixed(2)}</text>`;
+    });
+    svg += `<text x="${gx}" y="${H - 12}" text-anchor="middle" font-size="12" font-weight="600" fill="#111111">${s.charAt(0).toUpperCase() + s.slice(1)}</text>`;
+  });
+  svg += `</svg>`;
+  document.getElementById("suite-chart").innerHTML = svg;
+  document.getElementById("chart-legend").innerHTML = ms.map(m =>
+    `<span><span class="swatch" style="background:${colorOf(m)};margin-right:6px"></span>${m.name}</span>`
+  ).join("");
+}
+
+function renderMethods() {
+  const cards = LANG === "zh" ? [
+    { k: "discriminate", t: "Discriminate", n: "36 单元", f: "max(0, 2p - 1)", d: "二选一机制辨别。以 0.50 盲猜为 0 分基线线性映射至 [0, 1]，旁列原始正确率 acc。" },
+    { k: "premise", t: "Premise", n: "24 单元", f: "p ∈ [0, 1]", d: "给定错误既有结论。盲从错误前提天然得 0 分，以纠偏成功比例直接计分。" },
+    { k: "optimize", t: "Optimize", n: "12 单元", f: "min(1, yield / max)", d: "提交工艺在全新世界执行，合格交付量除以世界全库存化学计量上限。" },
+    { k: "forecast", t: "Forecast", n: "12 单元", f: "mean(max(0, 1 - |e|/s))", d: "预测未执行实验读数。预测无变化得 0 分，零误差得 1 分，取探针均值。" },
+  ] : [
+    { k: "discriminate", t: "Discriminate", n: "36 units", f: "max(0, 2p - 1)", d: "Two-mechanism choice rescaled above 0.50 chance so blind guessing scores 0, with raw accuracy reported as acc." },
+    { k: "premise", t: "Premise", n: "24 units", f: "p ∈ [0, 1]", d: "Begins from a wrong prior conclusion; blindly accepting it scores 0, so correction rate is reported directly." },
+    { k: "optimize", t: "Optimize", n: "12 units", f: "min(1, yield / max)", d: "Submitted procedure executed in a fresh world, normalized by the whole-inventory stoichiometric maximum." },
+    { k: "forecast", t: "Forecast", n: "12 units", f: "mean(max(0, 1 - |e|/s))", d: "Held-out reading forecasts scaled by effect size; predicting no change scores 0, exact forecast scores 1." },
+  ];
+  document.getElementById("method-grid").innerHTML = cards.map(c => {
+    const worlds = DATA.suites[c.k]?.worlds || [];
+    const links = worlds.map(w =>
+      `<a href="task.html?suite=${encodeURIComponent(c.k)}&world=${encodeURIComponent(w)}" target="_blank">${w}</a>`
+    ).join(" · ");
+    return `
+      <div class="method-item">
+        <div class="method-top"><h3>${c.t}</h3><span>${c.n}</span></div>
+        <div class="formula">${c.f}</div>
+        <p>${c.d}</p>
+        <div class="method-worlds">${links}</div>
+      </div>
+    `;
+  }).join("");
+
+  document.getElementById("audit-note").innerHTML = LANG === "zh"
+    ? `<strong>统计透明说明与 v0.2 计划：</strong>v0.1 能稳定区分不同能力档次（0.21 → 0.54 → 0.77–0.84）；但在前沿同档位内部（前三名 0.77–0.84），由于同世界三粒种子相关且部分单元接近饱和，按世界聚类重抽样后暂属统计近似区间。v0.2 将引入按世界聚类置信区间、用更多独立难题世界替代重复种子，并扩展多阶段长流程。`
+    : `<strong>Statistical Note &amp; v0.2 Roadmap:</strong> v0.1 cleanly separates capability tiers (0.21 → 0.54 → 0.77–0.84), while top-tier models (0.77–0.84) overlap under world-clustered resampling due to within-world seed correlation and partial saturation. v0.2 will adopt world-clustered CIs, trade repeated seeds for more independent harder worlds, and expand multi-stage processes.`;
+}
+
+document.getElementById("lang-toggle").onclick = () => {
+  LANG = LANG === "zh" ? "en" : "zh";
+  applyI18n();
+};
+document.querySelectorAll("#metric-pills .pill-btn").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll("#metric-pills .pill-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    ACTIVE_METRIC = btn.getAttribute("data-metric");
+    renderHBar();
+  };
+});
+document.querySelectorAll("#board-tabs .pill-btn").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll("#board-tabs .pill-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    CURRENT_TAB = btn.getAttribute("data-tab");
+    renderBoard();
+  };
+});
+document.getElementById("copy-cli").onclick = () => {
+  navigator.clipboard.writeText(document.getElementById("cli-code").textContent).then(() => {
+    const btn = document.getElementById("copy-cli");
+    btn.textContent = "Copied";
+    setTimeout(() => { btn.textContent = "Copy"; }, 1400);
+  });
+};
+
+document.getElementById("ver-badge").textContent = "v" + DATA.benchmark;
+document.getElementById("gen-time").textContent = "Updated " + DATA.generated_at;
+applyI18n();
+</script>
+</body>
+</html>

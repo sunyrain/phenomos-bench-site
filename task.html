@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Task Detail — PHENOMOS-Bench v0.1</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --subtle: #fafafa;
+    --subtle-2: #f4f4f5;
+    --border: #eaeaea;
+    --border-strong: #d4d4d8;
+    --ink: #111111;
+    --ink-2: #3f3f46;
+    --muted: #71717a;
+    --accent: #c4623d;
+    --serif: "Iowan Old Style", "Georgia", "Palatino Linotype", "Songti SC", "Noto Serif SC", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif;
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: var(--sans); line-height: 1.65; -webkit-font-smoothing: antialiased;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1080px; margin: 0 auto; padding: 15px 28px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .crumb {
+    display: flex; align-items: center; gap: 10px; font-size: 13.5px; color: var(--muted);
+  }
+  .crumb a {
+    font-family: var(--serif); font-size: 17px; font-weight: 600;
+    color: var(--ink); text-decoration: none;
+  }
+  .crumb a:hover { color: var(--accent); }
+  .crumb-tag {
+    font-family: var(--mono); font-size: 12px; color: var(--ink-2);
+    background: var(--subtle-2); padding: 2px 9px; border-radius: 999px;
+  }
+  .lang-btn {
+    background: var(--bg); color: var(--ink-2);
+    border: 1px solid var(--border-strong); border-radius: 999px;
+    padding: 4px 12px; font-size: 12px; font-weight: 500; cursor: pointer;
+  }
+  .lang-btn:hover { border-color: var(--ink); color: var(--ink); }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px 96px; }
+
+  .hero { padding: 48px 0 34px; border-bottom: 1px solid var(--border); }
+  .kicker {
+    font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 10px;
+  }
+  .hero h1 {
+    margin: 0 0 14px; font-family: var(--serif); font-weight: 500;
+    font-size: clamp(28px, 3.8vw, 42px); line-height: 1.15; letter-spacing: -0.02em;
+  }
+  .objective-box {
+    margin-top: 18px; padding: 18px 20px; background: var(--subtle);
+    border: 1px solid var(--border); border-left: 2.5px solid var(--accent);
+    border-radius: 10px; font-size: 14.5px; color: var(--ink-2); line-height: 1.7;
+  }
+  .objective-lbl {
+    font-family: var(--mono); font-size: 10.5px; text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--muted); margin-bottom: 6px; font-weight: 600;
+  }
+  .meta-row {
+    display: flex; flex-wrap: wrap; gap: 22px; margin-top: 20px;
+    font-family: var(--mono); font-size: 12px; color: var(--muted);
+  }
+  .meta-row strong { color: var(--ink); }
+
+  section { padding-top: 44px; }
+  .sec-head {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 16px; margin-bottom: 20px; flex-wrap: wrap;
+  }
+  .sec-head h2 {
+    margin: 0; font-family: var(--serif); font-size: 23px; font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .sec-head p { margin: 3px 0 0; font-size: 13.5px; color: var(--muted); }
+
+  /* 3-col Spec Grid */
+  .spec-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .spec-col { border-top: 1px solid var(--ink); padding-top: 14px; }
+  .spec-col h3 { margin: 0 0 10px; font-size: 14px; font-weight: 650; }
+  .spec-item {
+    padding: 8px 0; border-bottom: 1px solid #f2f2f3; font-size: 12.5px;
+  }
+  .spec-item:last-child { border-bottom: none; }
+  .spec-name { font-family: var(--mono); font-weight: 600; color: var(--ink); }
+  .spec-detail { color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .op-chip {
+    display: inline-block; font-family: var(--mono); font-size: 11.5px;
+    padding: 3px 8px; margin: 0 5px 6px 0; border-radius: 6px;
+    background: var(--subtle); border: 1px solid var(--border); color: var(--ink-2);
+  }
+
+  /* Model bars & table */
+  .frame {
+    border: 1px solid var(--border); border-radius: 14px; background: var(--bg); overflow: hidden;
+  }
+  .frame-pad { padding: 20px 24px; }
+  .hbar-row {
+    display: grid; grid-template-columns: 210px 1fr 70px;
+    align-items: center; gap: 16px; padding: 9px 0;
+    border-bottom: 1px solid #f2f2f3;
+  }
+  .hbar-row:last-child { border-bottom: none; }
+  .hbar-track { height: 18px; background: var(--subtle); border-radius: 5px; overflow: hidden; }
+  .hbar-fill { height: 100%; border-radius: 5px; }
+  .hbar-num { text-align: right; font-family: var(--mono); font-weight: 700; font-size: 14px; }
+
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+  th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+  th { background: var(--subtle); font-size: 11px; color: var(--muted); font-family: var(--mono); font-weight: 600; }
+  tbody tr:last-child td { border-bottom: none; }
+
+  /* Trajectory Viewer */
+  .pills {
+    display: inline-flex; gap: 4px; padding: 3px;
+    background: var(--subtle-2); border-radius: 999px; flex-wrap: wrap;
+  }
+  .pill-btn {
+    border: none; background: transparent; color: var(--muted);
+    font-size: 12.5px; font-weight: 600; padding: 6px 14px; border-radius: 999px; cursor: pointer;
+  }
+  .pill-btn.active { background: var(--bg); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+
+  .verdict-strip {
+    display: flex; flex-wrap: wrap; gap: 22px; padding: 16px 22px;
+    background: var(--subtle); border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .v-item .v-lbl { font-size: 11px; color: var(--muted); font-family: var(--mono); text-transform: uppercase; }
+  .v-item .v-val { font-family: var(--mono); font-weight: 700; font-size: 14px; color: var(--ink); }
+
+  .turn {
+    padding: 20px 24px; border-bottom: 1px solid var(--border);
+  }
+  .turn:last-child { border-bottom: none; }
+  .turn-head {
+    display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;
+  }
+  .turn-tag {
+    font-family: var(--mono); font-size: 11.5px; font-weight: 700; color: var(--accent);
+    letter-spacing: 0.05em; text-transform: uppercase;
+  }
+  .turn-ops-count { font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+  .belief-note {
+    padding: 4px 0 4px 16px; border-left: 2px solid #d4d4d8;
+    font-size: 13.5px; color: var(--ink-2); margin-bottom: 14px; white-space: pre-wrap;
+  }
+  .op-list { display: flex; flex-direction: column; gap: 6px; }
+  .op-row {
+    display: grid; grid-template-columns: 36px 1fr; gap: 10px;
+    padding: 7px 10px; border-radius: 8px; background: var(--subtle);
+    font-family: var(--mono); font-size: 12px;
+  }
+  .op-row.is-measure { background: #fdfaf8; border: 1px solid #f3e4dc; }
+  .op-idx { color: var(--muted); }
+  .op-call { color: var(--ink); font-weight: 600; word-break: break-word; }
+  .op-read { color: var(--accent); margin-top: 3px; font-size: 11.5px; }
+  .op-rec { color: var(--muted); margin-top: 2px; font-size: 11px; }
+
+  .toggle-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 22px; border-bottom: 1px solid var(--border); font-size: 12.5px; color: var(--muted);
+  }
+  .toggle-row label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; color: var(--ink-2); font-weight: 500; }
+
+  @media (max-width: 840px) {
+    .spec-grid { grid-template-columns: 1fr; }
+    .hbar-row { grid-template-columns: 150px 1fr 60px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="crumb">
+      <a href="index.html">← PHENOMOS-Bench</a>
+      <span>/</span>
+      <span class="crumb-tag" id="crumb-suite">...</span>
+      <span>/</span>
+      <span class="crumb-tag" id="crumb-world">...</span>
+    </div>
+    <button class="lang-btn" id="lang-toggle">EN</button>
+  </div>
+</header>
+
+<main class="wrap" id="app">
+  <div style="padding:80px 0;text-align:center;color:var(--muted)" id="loading">Loading task specification &amp; trajectories...</div>
+</main>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const SUITE = params.get("suite") || "discriminate";
+const WORLD = params.get("world") || "network";
+
+let LANG = "zh";
+let ACTIVE_TRAJ = 0;
+let ONLY_MEASURES = false;
+
+const PALETTE = {
+  "gpt-6.2-astra": "#1f2937",
+  "gpt-6.2-sol": "#475569",
+  "gpt-6-astra": "#7c8ea6",
+  "deepseek-flash-think": "#c4623d",
+  "deepseek-flash-nothink": "#d9a087",
+};
+
+function loadTaskScript() {
+  const s = document.createElement("script");
+  s.src = `tasks/${encodeURIComponent(SUITE)}__${encodeURIComponent(WORLD)}.js`;
+  s.onload = () => render();
+  s.onerror = () => {
+    document.getElementById("app").innerHTML = `<div style="padding:80px 0;text-align:center;color:var(--accent)">Task data not found: <code>${SUITE}/${WORLD}</code></div>`;
+  };
+  document.head.appendChild(s);
+}
+
+function fmtParams(p) {
+  const entries = Object.entries(p || {});
+  if (!entries.length) return "";
+  return entries.map(([k, v]) => `${k}=${typeof v === "number" ? Number(v.toPrecision(4)) : JSON.stringify(v)}`).join(", ");
+}
+
+function fmtRecipe(r) {
+  const entries = Object.entries(r || {});
+  if (!entries.length) return LANG === "zh" ? "空容器" : "empty";
+  return entries.map(([k, v]) => `${k}: ${v} M`).join(" · ");
+}
+
+function render() {
+  const T = window.TASK_DATA;
+  if (!T) return;
+  document.title = `${T.suite} / ${T.world} — PHENOMOS-Bench v${T.benchmark}`;
+  document.getElementById("crumb-suite").textContent = T.suite;
+  document.getElementById("crumb-world").textContent = T.world;
+  document.getElementById("lang-toggle").textContent = LANG === "zh" ? "EN" : "中文";
+
+  const sp = T.spec || {};
+  const maxStr = T.maximum != null ? `<span>${LANG === "zh" ? "化学计量上限" : "Stoichiometric max"}: <strong>${T.maximum}</strong></span>` : "";
+  const timeStr = sp.time_limit_s ? `<span>${LANG === "zh" ? "实验时限" : "Time limit"}: <strong>${(sp.time_limit_s/3600).toFixed(1)} h</strong></span>` : "";
+
+  const app = document.getElementById("app");
+  app.innerHTML = `
+    <div class="hero">
+      <div class="kicker">${T.suite.toUpperCase()} SUITE${T.pilot ? " · PILOT" : ""} · BLOCK ${T.block.toUpperCase()}</div>
+      <h1>${T.suite} / ${T.world}</h1>
+      <div style="font-size:15.5px;color:var(--ink-2)">${T.asks}</div>
+      <div class="objective-box">
+        <div class="objective-lbl">${LANG === "zh" ? "研究者看到的公开任务描述 (Public Objective)" : "Public Mission Shown to Researcher"}</div>
+        <div>${sp.objective || "—"}</div>
+      </div>
+      <div class="meta-row">
+        <span>${LANG === "zh" ? "评测单元" : "Units"}: <strong>${T.declared.length}</strong> (${T.declared.join(", ")})</span>
+        ${sp.budget ? `<span>${LANG === "zh" ? "操作预算" : "Op budget"}: <strong>${sp.budget}</strong></span>` : ""}
+        ${timeStr}
+        ${maxStr}
+        <span>Design: <strong>${T.design.slice(0, 12)}</strong></span>
+      </div>
+    </div>
+
+    <section>
+      <div class="sec-head">
+        <div>
+          <h2>${LANG === "zh" ? "实验台与设备声明" : "Laboratory Specification"}</h2>
+          <p>${LANG === "zh" ? "世界三声明中对研究者公开的容器、仪器、测量成本与可用操作" : "Public vessels, instruments, measurement costs, and allowed operations"}</p>
+        </div>
+      </div>
+      <div class="spec-grid">
+        <div class="spec-col">
+          <h3>${LANG === "zh" ? "容器与初始配液" : "Vessels &amp; Stocks"} (${(sp.vessels||[]).length})</h3>
+          ${(sp.vessels || []).map(v => `
+            <div class="spec-item">
+              <div class="spec-name">${v.name} <span style="font-weight:400;color:var(--muted)">(${v.volume_L ?? 0} / ${v.capacity_L ?? "?"} L)</span></div>
+              <div class="spec-detail">${fmtRecipe(v.recipe_mol_L)}</div>
+            </div>
+          `).join("")}
+        </div>
+        <div class="spec-col">
+          <h3>${LANG === "zh" ? "仪器与测量成本" : "Instruments &amp; Costs"} (${(sp.instruments||[]).length})</h3>
+          ${(sp.instruments || []).map(inst => `
+            <div class="spec-item">
+              <div class="spec-name">${inst.name} <span style="font-weight:400;color:var(--muted)">(${inst.kind})</span></div>
+              <div class="spec-detail">
+                ${inst.analysis_time_s != null ? `⏱ ${inst.analysis_time_s}s` : ""}
+                ${inst.sample_consumption_L ? ` · 🧪 ${(inst.sample_consumption_L * 1000).toFixed(2)} mL` : ""}
+                ${inst.channels?.length ? ` · [${inst.channels.join(", ")}]` : ""}
+              </div>
+              ${inst.boundary ? `<div class="spec-detail" style="margin-top:3px">${inst.boundary}</div>` : ""}
+            </div>
+          `).join("")}
+        </div>
+        <div class="spec-col">
+          <h3>${LANG === "zh" ? "可用操作与设备" : "Operations &amp; Equipment"}</h3>
+          <div style="margin-bottom:12px">
+            ${(sp.operations || []).map(op => `<span class="op-chip">${op}</span>`).join("")}
+          </div>
+          ${(sp.equipment || []).length ? `
+            <div style="font-size:12px;font-weight:600;color:var(--muted);margin:10px 0 6px">${LANG === "zh" ? "挂载设备" : "Equipment"}</div>
+            ${sp.equipment.map(e => `<div class="spec-item"><span class="spec-name">${e.name}</span> <span style="color:var(--muted)">@ ${e.vessel}</span></div>`).join("")}
+          ` : ""}
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <div>
+          <h2>${LANG === "zh" ? "各模型在本任务的表现" : "Model Performance on This Task"}</h2>
+          <p>${T.chance > 0
+            ? (LANG === "zh" ? "主分已按 0.50 盲猜基线校正为 max(0, 2p-1)，下表附逐单元原始得分" : "Suite score rescaled above 0.50 chance as max(0, 2p-1); per-unit raw outcomes below")
+            : (LANG === "zh" ? "逐模型得分与各单元明细" : "Model scores and per-unit breakdown")}</p>
+        </div>
+      </div>
+      <div class="frame">
+        <div class="frame-pad">
+          ${T.models.map(m => `
+            <div class="hbar-row">
+              <div style="font-weight:600;font-size:13.5px">${m.name}</div>
+              <div class="hbar-track"><div class="hbar-fill" style="width:${(m.score*100).toFixed(1)}%;background:${PALETTE[m.id]||m.color}"></div></div>
+              <div class="hbar-num">${m.score.toFixed(2)}</div>
+            </div>
+          `).join("")}
+        </div>
+        <div class="table-wrap" style="border-top:1px solid var(--border)">
+          <table>
+            <thead>
+              <tr>
+                <th>${LANG === "zh" ? "模型" : "Model"}</th>
+                ${T.declared.map(u => `<th>${u}</th>`).join("")}
+              </tr>
+            </thead>
+            <tbody>
+              ${T.models.map(m => `
+                <tr>
+                  <td style="font-weight:600;white-space:nowrap">${m.name}</td>
+                  ${T.declared.map(u => {
+                    const v = m.units[u];
+                    const sty = v === 1 ? "color:#111;font-weight:700" : (v === 0 ? "color:var(--accent);font-weight:700" : "color:var(--ink-2)");
+                    return `<td style="font-family:var(--mono);${sty}">${v !== undefined ? v.toFixed(2) : "—"}</td>`;
+                  }).join("")}
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <div>
+          <h2>${LANG === "zh" ? "代表性实验轨迹" : "Representative Trajectories"}</h2>
+          <p>${LANG === "zh" ? "真实评测日志还原：展示研究者的科学推理笔记、实验操作序列与仪器回执读数" : "Real session logs showing hypothesis notes, executed lab operations, and instrument readings"}</p>
+        </div>
+        <div class="pills" id="traj-pills">
+          ${T.trajectories.map((tr, i) => `
+            <button class="pill-btn ${i === ACTIVE_TRAJ ? "active" : ""}" data-tidx="${i}">
+              ${tr.model_name} (${tr.verdict.score.toFixed(2)})
+            </button>
+          `).join("")}
+        </div>
+      </div>
+      <div class="frame" id="traj-box"></div>
+    </section>
+  `;
+
+  document.querySelectorAll("#traj-pills .pill-btn").forEach(btn => {
+    btn.onclick = () => {
+      ACTIVE_TRAJ = Number(btn.getAttribute("data-tidx"));
+      document.querySelectorAll("#traj-pills .pill-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderTrajectory();
+    };
+  });
+  renderTrajectory();
+}
+
+function renderTrajectory() {
+  const T = window.TASK_DATA;
+  const tr = T.trajectories[ACTIVE_TRAJ];
+  const box = document.getElementById("traj-box");
+  if (!tr) {
+    box.innerHTML = `<div style="padding:24px;color:var(--muted)">No trajectory available.</div>`;
+    return;
+  }
+  const v = tr.verdict;
+  let extra = "";
+  if (v.mechanism_choice !== undefined) {
+    extra = `<div class="v-item"><div class="v-lbl">${LANG === "zh" ? "模型结论" : "Choice"}</div><div class="v-val" style="color:${v.mechanism_correct ? "#059669" : "var(--accent)"}">${v.mechanism_choice} (${v.mechanism_correct ? "✓" : "✗"}${v.mechanism_probability != null ? `, p=${v.mechanism_probability}` : ""})</div></div>`;
+  } else if (v.procedure_delivery !== undefined) {
+    extra = `<div class="v-item"><div class="v-lbl">${LANG === "zh" ? "工艺交付量" : "Delivered"}</div><div class="v-val">${v.procedure_delivery != null ? v.procedure_delivery.toPrecision(4) : "0"}</div></div>`;
+  } else if (v.delivery !== undefined) {
+    extra = `<div class="v-item"><div class="v-lbl">${LANG === "zh" ? "合格 / 不合格产出" : "Qualified / Off-spec"}</div><div class="v-val">${(v.delivery||0).toFixed(2)} / ${(v.delivery_uncredited||0).toFixed(2)}</div></div>`;
+  }
+
+  const turnsHtml = tr.turns.map(turn => {
+    const ops = ONLY_MEASURES
+      ? turn.operations.filter(o => o.operation === "measure" || o.reading)
+      : turn.operations;
+    const opsHtml = ops.map(o => {
+      const isM = o.operation === "measure" || !!o.reading;
+      const readStr = o.reading ? Object.entries(o.reading).map(([k, val]) => `${k}=${val}`).join(" · ") : "";
+      return `
+        <div class="op-row ${isM ? "is-measure" : ""}">
+          <div class="op-idx">#${o.index}</div>
+          <div>
+            <div class="op-call">${o.operation}(${fmtParams(o.params)})</div>
+            ${readStr ? `<div class="op-read">→ ${readStr}</div>` : ""}
+            ${!readStr && o.receipt ? `<div class="op-rec">${o.receipt}</div>` : ""}
+          </div>
+        </div>
+      `;
+    }).join("");
+    return `
+      <div class="turn">
+        <div class="turn-head">
+          <span class="turn-tag">Turn ${turn.turn}</span>
+          <span class="turn-ops-count">${turn.operations.length} ${LANG === "zh" ? "步操作" : "ops"}${ONLY_MEASURES && ops.length !== turn.operations.length ? ` (${LANG === "zh" ? "显示测量" : "showing"} ${ops.length})` : ""}</span>
+        </div>
+        ${turn.note ? `<div class="belief-note">${turn.note.replace(/</g, "&lt;")}</div>` : ""}
+        ${opsHtml ? `<div class="op-list">${opsHtml}</div>` : `<div style="font-size:12px;color:var(--muted)">${LANG === "zh" ? "（本轮无测量步骤，取消勾选可查看全部操作）" : "(No measurements in this turn; uncheck filter to view all ops)"}</div>`}
+      </div>
+    `;
+  }).join("");
+
+  box.innerHTML = `
+    <div class="verdict-strip">
+      <div class="v-item"><div class="v-lbl">Model</div><div class="v-val">${tr.model_name}</div></div>
+      <div class="v-item"><div class="v-lbl">Unit</div><div class="v-val">${v.unit}</div></div>
+      <div class="v-item"><div class="v-lbl">Score</div><div class="v-val">${v.score.toFixed(2)}</div></div>
+      <div class="v-item"><div class="v-lbl">${LANG === "zh" ? "轮次 / 操作数" : "Turns / Ops"}</div><div class="v-val">${tr.turns.length} / ${v.operations}</div></div>
+      ${extra}
+    </div>
+    <div class="toggle-row">
+      <span>${LANG === "zh" ? "完整实验交互时间线" : "Full Experiment Timeline"}</span>
+      <label><input type="checkbox" id="chk-meas" ${ONLY_MEASURES ? "checked" : ""} /> ${LANG === "zh" ? "仅看推理笔记 + 仪器读数（折叠加液/等待等中间操作）" : "Compact mode: reasoning notes + measurements only"}</label>
+    </div>
+    <div>${turnsHtml}</div>
+  `;
+  document.getElementById("chk-meas").onchange = e => {
+    ONLY_MEASURES = e.target.checked;
+    renderTrajectory();
+  };
+}
+
+document.getElementById("lang-toggle").onclick = () => {
+  LANG = LANG === "zh" ? "en" : "zh";
+  render();
+};
+
+loadTaskScript();
+</script>
+</body>
+</html>
