@@ -4,6 +4,8 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>PHENOMOS-Bench v0.1</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <style>
   :root {
     --bg: #ffffff;
@@ -44,10 +46,11 @@
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
   }
   .brand {
-    display: flex; align-items: baseline; gap: 10px;
+    display: flex; align-items: center; gap: 10px;
     font-family: var(--serif); font-size: 19px; font-weight: 600;
     letter-spacing: -0.01em; color: var(--ink); text-decoration: none;
   }
+  .brand-mark { width: 24px; height: 24px; display: block; flex-shrink: 0; }
   .ver {
     font-family: var(--mono); font-size: 11px; font-weight: 500;
     color: var(--muted); padding: 1px 7px; border-radius: 999px;
@@ -286,6 +289,7 @@
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="#">
+      <img class="brand-mark" src="brand/phenomos-mark.svg" alt="Phenomos" />
       <span>PHENOMOS-Bench</span>
       <span class="ver" id="ver-badge">v0.1</span>
     </a>
