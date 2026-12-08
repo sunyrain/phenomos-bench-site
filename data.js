@@ -1,12 +1,12 @@
 window.BENCHMARK_DATA = {
-  "benchmark": "0.1",
+  "benchmark": "0.2",
   "protocol": "conversation",
   "seeds": [
     11,
     23,
     47
   ],
-  "generated_at": "2026-12-07 09:59 UTC",
+  "generated_at": "2026-12-08 01:42 UTC",
   "suites": {
     "discriminate": {
       "name": "discriminate",
@@ -66,6 +66,24 @@ window.BENCHMARK_DATA = {
       ],
       "pilot": true,
       "chance": 0.0
+    },
+    "diagnosis": {
+      "name": "diagnosis",
+      "asks": "Which reaction graph governs the samples, and with what probabilities?",
+      "worlds": [
+        "hidden_networks"
+      ],
+      "pilot": true,
+      "chance": 0.6666666666666666
+    },
+    "counterfactual": {
+      "name": "counterfactual",
+      "asks": "How does dosing order affect the product after warm preconditioning?",
+      "worlds": [
+        "protective_inhibitor"
+      ],
+      "pilot": true,
+      "chance": 0.0
     }
   },
   "models": [
@@ -81,30 +99,30 @@ window.BENCHMARK_DATA = {
       "suites": {
         "discriminate": {
           "score": 0.8888888888888888,
-          "low": 0.637106855827055,
-          "high": 0.9692600266716764,
+          "low": 0.6666666666666667,
+          "high": 1.0,
           "units": 36,
           "declared": 36,
           "acc": 0.9444444444444444
         },
         "premise": {
           "score": 0.7916666666666666,
-          "low": 0.5952954674681133,
-          "high": 0.9075517464714814,
+          "low": 0.5833333333333334,
+          "high": 0.9583333333333334,
           "units": 24,
           "declared": 24
         },
         "optimize": {
           "score": 0.8518860579512002,
-          "low": 0.7565248899670539,
-          "high": 0.9276670894688768,
+          "low": 0.7246738034441814,
+          "high": 0.9680155753639695,
           "units": 12,
           "declared": 12
         },
         "forecast": {
           "score": 0.809272781609876,
-          "low": 0.7341982858034383,
-          "high": 0.874145694558273,
+          "low": 0.7010119369479756,
+          "high": 0.9033339183515382,
           "units": 12,
           "declared": 12
         }
@@ -138,11 +156,12 @@ window.BENCHMARK_DATA = {
         }
       },
       "pilot_process": {
-        "score": 0.0,
-        "low": 2.7755575615628914e-17,
-        "high": 0.3903342879021653,
+        "score": 0.06237962613270757,
+        "low": 0.026505573007856238,
+        "high": 0.10608464252103518,
         "units": 6,
         "declared": 6,
+        "strict": 0.0,
         "made": 0.3082610766395605
       },
       "tokens": {
@@ -202,30 +221,30 @@ window.BENCHMARK_DATA = {
       "suites": {
         "discriminate": {
           "score": 0.5555555555555556,
-          "low": 0.23830594107763625,
-          "high": 0.7656733604840706,
+          "low": 0.2777777777777777,
+          "high": 0.8333333333333333,
           "units": 36,
           "declared": 36,
           "acc": 0.7777777777777778
         },
         "premise": {
           "score": 0.875,
-          "low": 0.6899611872949993,
-          "high": 0.9565566591987655,
+          "low": 0.625,
+          "high": 1.0,
           "units": 24,
           "declared": 24
         },
         "optimize": {
           "score": 0.861947596404035,
-          "low": 0.781569100708071,
-          "high": 0.9311335238059734,
+          "low": 0.7349680950826701,
+          "high": 0.9680049019078559,
           "units": 12,
           "declared": 12
         },
         "forecast": {
           "score": 0.8540385113319503,
-          "low": 0.8150259906664049,
-          "high": 0.8946438422789303,
+          "low": 0.8025089006941887,
+          "high": 0.9185910123292674,
           "units": 12,
           "declared": 12
         }
@@ -308,30 +327,30 @@ window.BENCHMARK_DATA = {
       "suites": {
         "discriminate": {
           "score": 0.7222222222222223,
-          "low": 0.42680939221287595,
-          "high": 0.8783636998173434,
+          "low": 0.2777777777777777,
+          "high": 1.0,
           "units": 36,
           "declared": 36,
           "acc": 0.8611111111111112
         },
         "premise": {
           "score": 0.7916666666666666,
-          "low": 0.5952954674681133,
-          "high": 0.9075517464714814,
+          "low": 0.5,
+          "high": 1.0,
           "units": 24,
           "declared": 24
         },
         "optimize": {
           "score": 0.7623372553683619,
-          "low": 0.6431971030228851,
-          "high": 0.8587008485671609,
+          "low": 0.552371877496273,
+          "high": 0.9055925813881703,
           "units": 12,
           "declared": 12
         },
         "forecast": {
           "score": 0.8117032624376078,
-          "low": 0.7320910975242497,
-          "high": 0.8891482476456071,
+          "low": 0.7017076858110703,
+          "high": 0.9216988390641454,
           "units": 12,
           "declared": 12
         }
@@ -365,11 +384,12 @@ window.BENCHMARK_DATA = {
         }
       },
       "pilot_process": {
-        "score": 0.10064048846132699,
-        "low": 0.0,
-        "high": 0.30192146538398096,
+        "score": 0.12259959685840897,
+        "low": 0.009600083384657765,
+        "high": 0.3355165642866569,
         "units": 6,
         "declared": 6,
+        "strict": 0.10064048846132699,
         "made": 0.2148107495559767
       },
       "tokens": {
@@ -429,30 +449,30 @@ window.BENCHMARK_DATA = {
       "suites": {
         "discriminate": {
           "score": 0.4444444444444444,
-          "low": 0.12015020005205779,
-          "high": 0.6830332411973079,
+          "low": 0.05555555555555558,
+          "high": 0.8333333333333333,
           "units": 36,
           "declared": 36,
           "acc": 0.7222222222222222
         },
         "premise": {
           "score": 0.5416666666666666,
-          "low": 0.3507486535891948,
-          "high": 0.72108666268789,
+          "low": 0.25,
+          "high": 0.875,
           "units": 24,
           "declared": 24
         },
         "optimize": {
           "score": 0.5369899926316505,
-          "low": 0.3124386363673122,
-          "high": 0.755036836145003,
+          "low": 0.20044563082586173,
+          "high": 0.8664474533769239,
           "units": 12,
           "declared": 12
         },
         "forecast": {
           "score": 0.6529674723462394,
-          "low": 0.5866546758557478,
-          "high": 0.7202348010040412,
+          "low": 0.5881473668532937,
+          "high": 0.717787577839185,
           "units": 12,
           "declared": 12
         }
@@ -536,29 +556,29 @@ window.BENCHMARK_DATA = {
         "discriminate": {
           "score": 0.05555555555555558,
           "low": 0.0,
-          "high": 0.36027916969641893,
+          "high": 0.2777777777777777,
           "units": 36,
           "declared": 36,
           "acc": 0.5277777777777778
         },
         "premise": {
           "score": 0.16666666666666666,
-          "low": 0.06678676328632951,
-          "high": 0.3585307064969906,
+          "low": 0.0,
+          "high": 0.3333333333333333,
           "units": 24,
           "declared": 24
         },
         "optimize": {
           "score": 0.25593766409854907,
-          "low": 0.07977544921535815,
-          "high": 0.439041593343072,
+          "low": 0.044011219527101623,
+          "high": 0.4678641086699966,
           "units": 12,
           "declared": 12
         },
         "forecast": {
           "score": 0.3420434496961264,
-          "low": 0.25095911744065824,
-          "high": 0.45130890624976083,
+          "low": 0.23299019912493227,
+          "high": 0.45109670026732046,
           "units": 12,
           "declared": 12
         }
