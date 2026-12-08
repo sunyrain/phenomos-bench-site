@@ -6,7 +6,7 @@ window.BENCHMARK_DATA = {
     23,
     47
   ],
-  "generated_at": "2026-12-08 01:42 UTC",
+  "generated_at": "2026-12-08 06:06 UTC",
   "suites": {
     "discriminate": {
       "name": "discriminate",
@@ -71,16 +71,30 @@ window.BENCHMARK_DATA = {
       "name": "diagnosis",
       "asks": "Which reaction graph governs the samples, and with what probabilities?",
       "worlds": [
-        "hidden_networks"
+        "hidden_networks",
+        "spectral_calibration"
       ],
       "pilot": true,
       "chance": 0.6666666666666666
     },
     "counterfactual": {
       "name": "counterfactual",
-      "asks": "How does dosing order affect the product after warm preconditioning?",
+      "asks": "Predict the effects of changes in dosing, membrane opening or light.",
       "worlds": [
-        "protective_inhibitor"
+        "protective_inhibitor",
+        "osmotic_reversal",
+        "probe_backaction"
+      ],
+      "pilot": true,
+      "chance": 0.0
+    },
+    "robust_optimize": {
+      "name": "robust_optimize",
+      "asks": "Submit one feedback policy for sealed operating conditions.",
+      "worlds": [
+        "mechanism_screen",
+        "molecular_flash",
+        "water_recovery"
       ],
       "pilot": true,
       "chance": 0.0
@@ -166,12 +180,12 @@ window.BENCHMARK_DATA = {
       },
       "tokens": {
         "standard": {
-          "exchanges": 970,
-          "prompt_tokens": 35357327,
-          "cache_hit": 28301927,
-          "uncached": 7055400,
-          "completion": 751116,
-          "hit_rate": 0.8005
+          "exchanges": 982,
+          "prompt_tokens": 36288003,
+          "cache_hit": 29075149,
+          "uncached": 7212854,
+          "completion": 762249,
+          "hit_rate": 0.8012
         },
         "blocks": {
           "pairs": {
@@ -183,12 +197,12 @@ window.BENCHMARK_DATA = {
             "hit_rate": 0.8395
           },
           "premise": {
-            "exchanges": 200,
-            "prompt_tokens": 4403680,
-            "cache_hit": 3523265,
-            "uncached": 880415,
-            "completion": 125418,
-            "hit_rate": 0.8001
+            "exchanges": 212,
+            "prompt_tokens": 5334356,
+            "cache_hit": 4296487,
+            "uncached": 1037869,
+            "completion": 136551,
+            "hit_rate": 0.8054
           },
           "tasks": {
             "exchanges": 359,
@@ -445,7 +459,7 @@ window.BENCHMARK_DATA = {
       "effort": "high",
       "thinking": true,
       "color": "#c4623d",
-      "overall": 0.5440171440222502,
+      "overall": 0.5023504773555836,
       "suites": {
         "discriminate": {
           "score": 0.4444444444444444,
@@ -456,9 +470,9 @@ window.BENCHMARK_DATA = {
           "acc": 0.7222222222222222
         },
         "premise": {
-          "score": 0.5416666666666666,
-          "low": 0.25,
-          "high": 0.875,
+          "score": 0.375,
+          "low": 0.08333333333333333,
+          "high": 0.7916666666666666,
           "units": 24,
           "declared": 24
         },
@@ -487,10 +501,10 @@ window.BENCHMARK_DATA = {
           "photothermal": 1.0
         },
         "premise": {
-          "inhibition": 0.5,
+          "inhibition": 0.3333,
           "network": 0.1667,
           "resting": 1.0,
-          "resin": 0.5
+          "resin": 0.0
         },
         "optimize": {
           "electrode": 0.9311,
@@ -508,12 +522,12 @@ window.BENCHMARK_DATA = {
       "pilot_process": null,
       "tokens": {
         "standard": {
-          "exchanges": 1691,
-          "prompt_tokens": 88845305,
-          "cache_hit": 81158016,
-          "uncached": 7687289,
-          "completion": 8001171,
-          "hit_rate": 0.9135
+          "exchanges": 1757,
+          "prompt_tokens": 90757964,
+          "cache_hit": 82310656,
+          "uncached": 8447308,
+          "completion": 8488770,
+          "hit_rate": 0.9069
         },
         "blocks": {
           "pairs": {
@@ -525,12 +539,12 @@ window.BENCHMARK_DATA = {
             "hit_rate": 0.91
           },
           "premise": {
-            "exchanges": 402,
-            "prompt_tokens": 16013925,
-            "cache_hit": 14264832,
-            "uncached": 1749093,
-            "completion": 2252121,
-            "hit_rate": 0.8908
+            "exchanges": 468,
+            "prompt_tokens": 17926584,
+            "cache_hit": 15417472,
+            "uncached": 2509112,
+            "completion": 2739720,
+            "hit_rate": 0.86
           },
           "tasks": {
             "exchanges": 612,

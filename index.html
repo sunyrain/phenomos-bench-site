@@ -344,7 +344,6 @@
       </div>
       <div class="pills" id="board-tabs">
         <button class="pill-btn active" data-tab="standard" data-i18n="tab_std">标准四套件 (84)</button>
-        <button class="pill-btn" data-tab="v02" data-i18n="tab_v02">v0.2 预览 (21)</button>
         <button class="pill-btn" data-tab="pilot" data-i18n="tab_pilot">长流程 Pilot (6)</button>
         <button class="pill-btn" data-tab="heatmap" data-i18n="tab_heat">18 世界矩阵</button>
       </div>
@@ -429,7 +428,7 @@ const I18N = {
     side_title: "四维能力包络 (0.0 → 1.0)",
     sec_board_t: "完整评测榜单",
     sec_board_s: "种子 11 / 23 / 47 · 点击表头排序 · 切换至「18 世界矩阵」或「Pilot」可点开任意任务详述与轨迹",
-    tab_std: "标准四套件 (84)", tab_v02: "v0.2 预览 (21)", tab_pilot: "长流程 Pilot (6)", tab_heat: "18 世界矩阵",
+    tab_std: "标准四套件 (84)", tab_pilot: "长流程 Pilot (6)", tab_heat: "18 世界矩阵",
     sec_prof_t: "四套件能力剖面",
     sec_prof_s: "同一标尺 [0, 1] 下的横向结构对比",
     sec_tasks_t: "任务详述与代表性轨迹",
@@ -448,7 +447,7 @@ const I18N = {
     side_title: "4-Suite Envelope (0.0 → 1.0)",
     sec_board_t: "Full Leaderboard",
     sec_board_s: "Seeds 11 / 23 / 47 · click headers to sort · switch to 18-World Matrix or Pilot to open task specs & traces",
-    tab_std: "Standard (84)", tab_v02: "v0.2 Preview (21)", tab_pilot: "Process Pilot (6)", tab_heat: "18-World Matrix",
+    tab_std: "Standard (84)", tab_pilot: "Process Pilot (6)", tab_heat: "18-World Matrix",
     sec_prof_t: "Capability Profile",
     sec_prof_s: "Side-by-side comparison across all four suites on the shared [0, 1] scale",
     sec_tasks_t: "Task Specifications & Representative Trajectories",
@@ -600,54 +599,6 @@ function renderBoard() {
         renderBoard();
       };
     });
-  } else if (CURRENT_TAB === "v02") {
-    const v02Rows = [
-      {
-        id: "gpt-6.2-astra", name: "GPT-6.2 Astra", sub: "wellau · effort=medium · 21/21",
-        proc: { s: 0.06, ci: "[0.02, 0.11]", sub: "strict 0.04 · made 0.13" },
-        diag: { s: 0.98, ci: "[0.96, 1.00]", sub: "acc 1.00 (9/9)" },
-        cf:   { s: 0.63, ci: "[0.36, 0.89]", sub: "protective 0.27 · ordinary 1.00" },
-        ov:   "0.56",
-      },
-      {
-        id: "gpt-6.2-sol", name: "GPT-6.2 Sol", sub: "wellau · effort=medium · 21/21",
-        proc: { s: 0.05, ci: "[0.02, 0.08]", sub: "strict 0.00 · made 0.17" },
-        diag: { s: 0.86, ci: "[0.59, 1.00]", sub: "acc 0.89 (8/9)" },
-        cf:   { s: 0.63, ci: "[0.37, 0.87]", sub: "protective 0.28 · ordinary 0.98" },
-        ov:   "0.51",
-      },
-      {
-        id: "deepseek-flash-nothink", name: "DeepSeek-Flash (no-think)", sub: "deepseek · no-think · baseline floor",
-        proc: { s: 0.00, ci: "5/6 complete", sub: "strict 0.00 · max 3.3 mmol" },
-        diag: { s: 0.00, ci: "[0.00, 0.28]", sub: "acc 0.33 (3/9 · blind note-following)" },
-        cf:   { s: 0.27, ci: "[0.07, 0.47]", sub: "5/6 complete" },
-        ov:   "~0.09",
-      },
-    ];
-    el.innerHTML = `
-      <table>
-        <thead>
-          <tr>
-            <th>${LANG === "zh" ? "模型" : "Model"}</th>
-            <th><a href="task.html?suite=process&world=long_bench" target="_blank" style="color:inherit;text-decoration:none">Process (6u) ↗</a></th>
-            <th><a href="task.html?suite=diagnosis&world=hidden_networks" target="_blank" style="color:inherit;text-decoration:none">Diagnosis (9u) ↗</a></th>
-            <th><a href="task.html?suite=counterfactual&world=protective_inhibitor" target="_blank" style="color:inherit;text-decoration:none">Counterfactual (6u) ↗</a></th>
-            <th>v0.2 Mean</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${v02Rows.map(r => `
-            <tr>
-              <td><span class="swatch" style="background:${PALETTE[r.id] || "#64748b"}"></span><span class="m-name">${r.name}</span><span class="m-sub">${r.sub}</span></td>
-              <td><span class="sc-main">${r.proc.s.toFixed(2)}</span><span class="sc-ci">${r.proc.ci} · ${r.proc.sub}</span></td>
-              <td><span class="sc-main">${r.diag.s.toFixed(2)}</span><span class="sc-ci">${r.diag.ci} · ${r.diag.sub}</span></td>
-              <td><span class="sc-main">${r.cf.s.toFixed(2)}</span><span class="sc-ci">${r.cf.ci} · ${r.cf.sub}</span></td>
-              <td><span class="sc-ov">${r.ov}</span></td>
-            </tr>
-          `).join("")}
-        </tbody>
-      </table>
-    `;
   } else if (CURRENT_TAB === "pilot") {
     const pilots = DATA.models.filter(m => m.pilot_process);
     el.innerHTML = `
