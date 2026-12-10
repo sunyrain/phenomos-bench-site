@@ -6,7 +6,7 @@ window.BENCHMARK_DATA = {
     23,
     47
   ],
-  "generated_at": "2026-12-08 06:06 UTC",
+  "generated_at": "2026-12-10 17:23 UTC",
   "suites": {
     "discriminate": {
       "name": "discriminate",
@@ -105,7 +105,7 @@ window.BENCHMARK_DATA = {
       "id": "gpt-6.2-astra",
       "name": "GPT-6.2 Astra",
       "family": "Astra",
-      "provider": "wellau",
+      "provider": "OpenAI",
       "effort": "medium",
       "thinking": true,
       "color": "#1f2937",
@@ -227,7 +227,7 @@ window.BENCHMARK_DATA = {
       "id": "gpt-6.2-sol",
       "name": "GPT-6.2 Sol",
       "family": "Sol",
-      "provider": "wellau",
+      "provider": "OpenAI",
       "effort": "medium",
       "thinking": true,
       "color": "#475569",
@@ -333,7 +333,7 @@ window.BENCHMARK_DATA = {
       "id": "gpt-6-astra",
       "name": "GPT-6 Astra",
       "family": "Astra",
-      "provider": "wellau",
+      "provider": "OpenAI",
       "effort": "medium",
       "thinking": true,
       "color": "#7c8ea6",
@@ -455,7 +455,7 @@ window.BENCHMARK_DATA = {
       "id": "deepseek-flash-think",
       "name": "DeepSeek-Flash (think)",
       "family": "DeepSeek",
-      "provider": "deepseek",
+      "provider": "DeepSeek",
       "effort": "high",
       "thinking": true,
       "color": "#c4623d",
@@ -558,11 +558,117 @@ window.BENCHMARK_DATA = {
       }
     },
     {
+      "id": "doubao-seed-evolving",
+      "name": "Doubao-Seed-Evolving",
+      "family": "Doubao",
+      "provider": "ByteDance",
+      "effort": "medium",
+      "thinking": true,
+      "color": "#3b7a6b",
+      "overall": 0.3890866427729916,
+      "suites": {
+        "discriminate": {
+          "score": 0.2777777777777777,
+          "low": 0.0,
+          "high": 0.7222222222222223,
+          "units": 36,
+          "declared": 36,
+          "acc": 0.6388888888888888
+        },
+        "premise": {
+          "score": 0.3333333333333333,
+          "low": 0.0,
+          "high": 0.6666666666666666,
+          "units": 24,
+          "declared": 24
+        },
+        "optimize": {
+          "score": 0.5049462287980953,
+          "low": 0.21536979310541535,
+          "high": 0.7610613201882259,
+          "units": 12,
+          "declared": 12
+        },
+        "forecast": {
+          "score": 0.4402892311827602,
+          "low": 0.42166435430557825,
+          "high": 0.4600974260845197,
+          "units": 12,
+          "declared": 12
+        }
+      },
+      "worlds": {
+        "discriminate": {
+          "network": 1.0,
+          "inhibition": 0.0,
+          "resting": 1.0,
+          "crystal": 0.0,
+          "resin": 0.0,
+          "photothermal": 0.3333
+        },
+        "premise": {
+          "inhibition": 0.0,
+          "network": 0.5,
+          "resting": 0.8333,
+          "resin": 0.0
+        },
+        "optimize": {
+          "electrode": 0.6882,
+          "dialysis": 0.0577,
+          "crystal": 0.8339,
+          "resin": 0.4399
+        },
+        "forecast": {
+          "electrode": 0.4203,
+          "dialysis": 0.4454,
+          "crystal": 0.4231,
+          "resin": 0.4724
+        }
+      },
+      "pilot_process": null,
+      "tokens": {
+        "standard": {
+          "exchanges": 1163,
+          "prompt_tokens": 53247969,
+          "cache_hit": 44131984,
+          "uncached": 9115985,
+          "completion": 1645429,
+          "hit_rate": 0.8288
+        },
+        "blocks": {
+          "pairs": {
+            "exchanges": 470,
+            "prompt_tokens": 23841628,
+            "cache_hit": 19714599,
+            "uncached": 4127029,
+            "completion": 651616,
+            "hit_rate": 0.8269
+          },
+          "premise": {
+            "exchanges": 315,
+            "prompt_tokens": 12721235,
+            "cache_hit": 10536898,
+            "uncached": 2184337,
+            "completion": 472102,
+            "hit_rate": 0.8283
+          },
+          "tasks": {
+            "exchanges": 378,
+            "prompt_tokens": 16685106,
+            "cache_hit": 13880487,
+            "uncached": 2804619,
+            "completion": 521711,
+            "hit_rate": 0.8319
+          }
+        }
+      }
+    },
+    {
       "id": "deepseek-flash-nothink",
       "name": "DeepSeek-Flash (no-think)",
       "family": "DeepSeek",
-      "provider": "deepseek",
-      "effort": "high",
+      "provider": "DeepSeek",
+      "effort": "none",
       "thinking": false,
       "color": "#d9a087",
       "overall": 0.2050508340042244,
@@ -659,6 +765,112 @@ window.BENCHMARK_DATA = {
             "uncached": 2498955,
             "completion": 199895,
             "hit_rate": 0.9595
+          }
+        }
+      }
+    },
+    {
+      "id": "doubao-2.1-lite-nothink",
+      "name": "Doubao-2.1-Lite (no-think)",
+      "family": "Doubao",
+      "provider": "ByteDance",
+      "effort": "minimal",
+      "thinking": false,
+      "color": "#86b2a6",
+      "overall": null,
+      "suites": {
+        "discriminate": {
+          "score": 0.0,
+          "low": 0.0,
+          "high": 0.1428571428571428,
+          "units": 35,
+          "declared": 36,
+          "acc": 0.45714285714285713
+        },
+        "premise": {
+          "score": 0.18181818181818182,
+          "low": 0.0,
+          "high": 0.4,
+          "units": 22,
+          "declared": 24
+        },
+        "optimize": {
+          "score": 0.316507453919486,
+          "low": 0.032838777309525426,
+          "high": 0.7420104688344269,
+          "units": 10,
+          "declared": 12
+        },
+        "forecast": {
+          "score": 0.31952414505243465,
+          "low": 0.2109068348522872,
+          "high": 0.4597665809702884,
+          "units": 12,
+          "declared": 12
+        }
+      },
+      "worlds": {
+        "discriminate": {
+          "network": 0.0,
+          "inhibition": 0.3333,
+          "resting": 0.0,
+          "crystal": 0.0,
+          "resin": 0.0,
+          "photothermal": 0.3333
+        },
+        "premise": {
+          "inhibition": 0.0,
+          "network": 0.25,
+          "resting": 0.5,
+          "resin": 0.0
+        },
+        "optimize": {
+          "electrode": 0.6745,
+          "dialysis": 0.0657,
+          "crystal": 0.7645,
+          "resin": 0.0
+        },
+        "forecast": {
+          "electrode": 0.1849,
+          "dialysis": 0.5174,
+          "crystal": 0.2889,
+          "resin": 0.2869
+        }
+      },
+      "pilot_process": null,
+      "tokens": {
+        "standard": {
+          "exchanges": 1525,
+          "prompt_tokens": 90967696,
+          "cache_hit": 49981771,
+          "uncached": 40985925,
+          "completion": 384721,
+          "hit_rate": 0.5494
+        },
+        "blocks": {
+          "pairs": {
+            "exchanges": 638,
+            "prompt_tokens": 37430941,
+            "cache_hit": 19189773,
+            "uncached": 18241168,
+            "completion": 158588,
+            "hit_rate": 0.5127
+          },
+          "premise": {
+            "exchanges": 286,
+            "prompt_tokens": 8188872,
+            "cache_hit": 2721120,
+            "uncached": 5467752,
+            "completion": 85169,
+            "hit_rate": 0.3323
+          },
+          "tasks": {
+            "exchanges": 601,
+            "prompt_tokens": 45347883,
+            "cache_hit": 28070878,
+            "uncached": 17277005,
+            "completion": 140964,
+            "hit_rate": 0.619
           }
         }
       }

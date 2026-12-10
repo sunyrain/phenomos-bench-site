@@ -70,9 +70,104 @@
   /* Container */
   .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px 96px; }
 
+  /* World Track Switcher (Phenomos Multi-World Bar) */
+  .world-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; flex-wrap: wrap;
+    padding: 16px 0 0;
+  }
+  .world-tabs {
+    display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  }
+  .world-tab {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 6px 13px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--bg);
+    color: var(--ink-2); font-size: 13px; font-weight: 550;
+    cursor: pointer; transition: all .15s;
+  }
+  .world-tab:hover { border-color: var(--border-strong); color: var(--ink); }
+  .world-tab.active {
+    border-color: var(--ink); background: var(--ink); color: #ffffff;
+  }
+  .world-tab.planned { color: var(--muted); background: var(--subtle); }
+  .world-tab.planned:hover { color: var(--ink-2); border-color: var(--border-strong); background: var(--bg); }
+  .world-tab.planned.active {
+    border-color: var(--ink-2); background: var(--ink-2); color: #ffffff;
+  }
+  .w-dot {
+    width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0;
+    background: var(--accent);
+  }
+  .world-tab.active .w-dot { background: #f29d79; }
+  .world-tab.planned .w-dot { background: var(--border-strong); }
+  .world-tab.planned.active .w-dot { background: #d4d4d8; }
+  .w-badge {
+    font-family: var(--mono); font-size: 10px; font-weight: 600;
+    letter-spacing: 0.03em; text-transform: uppercase;
+    padding: 1px 6px; border-radius: 999px;
+    background: rgba(0, 0, 0, 0.05); color: var(--muted);
+  }
+  .world-tab.active .w-badge { background: rgba(255, 255, 255, 0.16); color: rgba(255, 255, 255, 0.9); }
+  .world-bar-hint {
+    font-family: var(--mono); font-size: 11.5px; color: var(--muted);
+  }
+
+  /* Reserved World Preview Panel */
+  .reserved-stage {
+    margin-top: 24px;
+    border: 1px solid var(--border); border-radius: 16px;
+    background: var(--bg); padding: 34px 32px;
+  }
+  .reserved-head {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    gap: 20px; flex-wrap: wrap; padding-bottom: 22px;
+    border-bottom: 1px solid #f2f2f3;
+  }
+  .reserved-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--mono); font-size: 11px; font-weight: 600;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--accent); background: var(--accent-soft);
+    padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
+  }
+  .reserved-stage h2 {
+    margin: 0; font-family: var(--serif); font-size: 28px; font-weight: 500;
+    letter-spacing: -0.015em; color: var(--ink);
+  }
+  .reserved-stage .reserved-desc {
+    margin: 8px 0 0; font-size: 14.5px; color: var(--ink-2); max-width: 720px; line-height: 1.65;
+  }
+  .reserved-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px;
+    margin-top: 24px;
+  }
+  .reserved-card {
+    border-top: 1px solid var(--ink); padding-top: 14px;
+  }
+  .reserved-card h3 {
+    margin: 0 0 8px; font-size: 14px; font-weight: 650; color: var(--ink);
+  }
+  .reserved-card p, .reserved-card li {
+    margin: 0; font-size: 13px; color: var(--muted); line-height: 1.65;
+  }
+  .reserved-card ul { margin: 0; padding-left: 16px; }
+  .reserved-card li { margin-bottom: 4px; }
+  .reserved-foot {
+    margin-top: 26px; padding-top: 18px; border-top: 1px solid #f2f2f3;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap;
+  }
+  .back-btn {
+    background: var(--ink); color: #ffffff; border: none;
+    border-radius: 999px; padding: 8px 16px; font-size: 13px; font-weight: 550;
+    cursor: pointer; transition: opacity .15s;
+  }
+  .back-btn:hover { opacity: 0.86; }
+
   /* Compact Editorial Hero — Immediate Above-the-Fold Narrative */
   .hero {
-    padding: 34px 0 22px;
+    padding: 24px 0 22px;
   }
   .hero-row {
     display: flex; align-items: flex-end; justify-content: space-between;
@@ -277,6 +372,7 @@
   @media (max-width: 860px) {
     .hbar-row { grid-template-columns: 150px 1fr 86px; gap: 12px; }
     .method-grid { grid-template-columns: repeat(2, 1fr); }
+    .reserved-grid { grid-template-columns: 1fr; }
   }
   @media (max-width: 560px) {
     .method-grid { grid-template-columns: 1fr; }
@@ -304,13 +400,24 @@
 </header>
 
 <main class="wrap">
+  <!-- Phenomos Multi-World Switcher -->
+  <div class="world-bar" aria-label="World Tracks">
+    <div class="world-tabs" id="world-tabs"></div>
+    <div class="world-bar-hint" id="world-bar-hint"></div>
+  </div>
+
+  <!-- Reserved World Preview (shown when a planned track is selected) -->
+  <div id="reserved-view" style="display:none"></div>
+
+  <!-- Live World View (ChemWorld) -->
+  <div id="live-world-view">
   <!-- Compact Hero + Immediate Centerpiece Visual -->
   <div class="hero" id="overview">
-    <div class="hero-kicker" data-i18n="kicker">Programmable Physical-Chemistry Worlds · Tool-Free Evaluation</div>
+    <div class="hero-kicker" data-i18n="kicker">PHENOMOS · ChemWorld Track · Tool-Free Evaluation</div>
     <div class="hero-row">
       <div>
-        <h1 data-i18n="hero_title">PHENOMOS-Bench：自主科学发现评测基准</h1>
-        <p class="hero-sub" data-i18n="hero_desc">在完全隔离、规律已知的可编程化学实验室中，评估大模型通过自主实验完成机制辨别、前提纠偏、工艺优化与未观测预测的能力（统一归零至 [0, 1]）。</p>
+        <h1 data-i18n="hero_title">ChemWorld：物理化学自主科学发现榜单</h1>
+        <p class="hero-sub" data-i18n="hero_desc">PHENOMOS-Bench 的首个正式发布世界赛道。在完全隔离、规律已知的可编程化学实验室中，评估大模型通过自主实验完成机制辨别、前提纠偏、工艺优化与未观测预测的能力（统一归零至 [0, 1]）。</p>
       </div>
       <div class="hero-chips" id="hero-meta"></div>
     </div>
@@ -377,22 +484,25 @@
     <div class="editorial-note" id="audit-note" style="margin-top:28px"></div>
     <div class="code-wrap">
       <button class="copy-btn" id="copy-cli">Copy</button>
-      <pre id="cli-code">export PYTHONPATH=.
-# 查看 84 单元设计清单（&lt; 1 秒）
-uv run --no-sync python -m benchmark manifest
+      <pre id="cli-code">pip install phenomos-bench
+
+# 查看 84 单元标准设计清单（&lt; 1 秒）
+phenomos-bench manifest
 
 # 使用任意 OpenAI 兼容接口运行标准 conversation 基准
-uv run --no-sync python -m benchmark run runs/my-model \
+phenomos-bench run runs/my-model \
   --provider openai_compatible --base-url https://api.example.com/v1 \
   --key-env OPENAI_API_KEY --model my-model-id --workers 4
 
 # 输出 Markdown 榜单与 JSON 明细
-uv run --no-sync python -m benchmark score MyModel=runs/my-model --json runs/my-model/scores.json</pre>
+phenomos-bench score MyModel=runs/my-model --json runs/my-model/scores.json</pre>
     </div>
   </section>
 
+  </div><!-- /#live-world-view -->
+
   <footer>
-    <span>PHENOMOS-Bench v0.1</span>
+    <span>PHENOMOS-Bench · ChemWorld v0.1</span>
     <span id="gen-time"></span>
   </footer>
 </main>
@@ -412,17 +522,100 @@ const PALETTE = {
 function colorOf(m) { return PALETTE[m.id] || m.color; }
 
 let LANG = "zh";
+let ACTIVE_WORLD = "chemworld";
 let ACTIVE_METRIC = "overall";
 let CURRENT_TAB = "standard";
 let SORT_KEY = "overall";
 let SORT_DIR = -1;
 
+// Multi-World Registry: ChemWorld is live; additional domains are reserved on the same Phenomos kernel.
+const WORLD_TRACKS = [
+  {
+    id: "chemworld",
+    name: "ChemWorld",
+    status: "live",
+    badge: { zh: "Live · v0.1", en: "Live · v0.1" },
+  },
+  {
+    id: "matworld",
+    name: "MatWorld",
+    status: "planned",
+    badge: { zh: "预留赛道", en: "Planned" },
+    pkg: "phenomos-matworld",
+    extra: "phenomos[matworld]",
+    title: {
+      zh: "MatWorld：材料与电化学发现赛道",
+      en: "MatWorld: Materials & Electrochemistry Track",
+    },
+    desc: {
+      zh: "面向电化学循环、相变稳定性与输运机制的可编程材料实验世界。沿用 Phenomos 统一的隔离协议、WorldCard 校验与四套件 [0, 1] 计分体系。",
+      en: "Programmable materials and electrochemistry laboratories covering cycling degradation, phase stability, and transport laws—running on the shared Phenomos kernel, WorldCard verification, and [0, 1] four-suite scoring.",
+    },
+    laws: {
+      zh: ["固态/液态电解质输运与界面阻抗", "充放电衰减机制与热失控边界", "相图调控与多步烧结工艺优化"],
+      en: ["Electrolyte transport & interfacial impedance", "Cycling degradation mechanisms & thermal boundaries", "Phase-diagram mapping & multi-step synthesis optimization"],
+    },
+    instruments: {
+      zh: ["恒流充放电测试仪 (Galvanostat)", "电化学阻抗谱 (EIS)", "原位 XRD / 差示扫描量热 (DSC)"],
+      en: ["Galvanostatic cycler", "Electrochemical impedance spectroscopy (EIS)", "Operando XRD / Differential scanning calorimetry (DSC)"],
+    },
+  },
+  {
+    id: "bioworld",
+    name: "BioWorld",
+    status: "planned",
+    badge: { zh: "预留赛道", en: "Planned" },
+    pkg: "phenomos-bioworld",
+    extra: "phenomos[bioworld]",
+    title: {
+      zh: "BioWorld：定量生物与调控网络赛道",
+      en: "BioWorld: Quantitative Biology & Regulatory Circuits Track",
+    },
+    desc: {
+      zh: "面向酶动力学、基因调控回路与代谢通量的可编程湿实验世界。在严格样本消耗与检测噪声约束下，评测自主假设提出与干预实验设计能力。",
+      en: "Programmable wet-lab worlds for enzyme kinetics, gene regulatory circuits, and metabolic flux—evaluating autonomous hypothesis testing and intervention design under realistic sample budgets and assay noise.",
+    },
+    laws: {
+      zh: ["竞争/非竞争/变构酶抑制机制辨别", "反馈回路拓扑识别与错误先验纠偏", "发酵与表达条件多变量产率优化"],
+      en: ["Competitive / non-competitive / allosteric inhibition", "Feedback circuit topology & premise correction", "Multi-factor expression & fermentation yield optimization"],
+    },
+    instruments: {
+      zh: ["酶标仪荧光/吸光度动力学读数", "微流控扰动与单细胞流式分析", "质谱代谢物定量通道"],
+      en: ["Plate-reader fluorescence & absorbance kinetics", "Microfluidic perturbation & flow cytometry", "Mass-spectrometry metabolite quantification"],
+    },
+  },
+  {
+    id: "physworld",
+    name: "PhysWorld",
+    status: "planned",
+    badge: { zh: "预留赛道", en: "Planned" },
+    pkg: "phenomos-physworld",
+    extra: "phenomos[physworld]",
+    title: {
+      zh: "PhysWorld：实验物理与非线性控制赛道",
+      en: "PhysWorld: Experimental Physics & Nonlinear Systems Track",
+    },
+    desc: {
+      zh: "面向光学干涉、耦合振子与相变临界现象的可编程实验台。考验研究者在有限测量次数与仪器量程内识别底层物理方程与控制边界的能力。",
+      en: "Programmable optical, coupled-oscillator, and critical-phenomena benches testing equation discovery, regime boundary localization, and control under finite measurement budgets and instrument ranges.",
+    },
+    laws: {
+      zh: ["耦合非线性振子与分岔边界定位", "耗散/噪声驱动下的有效定律辨别", "未观测频段与极端工况响应预测"],
+      en: ["Coupled nonlinear oscillators & bifurcation boundaries", "Law discrimination under dissipation and noise", "Held-out regime & extreme-condition forecasting"],
+    },
+    instruments: {
+      zh: ["可调谐激光与干涉仪阵列", "锁相放大器与频谱分析仪", "低温恒温器与磁场扫描台"],
+      en: ["Tunable laser & interferometer bench", "Lock-in amplifier & spectrum analyzer", "Cryostat & magnetic-field sweep stage"],
+    },
+  },
+];
+
 const I18N = {
   zh: {
     nav_over: "总览", nav_board: "排行榜", nav_tasks: "任务与轨迹", nav_prof: "分项对比", nav_meth: "规则与复现",
-    kicker: "Programmable Physical-Chemistry Worlds · Tool-Free Evaluation",
-    hero_title: "PHENOMOS-Bench：自主科学发现评测基准",
-    hero_desc: "在完全隔离、规律已知的可编程化学实验室中，评估大模型通过自主实验完成机制辨别、前提纠偏、工艺优化与未观测预测的能力（统一归零至 [0, 1]）。",
+    kicker: "PHENOMOS · ChemWorld Track · Tool-Free Evaluation",
+    hero_title: "ChemWorld：物理化学自主科学发现榜单",
+    hero_desc: "PHENOMOS-Bench 的首个正式发布世界赛道。在完全隔离、规律已知的可编程化学实验室中，评估大模型通过自主实验完成机制辨别、前提纠偏、工艺优化与未观测预测的能力（统一归零至 [0, 1]）。",
     sec_over_t: "核心得分总览",
     sec_over_s: "标准 conversation 协议 · 84 单元 · 种子 11 / 23 / 47 · 附 95% 置信区间",
     side_title: "四维能力包络 (0.0 → 1.0)",
@@ -439,9 +632,9 @@ const I18N = {
   },
   en: {
     nav_over: "Overview", nav_board: "Leaderboard", nav_tasks: "Tasks & Traces", nav_prof: "Profile", nav_meth: "Methodology",
-    kicker: "Programmable Physical-Chemistry Worlds · Tool-Free Evaluation",
-    hero_title: "PHENOMOS-Bench: Autonomous Discovery Benchmark",
-    hero_desc: "Evaluating tool-free models inside isolated, programmable physical-chemistry laboratories across discrimination, premise correction, optimization, and forecasting (calibrated to [0, 1]).",
+    kicker: "PHENOMOS · ChemWorld Track · Tool-Free Evaluation",
+    hero_title: "ChemWorld: Autonomous Physical-Chemistry Discovery",
+    hero_desc: "The inaugural live world track of PHENOMOS-Bench. Evaluating tool-free models inside isolated, programmable physical-chemistry laboratories across discrimination, premise correction, optimization, and forecasting (calibrated to [0, 1]).",
     sec_over_t: "Benchmark Overview",
     sec_over_s: "Standard conversation protocol · 84 units · seeds 11 / 23 / 47 · 95% confidence intervals",
     side_title: "4-Suite Envelope (0.0 → 1.0)",
@@ -461,12 +654,98 @@ const I18N = {
 function fmtM(n) { return (n / 1e6).toFixed(1) + "M"; }
 function fmtPct(r) { return (r * 100).toFixed(1) + "%"; }
 
+function renderWorldBar() {
+  const tabsEl = document.getElementById("world-tabs");
+  tabsEl.innerHTML = WORLD_TRACKS.map(w => {
+    const active = w.id === ACTIVE_WORLD ? "active" : "";
+    const planned = w.status === "planned" ? "planned" : "";
+    return `
+      <button class="world-tab ${planned} ${active}" data-world-track="${w.id}">
+        <span class="w-dot"></span>
+        <span>${w.name}</span>
+        <span class="w-badge">${w.badge[LANG]}</span>
+      </button>
+    `;
+  }).join("");
+  tabsEl.querySelectorAll(".world-tab").forEach(btn => {
+    btn.onclick = () => {
+      ACTIVE_WORLD = btn.getAttribute("data-world-track");
+      renderWorldBar();
+      renderWorldView();
+    };
+  });
+  document.getElementById("world-bar-hint").textContent = LANG === "zh"
+    ? "同一 Phenomos 内核 · 多学科世界插件化扩展"
+    : "Shared Phenomos Kernel · Pluggable Domain Worlds";
+}
+
+function renderWorldView() {
+  const liveEl = document.getElementById("live-world-view");
+  const resEl = document.getElementById("reserved-view");
+  const track = WORLD_TRACKS.find(w => w.id === ACTIVE_WORLD) || WORLD_TRACKS[0];
+  if (track.status === "live") {
+    liveEl.style.display = "";
+    resEl.style.display = "none";
+    return;
+  }
+  liveEl.style.display = "none";
+  resEl.style.display = "";
+  resEl.innerHTML = `
+    <div class="reserved-stage">
+      <div class="reserved-head">
+        <div>
+          <div class="reserved-pill">${LANG === "zh" ? "预留世界赛道 · 插件位已就绪" : "Reserved World Track · Plugin Slot Ready"}</div>
+          <h2>${track.title[LANG]}</h2>
+          <p class="reserved-desc">${track.desc[LANG]}</p>
+        </div>
+      </div>
+      <div class="reserved-grid">
+        <div class="reserved-card">
+          <h3>${LANG === "zh" ? "规划探索的底层规律" : "Planned Domain Laws"}</h3>
+          <ul>${track.laws[LANG].map(x => `<li>${x}</li>`).join("")}</ul>
+        </div>
+        <div class="reserved-card">
+          <h3>${LANG === "zh" ? "规划实验台与仪器" : "Planned Bench &amp; Instruments"}</h3>
+          <ul>${track.instruments[LANG].map(x => `<li>${x}</li>`).join("")}</ul>
+        </div>
+        <div class="reserved-card">
+          <h3>${LANG === "zh" ? "统一插件接入契约 (PyPI)" : "Unified Plugin Contract (PyPI)"}</h3>
+          <p>${LANG === "zh"
+            ? `独立依赖隔离，通过 <code>phenomos.worlds</code> entry-point 自动注册至同一 CLI、Studio 与 Leaderboard：`
+            : `Isolated domain dependencies auto-discovered by the Phenomos CLI, Studio, and Leaderboard via <code>phenomos.worlds</code>:`}</p>
+          <pre style="margin-top:10px;padding:10px 12px;font-size:11.5px">pip install "${track.extra}"
+# or plugin package:
+pip install phenomos ${track.pkg}
+phenomos bench run --world ${track.id}</pre>
+        </div>
+      </div>
+      <div class="reserved-foot">
+        <span style="font-size:13px;color:var(--muted)">
+          ${LANG === "zh"
+            ? "当前正式开放评测与完整榜单的赛道为 ChemWorld v0.1。"
+            : "ChemWorld v0.1 is currently live with full evaluation results and trajectories."}
+        </span>
+        <button class="back-btn" id="back-to-chemworld">
+          ${LANG === "zh" ? "← 返回 ChemWorld 正式榜单" : "← Back to ChemWorld Leaderboard"}
+        </button>
+      </div>
+    </div>
+  `;
+  document.getElementById("back-to-chemworld").onclick = () => {
+    ACTIVE_WORLD = "chemworld";
+    renderWorldBar();
+    renderWorldView();
+  };
+}
+
 function applyI18n() {
   document.querySelectorAll("[data-i18n]").forEach(el => {
     const k = el.getAttribute("data-i18n");
     if (I18N[LANG][k]) el.textContent = I18N[LANG][k];
   });
   document.getElementById("lang-toggle").textContent = LANG === "zh" ? "EN" : "中文";
+  renderWorldBar();
+  renderWorldView();
   renderHeroMeta();
   renderHBar();
   renderBoard();
@@ -474,30 +753,47 @@ function applyI18n() {
   renderMethods();
 }
 
+function overallVal(m) {
+  if (typeof m.overall === "number") return m.overall;
+  const ks = ["discriminate", "premise", "optimize", "forecast"];
+  const vals = ks.map(k => m.suites[k]?.score).filter(v => typeof v === "number");
+  return vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : 0;
+}
+
+function modelCoverage(m) {
+  const ks = ["discriminate", "premise", "optimize", "forecast"];
+  let done = 0, total = 0;
+  ks.forEach(k => {
+    const s = m.suites[k];
+    if (s) { done += (s.completed ?? 0); total += (s.total ?? 0); }
+  });
+  return { done, total };
+}
+
 function renderHeroMeta() {
   const ms = DATA.models;
-  const minOv = Math.min(...ms.map(m => m.overall)).toFixed(2);
-  const maxOv = Math.max(...ms.map(m => m.overall)).toFixed(2);
+  const minOv = Math.min(...ms.map(overallVal)).toFixed(2);
+  const maxOv = Math.max(...ms.map(overallVal)).toFixed(2);
   document.getElementById("hero-meta").innerHTML = `
     <span><strong>84 + 6</strong> ${LANG === "zh" ? "单元" : "units"}</span>
     <span><strong>${minOv}–${maxOv}</strong> ${LANG === "zh" ? "分数跨度" : "range"}</span>
-    <span><strong>${ms.length}</strong> ${LANG === "zh" ? "完整模型" : "models"}</span>
+    <span><strong>${ms.length}</strong> ${LANG === "zh" ? "评测模型" : "models"}</span>
   `;
 }
 
 function renderHBar() {
   const k = ACTIVE_METRIC;
   const rows = [...DATA.models].sort((a, b) => {
-    const va = k === "overall" ? a.overall : (a.suites[k]?.score ?? -1);
-    const vb = k === "overall" ? b.overall : (b.suites[k]?.score ?? -1);
+    const va = k === "overall" ? overallVal(a) : (a.suites[k]?.score ?? -1);
+    const vb = k === "overall" ? overallVal(b) : (b.suites[k]?.score ?? -1);
     return vb - va;
   });
 
   // Full-width AA-style Vertical Bar Chart with 95% CI Whiskers
-  const W = 960, H = 300, padL = 44, padR = 24, padT = 30, padB = 58;
+  const W = 1080, H = 308, padL = 44, padR = 24, padT = 30, padB = 60;
   const plotW = W - padL - padR, plotH = H - padT - padB;
   const slotW = plotW / rows.length;
-  const barW = Math.min(72, slotW * 0.42);
+  const barW = Math.min(68, slotW * 0.42);
 
   let svg = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">`;
   for (let i = 0; i <= 5; i++) {
@@ -508,12 +804,14 @@ function renderHBar() {
   }
   rows.forEach((m, i) => {
     const s = k === "overall" ? null : m.suites[k];
-    const val = k === "overall" ? m.overall : (s?.score ?? 0);
+    const isPartial = k === "overall" && typeof m.overall !== "number";
+    const val = k === "overall" ? overallVal(m) : (s?.score ?? 0);
     const cx = padL + i * slotW + slotW / 2;
     const bh = Math.max(2, val * plotH);
     const x = cx - barW / 2;
     const y = padT + plotH - bh;
-    svg += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="6" fill="${colorOf(m)}"><title>${m.name}: ${val.toFixed(2)}</title></rect>`;
+    const valTxt = isPartial ? `${val.toFixed(2)}*` : val.toFixed(2);
+    svg += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="6" fill="${colorOf(m)}" opacity="${isPartial ? "0.82" : "1"}"><title>${m.name}: ${valTxt}</title></rect>`;
     if (s) {
       const yLo = padT + plotH * (1 - s.low);
       const yHi = padT + plotH * (1 - s.high);
@@ -522,9 +820,9 @@ function renderHBar() {
       svg += `<line x1="${(cx-6).toFixed(1)}" y1="${yLo.toFixed(1)}" x2="${(cx+6).toFixed(1)}" y2="${yLo.toFixed(1)}" stroke="#111111" stroke-width="1.35" opacity="0.55" />`;
     }
     const labelY = s ? Math.min(y - 8, padT + plotH * (1 - s.high) - 7) : y - 9;
-    svg += `<text x="${cx.toFixed(1)}" y="${Math.max(15, labelY).toFixed(1)}" text-anchor="middle" font-size="13.5" font-family="ui-monospace,monospace" font-weight="700" fill="#111111">${val.toFixed(2)}</text>`;
-    svg += `<text x="${cx.toFixed(1)}" y="${H - 30}" text-anchor="middle" font-size="12.5" font-weight="600" fill="#111111">${m.name}</text>`;
-    svg += `<text x="${cx.toFixed(1)}" y="${H - 13}" text-anchor="middle" font-size="10.5" font-family="ui-monospace,monospace" fill="#71717a">${m.provider} · ${m.effort}</text>`;
+    svg += `<text x="${cx.toFixed(1)}" y="${Math.max(15, labelY).toFixed(1)}" text-anchor="middle" font-size="13" font-family="ui-monospace,monospace" font-weight="700" fill="#111111">${valTxt}</text>`;
+    svg += `<text x="${cx.toFixed(1)}" y="${H - 31}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#111111">${m.name}</text>`;
+    svg += `<text x="${cx.toFixed(1)}" y="${H - 14}" text-anchor="middle" font-size="10" font-family="ui-monospace,monospace" fill="#71717a">${m.provider} · ${m.effort}</text>`;
   });
   svg += `</svg>`;
   document.getElementById("hero-vchart").innerHTML = svg;
@@ -532,10 +830,10 @@ function renderHBar() {
   const dsT = DATA.models.find(m => m.id === "deepseek-flash-think");
   const dsN = DATA.models.find(m => m.id === "deepseek-flash-nothink");
   if (dsT && dsN) {
-    const diff = (dsT.overall - dsN.overall).toFixed(2);
+    const diff = (overallVal(dsT) - overallVal(dsN)).toFixed(2);
     document.getElementById("ablation-note").innerHTML = LANG === "zh"
-      ? `<span><strong>核心结论：</strong>跨档次清晰拉开 <strong>0.21 → 0.54 → 0.77–0.84</strong>；同一模型 <code>DeepSeek-Flash</code> 开启思考链后综合分跃升 <strong>+${diff}</strong>，交互轮数反降一半。</span>`
-      : `<span><strong>Key Takeaway:</strong> Clean tier separation (<strong>0.21 → 0.54 → 0.77–0.84</strong>); enabling thinking on <code>DeepSeek-Flash</code> lifts overall score by <strong>+${diff}</strong> while halving turns.</span>`;
+      ? `<span><strong>核心结论：</strong>跨档次清晰拉开 <strong>0.20–0.21 → 0.39–0.50 → 0.77–0.84</strong>；无思考模型均跌至 ~0.21 附近，同一模型 <code>DeepSeek-Flash</code> 开启思考链后综合分跃升 <strong>+${diff}</strong>，交互轮数反降一半。</span>`
+      : `<span><strong>Key Takeaway:</strong> Clean tier separation (<strong>0.20–0.21 → 0.39–0.50 → 0.77–0.84</strong>); non-thinking models collapse to ~0.21, while enabling thinking on <code>DeepSeek-Flash</code> lifts overall score by <strong>+${diff}</strong> while halving turns.</span>`;
   }
 }
 
@@ -549,8 +847,8 @@ function renderBoard() {
   const el = document.getElementById("board-container");
   if (CURRENT_TAB === "standard") {
     const sorted = [...DATA.models].sort((a, b) => {
-      const va = SORT_KEY === "overall" ? a.overall : (a.suites[SORT_KEY]?.score ?? -1);
-      const vb = SORT_KEY === "overall" ? b.overall : (b.suites[SORT_KEY]?.score ?? -1);
+      const va = SORT_KEY === "overall" ? overallVal(a) : (a.suites[SORT_KEY]?.score ?? -1);
+      const vb = SORT_KEY === "overall" ? overallVal(b) : (b.suites[SORT_KEY]?.score ?? -1);
       return (va - vb) * SORT_DIR;
     });
     const cols = [
@@ -584,7 +882,7 @@ function renderBoard() {
                 <td>${scCell(m.suites.premise, false)}</td>
                 <td>${scCell(m.suites.optimize, false)}</td>
                 <td>${scCell(m.suites.forecast, false)}</td>
-                <td><span class="sc-ov">${m.overall.toFixed(2)}</span></td>
+                <td><span class="sc-ov">${typeof m.overall === "number" ? m.overall.toFixed(2) : overallVal(m).toFixed(2) + "*"}</span>${typeof m.overall !== "number" ? `<span class="sc-ci">${modelCoverage(m).done}/${modelCoverage(m).total}</span>` : ""}</td>
                 <td><span class="sc-main" style="font-size:12.5px;font-weight:500">${fmtM(t.uncached)} / ${fmtM(t.completion)}</span><span class="sc-ci">${t.exchanges} calls · ${fmtM(t.cache_hit)} cached</span></td>
               </tr>
             `;
@@ -729,6 +1027,15 @@ document.getElementById("lang-toggle").onclick = () => {
   LANG = LANG === "zh" ? "en" : "zh";
   applyI18n();
 };
+document.querySelectorAll(".nav a").forEach(a => {
+  a.addEventListener("click", () => {
+    if (ACTIVE_WORLD !== "chemworld") {
+      ACTIVE_WORLD = "chemworld";
+      renderWorldBar();
+      renderWorldView();
+    }
+  });
+});
 document.querySelectorAll("#metric-pills .pill-btn").forEach(btn => {
   btn.onclick = () => {
     document.querySelectorAll("#metric-pills .pill-btn").forEach(b => b.classList.remove("active"));
@@ -753,6 +1060,10 @@ document.getElementById("copy-cli").onclick = () => {
   });
 };
 
+const initTrack = new URLSearchParams(window.location.search).get("track");
+if (initTrack && WORLD_TRACKS.some(w => w.id === initTrack)) {
+  ACTIVE_WORLD = initTrack;
+}
 document.getElementById("ver-badge").textContent = "v" + DATA.benchmark;
 document.getElementById("gen-time").textContent = "Updated " + DATA.generated_at;
 applyI18n();

@@ -196,6 +196,8 @@
     <div class="crumb">
       <a href="index.html"><img class="crumb-mark" src="brand/phenomos-mark.svg" alt="Phenomos" /><span>PHENOMOS-Bench</span></a>
       <span>/</span>
+      <a href="index.html?track=chemworld" style="font-family:var(--mono);font-size:12.5px;font-weight:600;color:var(--accent)">ChemWorld</a>
+      <span>/</span>
       <span class="crumb-tag" id="crumb-suite">...</span>
       <span>/</span>
       <span class="crumb-tag" id="crumb-world">...</span>
@@ -250,7 +252,7 @@ function fmtRecipe(r) {
 function render() {
   const T = window.TASK_DATA;
   if (!T) return;
-  document.title = `${T.suite} / ${T.world} — PHENOMOS-Bench v${T.benchmark}`;
+  document.title = `${T.suite} / ${T.world} — ChemWorld · PHENOMOS-Bench v${T.benchmark}`;
   document.getElementById("crumb-suite").textContent = T.suite;
   document.getElementById("crumb-world").textContent = T.world;
   document.getElementById("lang-toggle").textContent = LANG === "zh" ? "EN" : "中文";
@@ -262,7 +264,7 @@ function render() {
   const app = document.getElementById("app");
   app.innerHTML = `
     <div class="hero">
-      <div class="kicker">${T.suite.toUpperCase()} SUITE${T.pilot ? " · PILOT" : ""} · BLOCK ${T.block.toUpperCase()}</div>
+      <div class="kicker">CHEMWORLD · ${T.suite.toUpperCase()} SUITE${T.pilot ? " · PILOT" : ""} · BLOCK ${T.block.toUpperCase()}</div>
       <h1>${T.suite} / ${T.world}</h1>
       <div style="font-size:15.5px;color:var(--ink-2)">${T.asks}</div>
       <div class="objective-box">
