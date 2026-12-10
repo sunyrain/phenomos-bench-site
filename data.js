@@ -6,7 +6,7 @@ window.BENCHMARK_DATA = {
     23,
     47
   ],
-  "generated_at": "2026-12-10 17:23 UTC",
+  "generated_at": "2026-12-10 17:38 UTC",
   "suites": {
     "discriminate": {
       "name": "discriminate",
@@ -664,6 +664,112 @@ window.BENCHMARK_DATA = {
       }
     },
     {
+      "id": "doubao-2.1-lite-nothink",
+      "name": "Doubao-2.1-Lite (no-think)",
+      "family": "Doubao",
+      "provider": "ByteDance",
+      "effort": "minimal",
+      "thinking": false,
+      "color": "#86b2a6",
+      "overall": 0.21856445198538815,
+      "suites": {
+        "discriminate": {
+          "score": 0.0,
+          "low": 0.0,
+          "high": 0.16666666666666674,
+          "units": 36,
+          "declared": 36,
+          "acc": 0.4722222222222222
+        },
+        "premise": {
+          "score": 0.16666666666666666,
+          "low": 0.0,
+          "high": 0.375,
+          "units": 24,
+          "declared": 24
+        },
+        "optimize": {
+          "score": 0.3880669962224513,
+          "low": 0.032838777309525426,
+          "high": 0.7432952151353772,
+          "units": 12,
+          "declared": 12
+        },
+        "forecast": {
+          "score": 0.31952414505243465,
+          "low": 0.2109068348522872,
+          "high": 0.4597665809702884,
+          "units": 12,
+          "declared": 12
+        }
+      },
+      "worlds": {
+        "discriminate": {
+          "network": 0.0,
+          "inhibition": 0.3333,
+          "resting": 0.0,
+          "crystal": 0.0,
+          "resin": 0.0,
+          "photothermal": 0.3333
+        },
+        "premise": {
+          "inhibition": 0.0,
+          "network": 0.1667,
+          "resting": 0.5,
+          "resin": 0.0
+        },
+        "optimize": {
+          "electrode": 0.7221,
+          "dialysis": 0.0657,
+          "crystal": 0.7645,
+          "resin": 0.0
+        },
+        "forecast": {
+          "electrode": 0.1849,
+          "dialysis": 0.5174,
+          "crystal": 0.2889,
+          "resin": 0.2869
+        }
+      },
+      "pilot_process": null,
+      "tokens": {
+        "standard": {
+          "exchanges": 1564,
+          "prompt_tokens": 93935163,
+          "cache_hit": 51650507,
+          "uncached": 42284656,
+          "completion": 401393,
+          "hit_rate": 0.5499
+        },
+        "blocks": {
+          "pairs": {
+            "exchanges": 642,
+            "prompt_tokens": 38136640,
+            "cache_hit": 19560229,
+            "uncached": 18576411,
+            "completion": 161928,
+            "hit_rate": 0.5129
+          },
+          "premise": {
+            "exchanges": 290,
+            "prompt_tokens": 8326105,
+            "cache_hit": 2805080,
+            "uncached": 5521025,
+            "completion": 86659,
+            "hit_rate": 0.3369
+          },
+          "tasks": {
+            "exchanges": 632,
+            "prompt_tokens": 47472418,
+            "cache_hit": 29285198,
+            "uncached": 18187220,
+            "completion": 152806,
+            "hit_rate": 0.6169
+          }
+        }
+      }
+    },
+    {
       "id": "deepseek-flash-nothink",
       "name": "DeepSeek-Flash (no-think)",
       "family": "DeepSeek",
@@ -765,112 +871,6 @@ window.BENCHMARK_DATA = {
             "uncached": 2498955,
             "completion": 199895,
             "hit_rate": 0.9595
-          }
-        }
-      }
-    },
-    {
-      "id": "doubao-2.1-lite-nothink",
-      "name": "Doubao-2.1-Lite (no-think)",
-      "family": "Doubao",
-      "provider": "ByteDance",
-      "effort": "minimal",
-      "thinking": false,
-      "color": "#86b2a6",
-      "overall": null,
-      "suites": {
-        "discriminate": {
-          "score": 0.0,
-          "low": 0.0,
-          "high": 0.1428571428571428,
-          "units": 35,
-          "declared": 36,
-          "acc": 0.45714285714285713
-        },
-        "premise": {
-          "score": 0.18181818181818182,
-          "low": 0.0,
-          "high": 0.4,
-          "units": 22,
-          "declared": 24
-        },
-        "optimize": {
-          "score": 0.316507453919486,
-          "low": 0.032838777309525426,
-          "high": 0.7420104688344269,
-          "units": 10,
-          "declared": 12
-        },
-        "forecast": {
-          "score": 0.31952414505243465,
-          "low": 0.2109068348522872,
-          "high": 0.4597665809702884,
-          "units": 12,
-          "declared": 12
-        }
-      },
-      "worlds": {
-        "discriminate": {
-          "network": 0.0,
-          "inhibition": 0.3333,
-          "resting": 0.0,
-          "crystal": 0.0,
-          "resin": 0.0,
-          "photothermal": 0.3333
-        },
-        "premise": {
-          "inhibition": 0.0,
-          "network": 0.25,
-          "resting": 0.5,
-          "resin": 0.0
-        },
-        "optimize": {
-          "electrode": 0.6745,
-          "dialysis": 0.0657,
-          "crystal": 0.7645,
-          "resin": 0.0
-        },
-        "forecast": {
-          "electrode": 0.1849,
-          "dialysis": 0.5174,
-          "crystal": 0.2889,
-          "resin": 0.2869
-        }
-      },
-      "pilot_process": null,
-      "tokens": {
-        "standard": {
-          "exchanges": 1525,
-          "prompt_tokens": 90967696,
-          "cache_hit": 49981771,
-          "uncached": 40985925,
-          "completion": 384721,
-          "hit_rate": 0.5494
-        },
-        "blocks": {
-          "pairs": {
-            "exchanges": 638,
-            "prompt_tokens": 37430941,
-            "cache_hit": 19189773,
-            "uncached": 18241168,
-            "completion": 158588,
-            "hit_rate": 0.5127
-          },
-          "premise": {
-            "exchanges": 286,
-            "prompt_tokens": 8188872,
-            "cache_hit": 2721120,
-            "uncached": 5467752,
-            "completion": 85169,
-            "hit_rate": 0.3323
-          },
-          "tasks": {
-            "exchanges": 601,
-            "prompt_tokens": 45347883,
-            "cache_hit": 28070878,
-            "uncached": 17277005,
-            "completion": 140964,
-            "hit_rate": 0.619
           }
         }
       }
