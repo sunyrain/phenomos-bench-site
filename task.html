@@ -196,7 +196,7 @@
     <div class="crumb">
       <a href="index.html"><img class="crumb-mark" src="brand/phenomos-mark.svg" alt="Phenomos" /><span>PHENOMOS-Bench</span></a>
       <span>/</span>
-      <a href="index.html?track=chemworld" style="font-family:var(--mono);font-size:12.5px;font-weight:600;color:var(--accent)">ChemWorld</a>
+      <a href="bench.html?edition=v0.1" style="font-family:var(--mono);font-size:12.5px;font-weight:600;color:var(--accent)">ChemWorld</a>
       <span>/</span>
       <span class="crumb-tag" id="crumb-suite">...</span>
       <span>/</span>
@@ -215,7 +215,7 @@ const params = new URLSearchParams(window.location.search);
 const SUITE = params.get("suite") || "discriminate";
 const WORLD = params.get("world") || "network";
 
-let LANG = "zh";
+let LANG = params.get("lang") === "en" ? "en" : "zh";
 let ACTIVE_TRAJ = 0;
 let ONLY_MEASURES = false;
 
@@ -232,7 +232,7 @@ function loadTaskScript() {
   s.src = `tasks/${encodeURIComponent(SUITE)}__${encodeURIComponent(WORLD)}.js`;
   s.onload = () => render();
   s.onerror = () => {
-    document.getElementById("app").innerHTML = `<div style="padding:80px 0;text-align:center;color:var(--accent)">Task data not found: <code>${SUITE}/${WORLD}</code></div>`;
+    document.getElementById("app").textContent = "Task data not found.";
   };
   document.head.appendChild(s);
 }
