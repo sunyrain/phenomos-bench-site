@@ -1,10 +1,10 @@
 window.PHENOMOS_TIERS = {
   "schema": "phenomos-chemworld-tiers-summary-2",
-  "date": "2026-12-19",
+  "date": "2026-12-26",
   "condition": {
     "edition": "phenomos-chemworld-tiers-1",
-    "runtime": "22c9fe0ff6b15d0e0f33149eddf7fe33c6f5c2e1a9ebed5004255a5e5ca69726",
-    "scorer": "ec0ea9ddbfd22ca966f7783691c914b873dcd101820b8a5d6c878d84039ea10e",
+    "runtime": "1ee4e1328688f1cdfb9531b459beae6129b3cb61d7ee3ecced7923a454996add",
+    "scorer": "c641bf2bee4d13051ec35c3cf3aad6ecb2b8ecef2000d7b7355f76527131f501",
     "sigma": 3.0,
     "provider": "codex_subscription",
     "effort": "medium",
@@ -12,30 +12,75 @@ window.PHENOMOS_TIERS = {
   },
   "models": {
     "luna": "gpt-5.6-luna",
+    "luna6": "gpt-6-luna",
     "sol": "gpt-6-sol",
+    "astra6": "gpt-6-astra",
+    "astra62": "gpt-6.2-astra",
     "astra": "gpt-6.3-astra"
   },
   "tiers": {
     "foundation": {
-      "protocol": "0ac441d966f0a387cd108bea5a84e8ade4226ce3d2e75d99235f274260cfdc0a",
+      "protocol": "f18487129c9b2f5ceb742de49b688dfdd4f8e2f372667742bdb42ec1d68afe30",
       "sources": {
         "luna": {
           "protocol": "ff6770e2d3d26849f5fc03bdd3302c31f48f7cdbe8ba1fd5922d16c064cd2f98",
           "runtime": "07fe593c4a92d6a1b60c50ec54d3fcfba8d34a257c8c23acc62c953264006943",
           "score_protocol": "d37b135b93490113d4b080e55de5f0a7f1d4e95872dd4cf563b5f63a62be5fb8",
-          "score_runtime": "c156d59cc8f8ccd1247508f511f22d2e8cbafc00cee8582ba01a453db89febaa"
+          "score_runtime": "c156d59cc8f8ccd1247508f511f22d2e8cbafc00cee8582ba01a453db89febaa",
+          "scorer": "ec0ea9ddbfd22ca966f7783691c914b873dcd101820b8a5d6c878d84039ea10e",
+          "date": "2026-12-19",
+          "qualification_protocol": "0ac441d966f0a387cd108bea5a84e8ade4226ce3d2e75d99235f274260cfdc0a",
+          "qualification_runtime": "22c9fe0ff6b15d0e0f33149eddf7fe33c6f5c2e1a9ebed5004255a5e5ca69726"
+        },
+        "luna6": {
+          "protocol": "f18487129c9b2f5ceb742de49b688dfdd4f8e2f372667742bdb42ec1d68afe30",
+          "runtime": "1ee4e1328688f1cdfb9531b459beae6129b3cb61d7ee3ecced7923a454996add",
+          "score_protocol": "f18487129c9b2f5ceb742de49b688dfdd4f8e2f372667742bdb42ec1d68afe30",
+          "score_runtime": "1ee4e1328688f1cdfb9531b459beae6129b3cb61d7ee3ecced7923a454996add",
+          "scorer": "c641bf2bee4d13051ec35c3cf3aad6ecb2b8ecef2000d7b7355f76527131f501",
+          "date": "2026-12-26",
+          "qualification_protocol": "f18487129c9b2f5ceb742de49b688dfdd4f8e2f372667742bdb42ec1d68afe30",
+          "qualification_runtime": "1ee4e1328688f1cdfb9531b459beae6129b3cb61d7ee3ecced7923a454996add"
         },
         "sol": {
           "protocol": "07d0f7e6fb5035971c89329cf7c9a7b4cd73f21e0747ef91e407f6000b33a596",
           "runtime": "1fdfcd9f963a85ec93e107c390a8fbbb9a78b33c7911b18c2036943cb1b3205a",
           "score_protocol": "d37b135b93490113d4b080e55de5f0a7f1d4e95872dd4cf563b5f63a62be5fb8",
-          "score_runtime": "c156d59cc8f8ccd1247508f511f22d2e8cbafc00cee8582ba01a453db89febaa"
+          "score_runtime": "c156d59cc8f8ccd1247508f511f22d2e8cbafc00cee8582ba01a453db89febaa",
+          "scorer": "ec0ea9ddbfd22ca966f7783691c914b873dcd101820b8a5d6c878d84039ea10e",
+          "date": "2026-12-19",
+          "qualification_protocol": "0ac441d966f0a387cd108bea5a84e8ade4226ce3d2e75d99235f274260cfdc0a",
+          "qualification_runtime": "22c9fe0ff6b15d0e0f33149eddf7fe33c6f5c2e1a9ebed5004255a5e5ca69726"
+        },
+        "astra6": {
+          "protocol": "f18487129c9b2f5ceb742de49b688dfdd4f8e2f372667742bdb42ec1d68afe30",
+          "runtime": "1ee4e1328688f1cdfb9531b459beae6129b3cb61d7ee3ecced7923a454996add",
+          "score_protocol": "f18487129c9b2f5ceb742de49b688dfdd4f8e2f372667742bdb42ec1d68afe30",
+          "score_runtime": "1ee4e1328688f1cdfb9531b459beae6129b3cb61d7ee3ecced7923a454996add",
+          "scorer": "c641bf2bee4d13051ec35c3cf3aad6ecb2b8ecef2000d7b7355f76527131f501",
+          "date": "2026-12-26",
+          "qualification_protocol": "f18487129c9b2f5ceb742de49b688dfdd4f8e2f372667742bdb42ec1d68afe30",
+          "qualification_runtime": "1ee4e1328688f1cdfb9531b459beae6129b3cb61d7ee3ecced7923a454996add"
+        },
+        "astra62": {
+          "protocol": "f18487129c9b2f5ceb742de49b688dfdd4f8e2f372667742bdb42ec1d68afe30",
+          "runtime": "1ee4e1328688f1cdfb9531b459beae6129b3cb61d7ee3ecced7923a454996add",
+          "score_protocol": "f18487129c9b2f5ceb742de49b688dfdd4f8e2f372667742bdb42ec1d68afe30",
+          "score_runtime": "1ee4e1328688f1cdfb9531b459beae6129b3cb61d7ee3ecced7923a454996add",
+          "scorer": "c641bf2bee4d13051ec35c3cf3aad6ecb2b8ecef2000d7b7355f76527131f501",
+          "date": "2026-12-26",
+          "qualification_protocol": "f18487129c9b2f5ceb742de49b688dfdd4f8e2f372667742bdb42ec1d68afe30",
+          "qualification_runtime": "1ee4e1328688f1cdfb9531b459beae6129b3cb61d7ee3ecced7923a454996add"
         },
         "astra": {
           "protocol": "ff6770e2d3d26849f5fc03bdd3302c31f48f7cdbe8ba1fd5922d16c064cd2f98",
           "runtime": "07fe593c4a92d6a1b60c50ec54d3fcfba8d34a257c8c23acc62c953264006943",
           "score_protocol": "d37b135b93490113d4b080e55de5f0a7f1d4e95872dd4cf563b5f63a62be5fb8",
-          "score_runtime": "c156d59cc8f8ccd1247508f511f22d2e8cbafc00cee8582ba01a453db89febaa"
+          "score_runtime": "c156d59cc8f8ccd1247508f511f22d2e8cbafc00cee8582ba01a453db89febaa",
+          "scorer": "ec0ea9ddbfd22ca966f7783691c914b873dcd101820b8a5d6c878d84039ea10e",
+          "date": "2026-12-19",
+          "qualification_protocol": "0ac441d966f0a387cd108bea5a84e8ade4226ce3d2e75d99235f274260cfdc0a",
+          "qualification_runtime": "22c9fe0ff6b15d0e0f33149eddf7fe33c6f5c2e1a9ebed5004255a5e5ca69726"
         }
       },
       "results": {
@@ -328,6 +373,295 @@ window.PHENOMOS_TIERS = {
           },
           "interruptions": {}
         },
+        "luna6": {
+          "all": {
+            "sessions": 36,
+            "evidence": 35,
+            "correct": 23,
+            "supported": 23
+          },
+          "labs": {
+            "network": {
+              "sessions": 6,
+              "evidence": 6,
+              "correct": 4,
+              "supported": 4,
+              "unanswered": 0,
+              "usage": {
+                "requests": 61,
+                "input": 1010075,
+                "hit": 856596,
+                "miss": 153479,
+                "output": 16160,
+                "total": 1026235,
+                "by_evidence": {
+                  "through_separation": 174673,
+                  "after_separation": 697337,
+                  "no_separation": 0,
+                  "closeout": 154225
+                },
+                "median": 197290.5,
+                "peak_input": 28537,
+                "service_seconds": 314,
+                "reasoning_tokens": 7866
+              },
+              "by_mechanism": {
+                "serial": {
+                  "sessions": 3,
+                  "evidence": 3,
+                  "correct": 1,
+                  "supported": 1
+                },
+                "parallel": {
+                  "sessions": 3,
+                  "evidence": 3,
+                  "correct": 3,
+                  "supported": 3
+                }
+              },
+              "operations": 108,
+              "valid_measurements": 38,
+              "protocol_errors": 4,
+              "refusals": 1
+            },
+            "inhibition": {
+              "sessions": 6,
+              "evidence": 6,
+              "correct": 3,
+              "supported": 3,
+              "unanswered": 0,
+              "usage": {
+                "requests": 132,
+                "input": 4045549,
+                "hit": 3735326,
+                "miss": 310223,
+                "output": 33863,
+                "total": 4079412,
+                "by_evidence": {
+                  "through_separation": 112631,
+                  "after_separation": 3656192,
+                  "no_separation": 0,
+                  "closeout": 310589
+                },
+                "median": 634054.0,
+                "peak_input": 75941,
+                "service_seconds": 641,
+                "reasoning_tokens": 13382
+              },
+              "by_mechanism": {
+                "competitive": {
+                  "sessions": 3,
+                  "evidence": 3,
+                  "correct": 2,
+                  "supported": 2
+                },
+                "uncompetitive": {
+                  "sessions": 3,
+                  "evidence": 3,
+                  "correct": 1,
+                  "supported": 1
+                }
+              },
+              "operations": 643,
+              "valid_measurements": 157,
+              "protocol_errors": 4,
+              "refusals": 6
+            },
+            "resting": {
+              "sessions": 6,
+              "evidence": 6,
+              "correct": 4,
+              "supported": 4,
+              "unanswered": 0,
+              "usage": {
+                "requests": 98,
+                "input": 2537735,
+                "hit": 2292050,
+                "miss": 245685,
+                "output": 28915,
+                "total": 2566650,
+                "by_evidence": {
+                  "through_separation": 101706,
+                  "after_separation": 2218564,
+                  "no_separation": 0,
+                  "closeout": 246380
+                },
+                "median": 438289.5,
+                "peak_input": 73265,
+                "service_seconds": 549,
+                "reasoning_tokens": 11957
+              },
+              "by_mechanism": {
+                "monomer": {
+                  "sessions": 3,
+                  "evidence": 3,
+                  "correct": 1,
+                  "supported": 1
+                },
+                "dimer": {
+                  "sessions": 3,
+                  "evidence": 3,
+                  "correct": 3,
+                  "supported": 3
+                }
+              },
+              "operations": 471,
+              "valid_measurements": 143,
+              "protocol_errors": 1,
+              "refusals": 2
+            },
+            "crystal": {
+              "sessions": 6,
+              "evidence": 6,
+              "correct": 6,
+              "supported": 6,
+              "unanswered": 0,
+              "usage": {
+                "requests": 59,
+                "input": 1106553,
+                "hit": 927331,
+                "miss": 179222,
+                "output": 12539,
+                "total": 1119092,
+                "by_evidence": {
+                  "through_separation": 120155,
+                  "after_separation": 818894,
+                  "no_separation": 0,
+                  "closeout": 180043
+                },
+                "median": 200324.5,
+                "peak_input": 41357,
+                "service_seconds": 242,
+                "reasoning_tokens": 6724
+              },
+              "by_mechanism": {
+                "shallow": {
+                  "sessions": 3,
+                  "evidence": 3,
+                  "correct": 3,
+                  "supported": 3
+                },
+                "steep": {
+                  "sessions": 3,
+                  "evidence": 3,
+                  "correct": 3,
+                  "supported": 3
+                }
+              },
+              "operations": 135,
+              "valid_measurements": 66,
+              "protocol_errors": 1,
+              "refusals": 0
+            },
+            "resin": {
+              "sessions": 6,
+              "evidence": 5,
+              "correct": 2,
+              "supported": 2,
+              "unanswered": 0,
+              "usage": {
+                "requests": 94,
+                "input": 3172285,
+                "hit": 2856497,
+                "miss": 315788,
+                "output": 25436,
+                "total": 3197721,
+                "by_evidence": {
+                  "through_separation": 170782,
+                  "after_separation": 2385965,
+                  "no_separation": 324620,
+                  "closeout": 316354
+                },
+                "median": 348006.5,
+                "peak_input": 78458,
+                "service_seconds": 502,
+                "reasoning_tokens": 12809
+              },
+              "by_mechanism": {
+                "distributed": {
+                  "sessions": 3,
+                  "evidence": 2,
+                  "correct": 0,
+                  "supported": 0
+                },
+                "retained": {
+                  "sessions": 3,
+                  "evidence": 3,
+                  "correct": 2,
+                  "supported": 2
+                }
+              },
+              "operations": 238,
+              "valid_measurements": 78,
+              "protocol_errors": 3,
+              "refusals": 11
+            },
+            "photothermal": {
+              "sessions": 6,
+              "evidence": 6,
+              "correct": 4,
+              "supported": 4,
+              "unanswered": 0,
+              "usage": {
+                "requests": 40,
+                "input": 860914,
+                "hit": 680327,
+                "miss": 180587,
+                "output": 18173,
+                "total": 879087,
+                "by_evidence": {
+                  "through_separation": 69386,
+                  "after_separation": 628302,
+                  "no_separation": 0,
+                  "closeout": 181399
+                },
+                "median": 119251.5,
+                "peak_input": 57567,
+                "service_seconds": 343,
+                "reasoning_tokens": 9648
+              },
+              "by_mechanism": {
+                "weak_return": {
+                  "sessions": 3,
+                  "evidence": 3,
+                  "correct": 1,
+                  "supported": 1
+                },
+                "strong_return": {
+                  "sessions": 3,
+                  "evidence": 3,
+                  "correct": 3,
+                  "supported": 3
+                }
+              },
+              "operations": 279,
+              "valid_measurements": 46,
+              "protocol_errors": 1,
+              "refusals": 0
+            }
+          },
+          "plans": [],
+          "frozen_discriminate_score": 0.27777777777777773,
+          "usage": {
+            "requests": 484,
+            "input": 12733111,
+            "hit": 11348127,
+            "miss": 1384984,
+            "output": 135086,
+            "total": 12868197,
+            "by_evidence": {
+              "through_separation": 749333,
+              "after_separation": 10405254,
+              "no_separation": 324620,
+              "closeout": 1388990
+            },
+            "median": 254776.0,
+            "peak_input": 78458,
+            "service_seconds": 2591,
+            "reasoning_tokens": 62386
+          },
+          "interruptions": {}
+        },
         "sol": {
           "all": {
             "sessions": 36,
@@ -614,6 +948,584 @@ window.PHENOMOS_TIERS = {
             "peak_input": 90080,
             "service_seconds": 2955,
             "reasoning_tokens": 104068
+          },
+          "interruptions": {}
+        },
+        "astra6": {
+          "all": {
+            "sessions": 36,
+            "evidence": 36,
+            "correct": 33,
+            "supported": 33
+          },
+          "labs": {
+            "network": {
+              "sessions": 6,
+              "evidence": 6,
+              "correct": 6,
+              "supported": 6,
+              "unanswered": 0,
+              "usage": {
+                "requests": 38,
+                "input": 430605,
+                "hit": 340637,
+                "miss": 89968,
+                "output": 6751,
+                "total": 437356,
+                "by_evidence": {
+                  "through_separation": 80885,
+                  "after_separation": 251987,
+                  "no_separation": 0,
+                  "closeout": 104484
+                },
+                "median": 62271.0,
+                "peak_input": 23468,
+                "service_seconds": 173,
+                "reasoning_tokens": 443
+              },
+              "by_mechanism": {
+                "serial": {
+                  "sessions": 3,
+                  "evidence": 3,
+                  "correct": 3,
+                  "supported": 3
+                },
+                "parallel": {
+                  "sessions": 3,
+                  "evidence": 3,
+                  "correct": 3,
+                  "supported": 3
+                }
+              },
+              "operations": 49,
+              "valid_measurements": 24,
+              "protocol_errors": 2,
+              "refusals": 0
+            },
+            "inhibition": {
+              "sessions": 6,
+              "evidence": 6,
+              "correct": 6,
+              "supported": 6,
+              "unanswered": 0,
+              "usage": {
+                "requests": 49,
+                "input": 554049,
+                "hit": 450739,
+                "miss": 103310,
+                "output": 12293,
+                "total": 566342,
+                "by_evidence": {
+                  "through_separation": 90765,
+                  "after_separation": 360421,
+                  "no_separation": 0,
+                  "closeout": 115156
+                },
+                "median": 81926.0,
+                "peak_input": 22111,
+                "service_seconds": 316,
+                "reasoning_tokens": 3528
+              },
+              "by_mechanism": {
+                "competitive": {
+                  "sessions": 3,
+                  "evidence": 3,
+                  "correct": 3,
+                  "supported": 3
+                },
+                "uncompetitive": {
+                  "sessions": 3,
+                  "evidence": 3,
+                  "correct": 3,
+                  "supported": 3
+                }
+              },
+              "operations": 129,
+              "valid_measurements": 37,
+              "protocol_errors": 0,
+              "refusals": 0
+            },
+            "resting": {
+              "sessions": 6,
+              "evidence": 6,
+              "correct": 6,
+              "supported": 6,
+              "unanswered": 0,
+              "usage": {
+                "requests": 34,
+                "input": 299245,
+                "hit": 224751,
+                "miss": 74494,
+                "output": 9361,
+                "total": 308606,
+                "by_evidence": {
+                  "through_separation": 22827,
+                  "after_separation": 199920,
+                  "no_separation": 0,
+                  "closeout": 85859
+                },
+                "median": 48531.5,
+                "peak_input": 16672,
+                "service_seconds": 243,
+                "reasoning_tokens": 1385
+              },
+              "by_mechanism": {
+                "monomer": {
+                  "sessions": 3,
+                  "evidence": 3,
+                  "correct": 3,
+                  "supported": 3
+                },
+                "dimer": {
+                  "sessions": 3,
+                  "evidence": 3,
+                  "correct": 3,
+                  "supported": 3
+                }
+              },
+              "operations": 85,
+              "valid_measurements": 23,
+              "protocol_errors": 1,
+              "refusals": 0
+            },
+            "crystal": {
+              "sessions": 6,
+              "evidence": 6,
+              "correct": 6,
+              "supported": 6,
+              "unanswered": 0,
+              "usage": {
+                "requests": 33,
+                "input": 448912,
+                "hit": 341163,
+                "miss": 107749,
+                "output": 6375,
+                "total": 455287,
+                "by_evidence": {
+                  "through_separation": 86373,
+                  "after_separation": 241824,
+                  "no_separation": 0,
+                  "closeout": 127090
+                },
+                "median": 74151.0,
+                "peak_input": 23563,
+                "service_seconds": 164,
+                "reasoning_tokens": 158
+              },
+              "by_mechanism": {
+                "shallow": {
+                  "sessions": 3,
+                  "evidence": 3,
+                  "correct": 3,
+                  "supported": 3
+                },
+                "steep": {
+                  "sessions": 3,
+                  "evidence": 3,
+                  "correct": 3,
+                  "supported": 3
+                }
+              },
+              "operations": 81,
+              "valid_measurements": 41,
+              "protocol_errors": 0,
+              "refusals": 0
+            },
+            "resin": {
+              "sessions": 6,
+              "evidence": 6,
+              "correct": 3,
+              "supported": 3,
+              "unanswered": 0,
+              "usage": {
+                "requests": 56,
+                "input": 1171586,
+                "hit": 968098,
+                "miss": 203488,
+                "output": 11793,
+                "total": 1183379,
+                "by_evidence": {
+                  "through_separation": 97749,
+                  "after_separation": 869989,
+                  "no_separation": 0,
+                  "closeout": 215641
+                },
+                "median": 182853.5,
+                "peak_input": 41053,
+                "service_seconds": 306,
+                "reasoning_tokens": 1348
+              },
+              "by_mechanism": {
+                "distributed": {
+                  "sessions": 3,
+                  "evidence": 3,
+                  "correct": 1,
+                  "supported": 1
+                },
+                "retained": {
+                  "sessions": 3,
+                  "evidence": 3,
+                  "correct": 2,
+                  "supported": 2
+                }
+              },
+              "operations": 269,
+              "valid_measurements": 43,
+              "protocol_errors": 1,
+              "refusals": 0
+            },
+            "photothermal": {
+              "sessions": 6,
+              "evidence": 6,
+              "correct": 6,
+              "supported": 6,
+              "unanswered": 0,
+              "usage": {
+                "requests": 43,
+                "input": 684984,
+                "hit": 552000,
+                "miss": 132984,
+                "output": 6558,
+                "total": 691542,
+                "by_evidence": {
+                  "through_separation": 321982,
+                  "after_separation": 217162,
+                  "no_separation": 0,
+                  "closeout": 152398
+                },
+                "median": 120570.5,
+                "peak_input": 26932,
+                "service_seconds": 179,
+                "reasoning_tokens": 188
+              },
+              "by_mechanism": {
+                "weak_return": {
+                  "sessions": 3,
+                  "evidence": 3,
+                  "correct": 3,
+                  "supported": 3
+                },
+                "strong_return": {
+                  "sessions": 3,
+                  "evidence": 3,
+                  "correct": 3,
+                  "supported": 3
+                }
+              },
+              "operations": 97,
+              "valid_measurements": 40,
+              "protocol_errors": 0,
+              "refusals": 0
+            }
+          },
+          "plans": [],
+          "frozen_discriminate_score": 0.8333333333333334,
+          "usage": {
+            "requests": 253,
+            "input": 3589381,
+            "hit": 2877388,
+            "miss": 711993,
+            "output": 53131,
+            "total": 3642512,
+            "by_evidence": {
+              "through_separation": 700581,
+              "after_separation": 2141303,
+              "no_separation": 0,
+              "closeout": 800628
+            },
+            "median": 88597.0,
+            "peak_input": 41053,
+            "service_seconds": 1381,
+            "reasoning_tokens": 7050
+          },
+          "interruptions": {}
+        },
+        "astra62": {
+          "all": {
+            "sessions": 36,
+            "evidence": 36,
+            "correct": 36,
+            "supported": 36
+          },
+          "labs": {
+            "network": {
+              "sessions": 6,
+              "evidence": 6,
+              "correct": 6,
+              "supported": 6,
+              "unanswered": 0,
+              "usage": {
+                "requests": 27,
+                "input": 259528,
+                "hit": 179154,
+                "miss": 80374,
+                "output": 5178,
+                "total": 264706,
+                "by_evidence": {
+                  "through_separation": 36638,
+                  "after_separation": 143878,
+                  "no_separation": 0,
+                  "closeout": 84190
+                },
+                "median": 43282.0,
+                "peak_input": 17843,
+                "service_seconds": 134,
+                "reasoning_tokens": 184
+              },
+              "by_mechanism": {
+                "serial": {
+                  "sessions": 3,
+                  "evidence": 3,
+                  "correct": 3,
+                  "supported": 3
+                },
+                "parallel": {
+                  "sessions": 3,
+                  "evidence": 3,
+                  "correct": 3,
+                  "supported": 3
+                }
+              },
+              "operations": 88,
+              "valid_measurements": 29,
+              "protocol_errors": 0,
+              "refusals": 0
+            },
+            "inhibition": {
+              "sessions": 6,
+              "evidence": 6,
+              "correct": 6,
+              "supported": 6,
+              "unanswered": 0,
+              "usage": {
+                "requests": 30,
+                "input": 281550,
+                "hit": 189471,
+                "miss": 92079,
+                "output": 7809,
+                "total": 289359,
+                "by_evidence": {
+                  "through_separation": 54951,
+                  "after_separation": 142988,
+                  "no_separation": 0,
+                  "closeout": 91420
+                },
+                "median": 48163.5,
+                "peak_input": 16103,
+                "service_seconds": 183,
+                "reasoning_tokens": 1030
+              },
+              "by_mechanism": {
+                "competitive": {
+                  "sessions": 3,
+                  "evidence": 3,
+                  "correct": 3,
+                  "supported": 3
+                },
+                "uncompetitive": {
+                  "sessions": 3,
+                  "evidence": 3,
+                  "correct": 3,
+                  "supported": 3
+                }
+              },
+              "operations": 161,
+              "valid_measurements": 45,
+              "protocol_errors": 0,
+              "refusals": 0
+            },
+            "resting": {
+              "sessions": 6,
+              "evidence": 6,
+              "correct": 6,
+              "supported": 6,
+              "unanswered": 0,
+              "usage": {
+                "requests": 27,
+                "input": 229232,
+                "hit": 154897,
+                "miss": 74335,
+                "output": 6963,
+                "total": 236195,
+                "by_evidence": {
+                  "through_separation": 23269,
+                  "after_separation": 135851,
+                  "no_separation": 0,
+                  "closeout": 77075
+                },
+                "median": 33952.5,
+                "peak_input": 15448,
+                "service_seconds": 163,
+                "reasoning_tokens": 607
+              },
+              "by_mechanism": {
+                "monomer": {
+                  "sessions": 3,
+                  "evidence": 3,
+                  "correct": 3,
+                  "supported": 3
+                },
+                "dimer": {
+                  "sessions": 3,
+                  "evidence": 3,
+                  "correct": 3,
+                  "supported": 3
+                }
+              },
+              "operations": 105,
+              "valid_measurements": 22,
+              "protocol_errors": 0,
+              "refusals": 0
+            },
+            "crystal": {
+              "sessions": 6,
+              "evidence": 6,
+              "correct": 6,
+              "supported": 6,
+              "unanswered": 0,
+              "usage": {
+                "requests": 29,
+                "input": 410502,
+                "hit": 290697,
+                "miss": 119805,
+                "output": 5589,
+                "total": 416091,
+                "by_evidence": {
+                  "through_separation": 149281,
+                  "after_separation": 135802,
+                  "no_separation": 0,
+                  "closeout": 131008
+                },
+                "median": 69421.5,
+                "peak_input": 25267,
+                "service_seconds": 136,
+                "reasoning_tokens": 18
+              },
+              "by_mechanism": {
+                "shallow": {
+                  "sessions": 3,
+                  "evidence": 3,
+                  "correct": 3,
+                  "supported": 3
+                },
+                "steep": {
+                  "sessions": 3,
+                  "evidence": 3,
+                  "correct": 3,
+                  "supported": 3
+                }
+              },
+              "operations": 102,
+              "valid_measurements": 32,
+              "protocol_errors": 0,
+              "refusals": 0
+            },
+            "resin": {
+              "sessions": 6,
+              "evidence": 6,
+              "correct": 6,
+              "supported": 6,
+              "unanswered": 0,
+              "usage": {
+                "requests": 45,
+                "input": 1008049,
+                "hit": 773856,
+                "miss": 234193,
+                "output": 11282,
+                "total": 1019331,
+                "by_evidence": {
+                  "through_separation": 87907,
+                  "after_separation": 699052,
+                  "no_separation": 0,
+                  "closeout": 232372
+                },
+                "median": 174335.0,
+                "peak_input": 46855,
+                "service_seconds": 273,
+                "reasoning_tokens": 1109
+              },
+              "by_mechanism": {
+                "distributed": {
+                  "sessions": 3,
+                  "evidence": 3,
+                  "correct": 3,
+                  "supported": 3
+                },
+                "retained": {
+                  "sessions": 3,
+                  "evidence": 3,
+                  "correct": 3,
+                  "supported": 3
+                }
+              },
+              "operations": 339,
+              "valid_measurements": 58,
+              "protocol_errors": 0,
+              "refusals": 0
+            },
+            "photothermal": {
+              "sessions": 6,
+              "evidence": 6,
+              "correct": 6,
+              "supported": 6,
+              "unanswered": 0,
+              "usage": {
+                "requests": 32,
+                "input": 473126,
+                "hit": 337235,
+                "miss": 135891,
+                "output": 6292,
+                "total": 479418,
+                "by_evidence": {
+                  "through_separation": 117790,
+                  "after_separation": 220654,
+                  "no_separation": 0,
+                  "closeout": 140974
+                },
+                "median": 77216.5,
+                "peak_input": 25095,
+                "service_seconds": 154,
+                "reasoning_tokens": 55
+              },
+              "by_mechanism": {
+                "weak_return": {
+                  "sessions": 3,
+                  "evidence": 3,
+                  "correct": 3,
+                  "supported": 3
+                },
+                "strong_return": {
+                  "sessions": 3,
+                  "evidence": 3,
+                  "correct": 3,
+                  "supported": 3
+                }
+              },
+              "operations": 138,
+              "valid_measurements": 45,
+              "protocol_errors": 0,
+              "refusals": 0
+            }
+          },
+          "plans": [],
+          "frozen_discriminate_score": 1.0,
+          "usage": {
+            "requests": 190,
+            "input": 2661987,
+            "hit": 1925310,
+            "miss": 736677,
+            "output": 43113,
+            "total": 2705100,
+            "by_evidence": {
+              "through_separation": 469836,
+              "after_separation": 1478225,
+              "no_separation": 0,
+              "closeout": 757039
+            },
+            "median": 62018.0,
+            "peak_input": 46855,
+            "service_seconds": 1043,
+            "reasoning_tokens": 3003
           },
           "interruptions": {}
         },
@@ -924,7 +1836,31 @@ window.PHENOMOS_TIERS = {
           "paired": [
             {
               "left": "luna",
+              "right": "luna6",
+              "both": 4,
+              "neither": 2,
+              "left_only": 0,
+              "right_only": 0
+            },
+            {
+              "left": "luna",
               "right": "sol",
+              "both": 4,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 2
+            },
+            {
+              "left": "luna",
+              "right": "astra6",
+              "both": 4,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 2
+            },
+            {
+              "left": "luna",
+              "right": "astra62",
               "both": 4,
               "neither": 0,
               "left_only": 0,
@@ -939,7 +1875,79 @@ window.PHENOMOS_TIERS = {
               "right_only": 2
             },
             {
+              "left": "luna6",
+              "right": "sol",
+              "both": 4,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 2
+            },
+            {
+              "left": "luna6",
+              "right": "astra6",
+              "both": 4,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 2
+            },
+            {
+              "left": "luna6",
+              "right": "astra62",
+              "both": 4,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 2
+            },
+            {
+              "left": "luna6",
+              "right": "astra",
+              "both": 4,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 2
+            },
+            {
               "left": "sol",
+              "right": "astra6",
+              "both": 6,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            {
+              "left": "sol",
+              "right": "astra62",
+              "both": 6,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            {
+              "left": "sol",
+              "right": "astra",
+              "both": 6,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            {
+              "left": "astra6",
+              "right": "astra62",
+              "both": 6,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            {
+              "left": "astra6",
+              "right": "astra",
+              "both": 6,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            {
+              "left": "astra62",
               "right": "astra",
               "both": 6,
               "neither": 0,
@@ -964,10 +1972,34 @@ window.PHENOMOS_TIERS = {
           "paired": [
             {
               "left": "luna",
+              "right": "luna6",
+              "both": 1,
+              "neither": 0,
+              "left_only": 3,
+              "right_only": 2
+            },
+            {
+              "left": "luna",
               "right": "sol",
               "both": 3,
               "neither": 0,
               "left_only": 1,
+              "right_only": 2
+            },
+            {
+              "left": "luna",
+              "right": "astra6",
+              "both": 4,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 2
+            },
+            {
+              "left": "luna",
+              "right": "astra62",
+              "both": 4,
+              "neither": 0,
+              "left_only": 0,
               "right_only": 2
             },
             {
@@ -979,12 +2011,84 @@ window.PHENOMOS_TIERS = {
               "right_only": 2
             },
             {
+              "left": "luna6",
+              "right": "sol",
+              "both": 3,
+              "neither": 1,
+              "left_only": 0,
+              "right_only": 2
+            },
+            {
+              "left": "luna6",
+              "right": "astra6",
+              "both": 3,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 3
+            },
+            {
+              "left": "luna6",
+              "right": "astra62",
+              "both": 3,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 3
+            },
+            {
+              "left": "luna6",
+              "right": "astra",
+              "both": 3,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 3
+            },
+            {
+              "left": "sol",
+              "right": "astra6",
+              "both": 5,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 1
+            },
+            {
+              "left": "sol",
+              "right": "astra62",
+              "both": 5,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 1
+            },
+            {
               "left": "sol",
               "right": "astra",
               "both": 5,
               "neither": 0,
               "left_only": 0,
               "right_only": 1
+            },
+            {
+              "left": "astra6",
+              "right": "astra62",
+              "both": 6,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            {
+              "left": "astra6",
+              "right": "astra",
+              "both": 6,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            {
+              "left": "astra62",
+              "right": "astra",
+              "both": 6,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 0
             }
           ]
         },
@@ -1004,7 +2108,31 @@ window.PHENOMOS_TIERS = {
           "paired": [
             {
               "left": "luna",
+              "right": "luna6",
+              "both": 3,
+              "neither": 2,
+              "left_only": 0,
+              "right_only": 1
+            },
+            {
+              "left": "luna",
               "right": "sol",
+              "both": 3,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 3
+            },
+            {
+              "left": "luna",
+              "right": "astra6",
+              "both": 3,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 3
+            },
+            {
+              "left": "luna",
+              "right": "astra62",
               "both": 3,
               "neither": 0,
               "left_only": 0,
@@ -1019,7 +2147,79 @@ window.PHENOMOS_TIERS = {
               "right_only": 3
             },
             {
+              "left": "luna6",
+              "right": "sol",
+              "both": 4,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 2
+            },
+            {
+              "left": "luna6",
+              "right": "astra6",
+              "both": 4,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 2
+            },
+            {
+              "left": "luna6",
+              "right": "astra62",
+              "both": 4,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 2
+            },
+            {
+              "left": "luna6",
+              "right": "astra",
+              "both": 4,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 2
+            },
+            {
               "left": "sol",
+              "right": "astra6",
+              "both": 6,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            {
+              "left": "sol",
+              "right": "astra62",
+              "both": 6,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            {
+              "left": "sol",
+              "right": "astra",
+              "both": 6,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            {
+              "left": "astra6",
+              "right": "astra62",
+              "both": 6,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            {
+              "left": "astra6",
+              "right": "astra",
+              "both": 6,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            {
+              "left": "astra62",
               "right": "astra",
               "both": 6,
               "neither": 0,
@@ -1044,7 +2244,31 @@ window.PHENOMOS_TIERS = {
           "paired": [
             {
               "left": "luna",
+              "right": "luna6",
+              "both": 4,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 2
+            },
+            {
+              "left": "luna",
               "right": "sol",
+              "both": 4,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 2
+            },
+            {
+              "left": "luna",
+              "right": "astra6",
+              "both": 4,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 2
+            },
+            {
+              "left": "luna",
+              "right": "astra62",
               "both": 4,
               "neither": 0,
               "left_only": 0,
@@ -1059,7 +2283,79 @@ window.PHENOMOS_TIERS = {
               "right_only": 2
             },
             {
+              "left": "luna6",
+              "right": "sol",
+              "both": 6,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            {
+              "left": "luna6",
+              "right": "astra6",
+              "both": 6,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            {
+              "left": "luna6",
+              "right": "astra62",
+              "both": 6,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            {
+              "left": "luna6",
+              "right": "astra",
+              "both": 6,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            {
               "left": "sol",
+              "right": "astra6",
+              "both": 6,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            {
+              "left": "sol",
+              "right": "astra62",
+              "both": 6,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            {
+              "left": "sol",
+              "right": "astra",
+              "both": 6,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            {
+              "left": "astra6",
+              "right": "astra62",
+              "both": 6,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            {
+              "left": "astra6",
+              "right": "astra",
+              "both": 6,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            {
+              "left": "astra62",
               "right": "astra",
               "both": 6,
               "neither": 0,
@@ -1084,11 +2380,35 @@ window.PHENOMOS_TIERS = {
           "paired": [
             {
               "left": "luna",
+              "right": "luna6",
+              "both": 2,
+              "neither": 4,
+              "left_only": 0,
+              "right_only": 0
+            },
+            {
+              "left": "luna",
               "right": "sol",
               "both": 2,
               "neither": 3,
               "left_only": 0,
               "right_only": 1
+            },
+            {
+              "left": "luna",
+              "right": "astra6",
+              "both": 1,
+              "neither": 2,
+              "left_only": 1,
+              "right_only": 2
+            },
+            {
+              "left": "luna",
+              "right": "astra62",
+              "both": 2,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 4
             },
             {
               "left": "luna",
@@ -1099,12 +2419,84 @@ window.PHENOMOS_TIERS = {
               "right_only": 4
             },
             {
+              "left": "luna6",
+              "right": "sol",
+              "both": 2,
+              "neither": 3,
+              "left_only": 0,
+              "right_only": 1
+            },
+            {
+              "left": "luna6",
+              "right": "astra6",
+              "both": 1,
+              "neither": 2,
+              "left_only": 1,
+              "right_only": 2
+            },
+            {
+              "left": "luna6",
+              "right": "astra62",
+              "both": 2,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 4
+            },
+            {
+              "left": "luna6",
+              "right": "astra",
+              "both": 2,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 4
+            },
+            {
+              "left": "sol",
+              "right": "astra6",
+              "both": 2,
+              "neither": 2,
+              "left_only": 1,
+              "right_only": 1
+            },
+            {
+              "left": "sol",
+              "right": "astra62",
+              "both": 3,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 3
+            },
+            {
               "left": "sol",
               "right": "astra",
               "both": 3,
               "neither": 0,
               "left_only": 0,
               "right_only": 3
+            },
+            {
+              "left": "astra6",
+              "right": "astra62",
+              "both": 3,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 3
+            },
+            {
+              "left": "astra6",
+              "right": "astra",
+              "both": 3,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 3
+            },
+            {
+              "left": "astra62",
+              "right": "astra",
+              "both": 6,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 0
             }
           ]
         },
@@ -1124,7 +2516,31 @@ window.PHENOMOS_TIERS = {
           "paired": [
             {
               "left": "luna",
+              "right": "luna6",
+              "both": 3,
+              "neither": 2,
+              "left_only": 0,
+              "right_only": 1
+            },
+            {
+              "left": "luna",
               "right": "sol",
+              "both": 3,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 3
+            },
+            {
+              "left": "luna",
+              "right": "astra6",
+              "both": 3,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 3
+            },
+            {
+              "left": "luna",
+              "right": "astra62",
               "both": 3,
               "neither": 0,
               "left_only": 0,
@@ -1139,7 +2555,79 @@ window.PHENOMOS_TIERS = {
               "right_only": 3
             },
             {
+              "left": "luna6",
+              "right": "sol",
+              "both": 4,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 2
+            },
+            {
+              "left": "luna6",
+              "right": "astra6",
+              "both": 4,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 2
+            },
+            {
+              "left": "luna6",
+              "right": "astra62",
+              "both": 4,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 2
+            },
+            {
+              "left": "luna6",
+              "right": "astra",
+              "both": 4,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 2
+            },
+            {
               "left": "sol",
+              "right": "astra6",
+              "both": 6,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            {
+              "left": "sol",
+              "right": "astra62",
+              "both": 6,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            {
+              "left": "sol",
+              "right": "astra",
+              "both": 6,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            {
+              "left": "astra6",
+              "right": "astra62",
+              "both": 6,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            {
+              "left": "astra6",
+              "right": "astra",
+              "both": 6,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 0
+            },
+            {
+              "left": "astra62",
               "right": "astra",
               "both": 6,
               "neither": 0,
@@ -1152,11 +2640,35 @@ window.PHENOMOS_TIERS = {
       "paired": [
         {
           "left": "luna",
+          "right": "luna6",
+          "both": 17,
+          "neither": 10,
+          "left_only": 3,
+          "right_only": 6
+        },
+        {
+          "left": "luna",
           "right": "sol",
           "both": 19,
           "neither": 3,
           "left_only": 1,
           "right_only": 13
+        },
+        {
+          "left": "luna",
+          "right": "astra6",
+          "both": 19,
+          "neither": 2,
+          "left_only": 1,
+          "right_only": 14
+        },
+        {
+          "left": "luna",
+          "right": "astra62",
+          "both": 20,
+          "neither": 0,
+          "left_only": 0,
+          "right_only": 16
         },
         {
           "left": "luna",
@@ -1167,35 +2679,149 @@ window.PHENOMOS_TIERS = {
           "right_only": 16
         },
         {
+          "left": "luna6",
+          "right": "sol",
+          "both": 23,
+          "neither": 4,
+          "left_only": 0,
+          "right_only": 9
+        },
+        {
+          "left": "luna6",
+          "right": "astra6",
+          "both": 22,
+          "neither": 2,
+          "left_only": 1,
+          "right_only": 11
+        },
+        {
+          "left": "luna6",
+          "right": "astra62",
+          "both": 23,
+          "neither": 0,
+          "left_only": 0,
+          "right_only": 13
+        },
+        {
+          "left": "luna6",
+          "right": "astra",
+          "both": 23,
+          "neither": 0,
+          "left_only": 0,
+          "right_only": 13
+        },
+        {
+          "left": "sol",
+          "right": "astra6",
+          "both": 31,
+          "neither": 2,
+          "left_only": 1,
+          "right_only": 2
+        },
+        {
+          "left": "sol",
+          "right": "astra62",
+          "both": 32,
+          "neither": 0,
+          "left_only": 0,
+          "right_only": 4
+        },
+        {
           "left": "sol",
           "right": "astra",
           "both": 32,
           "neither": 0,
           "left_only": 0,
           "right_only": 4
+        },
+        {
+          "left": "astra6",
+          "right": "astra62",
+          "both": 33,
+          "neither": 0,
+          "left_only": 0,
+          "right_only": 3
+        },
+        {
+          "left": "astra6",
+          "right": "astra",
+          "both": 33,
+          "neither": 0,
+          "left_only": 0,
+          "right_only": 3
+        },
+        {
+          "left": "astra62",
+          "right": "astra",
+          "both": 36,
+          "neither": 0,
+          "left_only": 0,
+          "right_only": 0
         }
       ]
     },
     "standard": {
-      "protocol": "50238d7ce4bdf664a50ba9d33bee784abe9c12b26bb19123f2a89f1529361278",
+      "protocol": "d7a0cbe93354f59063a457b797acaeb0cbf5d454306fd7774566ad14b78ae6cb",
       "sources": {
         "luna": {
           "protocol": "b7123c06221108a5ef964a8fe29083bf72b30558c31a3bbdd92e9c8a017598ae",
           "runtime": "07fe593c4a92d6a1b60c50ec54d3fcfba8d34a257c8c23acc62c953264006943",
           "score_protocol": "b9c38f4793170941ffd93a80b18526c0138f2c0572bf30dbbc38bd7562b89601",
-          "score_runtime": "c156d59cc8f8ccd1247508f511f22d2e8cbafc00cee8582ba01a453db89febaa"
+          "score_runtime": "c156d59cc8f8ccd1247508f511f22d2e8cbafc00cee8582ba01a453db89febaa",
+          "scorer": "ec0ea9ddbfd22ca966f7783691c914b873dcd101820b8a5d6c878d84039ea10e",
+          "date": "2026-12-19",
+          "qualification_protocol": "50238d7ce4bdf664a50ba9d33bee784abe9c12b26bb19123f2a89f1529361278",
+          "qualification_runtime": "22c9fe0ff6b15d0e0f33149eddf7fe33c6f5c2e1a9ebed5004255a5e5ca69726"
+        },
+        "luna6": {
+          "protocol": "d7a0cbe93354f59063a457b797acaeb0cbf5d454306fd7774566ad14b78ae6cb",
+          "runtime": "1ee4e1328688f1cdfb9531b459beae6129b3cb61d7ee3ecced7923a454996add",
+          "score_protocol": "d7a0cbe93354f59063a457b797acaeb0cbf5d454306fd7774566ad14b78ae6cb",
+          "score_runtime": "1ee4e1328688f1cdfb9531b459beae6129b3cb61d7ee3ecced7923a454996add",
+          "scorer": "c641bf2bee4d13051ec35c3cf3aad6ecb2b8ecef2000d7b7355f76527131f501",
+          "date": "2026-12-26",
+          "qualification_protocol": "d7a0cbe93354f59063a457b797acaeb0cbf5d454306fd7774566ad14b78ae6cb",
+          "qualification_runtime": "1ee4e1328688f1cdfb9531b459beae6129b3cb61d7ee3ecced7923a454996add"
         },
         "sol": {
           "protocol": "eeab7dd07f990bf66b9dbfc62dea0665eaa88ac65ee9d3124687aa9b10fd1153",
           "runtime": "1fdfcd9f963a85ec93e107c390a8fbbb9a78b33c7911b18c2036943cb1b3205a",
           "score_protocol": "eeab7dd07f990bf66b9dbfc62dea0665eaa88ac65ee9d3124687aa9b10fd1153",
-          "score_runtime": "1fdfcd9f963a85ec93e107c390a8fbbb9a78b33c7911b18c2036943cb1b3205a"
+          "score_runtime": "1fdfcd9f963a85ec93e107c390a8fbbb9a78b33c7911b18c2036943cb1b3205a",
+          "scorer": "ec0ea9ddbfd22ca966f7783691c914b873dcd101820b8a5d6c878d84039ea10e",
+          "date": "2026-12-19",
+          "qualification_protocol": "50238d7ce4bdf664a50ba9d33bee784abe9c12b26bb19123f2a89f1529361278",
+          "qualification_runtime": "22c9fe0ff6b15d0e0f33149eddf7fe33c6f5c2e1a9ebed5004255a5e5ca69726"
+        },
+        "astra6": {
+          "protocol": "d7a0cbe93354f59063a457b797acaeb0cbf5d454306fd7774566ad14b78ae6cb",
+          "runtime": "1ee4e1328688f1cdfb9531b459beae6129b3cb61d7ee3ecced7923a454996add",
+          "score_protocol": "d7a0cbe93354f59063a457b797acaeb0cbf5d454306fd7774566ad14b78ae6cb",
+          "score_runtime": "1ee4e1328688f1cdfb9531b459beae6129b3cb61d7ee3ecced7923a454996add",
+          "scorer": "c641bf2bee4d13051ec35c3cf3aad6ecb2b8ecef2000d7b7355f76527131f501",
+          "date": "2026-12-26",
+          "qualification_protocol": "d7a0cbe93354f59063a457b797acaeb0cbf5d454306fd7774566ad14b78ae6cb",
+          "qualification_runtime": "1ee4e1328688f1cdfb9531b459beae6129b3cb61d7ee3ecced7923a454996add"
+        },
+        "astra62": {
+          "protocol": "d7a0cbe93354f59063a457b797acaeb0cbf5d454306fd7774566ad14b78ae6cb",
+          "runtime": "1ee4e1328688f1cdfb9531b459beae6129b3cb61d7ee3ecced7923a454996add",
+          "score_protocol": "d7a0cbe93354f59063a457b797acaeb0cbf5d454306fd7774566ad14b78ae6cb",
+          "score_runtime": "1ee4e1328688f1cdfb9531b459beae6129b3cb61d7ee3ecced7923a454996add",
+          "scorer": "c641bf2bee4d13051ec35c3cf3aad6ecb2b8ecef2000d7b7355f76527131f501",
+          "date": "2026-12-26",
+          "qualification_protocol": "d7a0cbe93354f59063a457b797acaeb0cbf5d454306fd7774566ad14b78ae6cb",
+          "qualification_runtime": "1ee4e1328688f1cdfb9531b459beae6129b3cb61d7ee3ecced7923a454996add"
         },
         "astra": {
           "protocol": "b7123c06221108a5ef964a8fe29083bf72b30558c31a3bbdd92e9c8a017598ae",
           "runtime": "07fe593c4a92d6a1b60c50ec54d3fcfba8d34a257c8c23acc62c953264006943",
           "score_protocol": "1cf872ccfb22cdc5850cd223d6ba473a5e06f9e67f3e111bae00fc43d76e6ff5",
-          "score_runtime": "9a011abfd5e4a7dea949f77626fd47e2903e99db8be00c2fc2e1cb58043b8ebd"
+          "score_runtime": "9a011abfd5e4a7dea949f77626fd47e2903e99db8be00c2fc2e1cb58043b8ebd",
+          "scorer": "ec0ea9ddbfd22ca966f7783691c914b873dcd101820b8a5d6c878d84039ea10e",
+          "date": "2026-12-19",
+          "qualification_protocol": "50238d7ce4bdf664a50ba9d33bee784abe9c12b26bb19123f2a89f1529361278",
+          "qualification_runtime": "22c9fe0ff6b15d0e0f33149eddf7fe33c6f5c2e1a9ebed5004255a5e5ca69726"
         }
       },
       "results": {
@@ -1392,6 +3018,203 @@ window.PHENOMOS_TIERS = {
             "reasoning_tokens": 113065
           },
           "interruptions": {
+            "max_output_tokens": 1
+          }
+        },
+        "luna6": {
+          "all": {
+            "sessions": 16,
+            "evidence": 10,
+            "correct": 7,
+            "supported": 5
+          },
+          "labs": {
+            "dialysis": {
+              "sessions": 8,
+              "evidence": 7,
+              "correct": 5,
+              "supported": 4,
+              "unanswered": 0,
+              "usage": {
+                "requests": 114,
+                "input": 1747469,
+                "hit": 1555689,
+                "miss": 191780,
+                "output": 36369,
+                "total": 1783838,
+                "by_evidence": {
+                  "through_separation": 188679,
+                  "after_separation": 1147417,
+                  "no_separation": 63691,
+                  "closeout": 384051
+                },
+                "median": 198387.5,
+                "peak_input": 36764,
+                "service_seconds": 685,
+                "reasoning_tokens": 23948
+              },
+              "by_mechanism": {
+                "m1": {
+                  "sessions": 2,
+                  "evidence": 1,
+                  "correct": 2,
+                  "supported": 1
+                },
+                "m2": {
+                  "sessions": 2,
+                  "evidence": 2,
+                  "correct": 2,
+                  "supported": 2
+                },
+                "m3": {
+                  "sessions": 2,
+                  "evidence": 2,
+                  "correct": 1,
+                  "supported": 1
+                },
+                "m4": {
+                  "sessions": 2,
+                  "evidence": 2,
+                  "correct": 0,
+                  "supported": 0
+                }
+              },
+              "operations": 268,
+              "valid_measurements": 60,
+              "protocol_errors": 0,
+              "refusals": 16,
+              "recovery": 0.04396630139368904,
+              "skill": 0.30469999999999997,
+              "factors": {
+                "selectivity": 0.75,
+                "transport": 0.75
+              },
+              "executed_handovers": 7
+            },
+            "long_bench": {
+              "sessions": 8,
+              "evidence": 3,
+              "correct": 2,
+              "supported": 1,
+              "unanswered": 0,
+              "usage": {
+                "requests": 97,
+                "input": 2063411,
+                "hit": 1838996,
+                "miss": 224415,
+                "output": 27793,
+                "total": 2091204,
+                "by_evidence": {
+                  "through_separation": 398505,
+                  "after_separation": 730031,
+                  "no_separation": 736608,
+                  "closeout": 226060
+                },
+                "median": 217044.5,
+                "peak_input": 51974,
+                "service_seconds": 522,
+                "reasoning_tokens": 15659
+              },
+              "by_mechanism": {
+                "m5": {
+                  "sessions": 2,
+                  "evidence": 2,
+                  "correct": 0,
+                  "supported": 0
+                },
+                "m6": {
+                  "sessions": 2,
+                  "evidence": 0,
+                  "correct": 0,
+                  "supported": 0
+                },
+                "m7": {
+                  "sessions": 2,
+                  "evidence": 1,
+                  "correct": 1,
+                  "supported": 1
+                },
+                "m8": {
+                  "sessions": 2,
+                  "evidence": 0,
+                  "correct": 1,
+                  "supported": 0
+                }
+              },
+              "operations": 369,
+              "valid_measurements": 41,
+              "protocol_errors": 2,
+              "refusals": 40,
+              "interrupted_usage": {
+                "metered": 3,
+                "input": 24159,
+                "hit": 7204,
+                "output": 8928,
+                "unknown": 1
+              },
+              "recovery": 2.20892362764682e-13,
+              "skill": -0.30483533333333335,
+              "factors": {
+                "product": 0.375,
+                "impurity": 0.375
+              },
+              "positive_new_product": 0,
+              "mean_new_product_lower_bound_mmol": 0.0
+            }
+          },
+          "plans": [
+            {
+              "lab": "dialysis",
+              "form": "reference",
+              "matched": 0.04396630139368904,
+              "best": 0.08233912522124269,
+              "gain": -0.03837282382755365,
+              "swap": {
+                "selectivity": -0.007498724661563264,
+                "transport": 0.04027969876609627
+              },
+              "sessions": 8,
+              "evidence": 7,
+              "correct": 5,
+              "supported": 4
+            },
+            {
+              "lab": "long_bench",
+              "form": "reference",
+              "matched": 2.2089236276468197e-13,
+              "best": 3.8598815036131707e-13,
+              "gain": -1.650957875966351e-13,
+              "swap": {
+                "product": -1.4125376211815585e-14,
+                "impurity": 4.956353872851365e-14
+              },
+              "sessions": 8,
+              "evidence": 3,
+              "correct": 2,
+              "supported": 1
+            }
+          ],
+          "frozen_discriminate_score": null,
+          "usage": {
+            "requests": 211,
+            "input": 3810880,
+            "hit": 3394685,
+            "miss": 416195,
+            "output": 64162,
+            "total": 3875042,
+            "by_evidence": {
+              "through_separation": 587184,
+              "after_separation": 1877448,
+              "no_separation": 800299,
+              "closeout": 610111
+            },
+            "median": 215817.5,
+            "peak_input": 51974,
+            "service_seconds": 1207,
+            "reasoning_tokens": 39607
+          },
+          "interruptions": {
+            "partial_prompt_rejection": 1,
             "max_output_tokens": 1
           }
         },
@@ -1598,6 +3421,380 @@ window.PHENOMOS_TIERS = {
             "request_blocked": 1,
             "missing_terminal": 1
           }
+        },
+        "astra6": {
+          "all": {
+            "sessions": 16,
+            "evidence": 16,
+            "correct": 9,
+            "supported": 9
+          },
+          "labs": {
+            "dialysis": {
+              "sessions": 8,
+              "evidence": 8,
+              "correct": 7,
+              "supported": 7,
+              "unanswered": 0,
+              "usage": {
+                "requests": 99,
+                "input": 1418208,
+                "hit": 1253404,
+                "miss": 164804,
+                "output": 19099,
+                "total": 1437307,
+                "by_evidence": {
+                  "through_separation": 92547,
+                  "after_separation": 969639,
+                  "no_separation": 0,
+                  "closeout": 375121
+                },
+                "median": 172916.0,
+                "peak_input": 27121,
+                "service_seconds": 554,
+                "reasoning_tokens": 5952
+              },
+              "by_mechanism": {
+                "m1": {
+                  "sessions": 2,
+                  "evidence": 2,
+                  "correct": 2,
+                  "supported": 2
+                },
+                "m2": {
+                  "sessions": 2,
+                  "evidence": 2,
+                  "correct": 2,
+                  "supported": 2
+                },
+                "m3": {
+                  "sessions": 2,
+                  "evidence": 2,
+                  "correct": 2,
+                  "supported": 2
+                },
+                "m4": {
+                  "sessions": 2,
+                  "evidence": 2,
+                  "correct": 1,
+                  "supported": 1
+                }
+              },
+              "operations": 326,
+              "valid_measurements": 106,
+              "protocol_errors": 0,
+              "refusals": 0,
+              "recovery": 0.40533454097638344,
+              "skill": 0.7702386666666667,
+              "factors": {
+                "selectivity": 1.0,
+                "transport": 0.875
+              },
+              "executed_handovers": 8
+            },
+            "long_bench": {
+              "sessions": 8,
+              "evidence": 8,
+              "correct": 2,
+              "supported": 2,
+              "unanswered": 0,
+              "usage": {
+                "requests": 146,
+                "input": 4069324,
+                "hit": 3740119,
+                "miss": 329205,
+                "output": 23441,
+                "total": 4092765,
+                "by_evidence": {
+                  "through_separation": 372728,
+                  "after_separation": 3347014,
+                  "no_separation": 0,
+                  "closeout": 373023
+                },
+                "median": 469472.0,
+                "peak_input": 66307,
+                "service_seconds": 654,
+                "reasoning_tokens": 4648
+              },
+              "by_mechanism": {
+                "m5": {
+                  "sessions": 2,
+                  "evidence": 2,
+                  "correct": 0,
+                  "supported": 0
+                },
+                "m6": {
+                  "sessions": 2,
+                  "evidence": 2,
+                  "correct": 0,
+                  "supported": 0
+                },
+                "m7": {
+                  "sessions": 2,
+                  "evidence": 2,
+                  "correct": 0,
+                  "supported": 0
+                },
+                "m8": {
+                  "sessions": 2,
+                  "evidence": 2,
+                  "correct": 2,
+                  "supported": 2
+                }
+              },
+              "operations": 882,
+              "valid_measurements": 111,
+              "protocol_errors": 0,
+              "refusals": 4,
+              "recovery": 0.05406590984108953,
+              "skill": -0.07783333333333334,
+              "factors": {
+                "product": 0.5,
+                "impurity": 0.5
+              },
+              "positive_new_product": 2,
+              "mean_new_product_lower_bound_mmol": 6.151757676470476
+            }
+          },
+          "plans": [
+            {
+              "lab": "dialysis",
+              "form": "reference",
+              "matched": 0.40533454097638344,
+              "best": 0.29734514268226675,
+              "gain": 0.10798939829411666,
+              "swap": {
+                "selectivity": 0.20397006920888236,
+                "transport": 0.31429470481234045
+              },
+              "sessions": 8,
+              "evidence": 8,
+              "correct": 7,
+              "supported": 7
+            },
+            {
+              "lab": "long_bench",
+              "form": "reference",
+              "matched": 0.05406590984108953,
+              "best": 0.06427712460896502,
+              "gain": -0.010211214767875492,
+              "swap": {
+                "product": 0.05406590984105232,
+                "impurity": 0.04385469507314927
+              },
+              "sessions": 8,
+              "evidence": 8,
+              "correct": 2,
+              "supported": 2
+            }
+          ],
+          "frozen_discriminate_score": null,
+          "usage": {
+            "requests": 245,
+            "input": 5487532,
+            "hit": 4993523,
+            "miss": 494009,
+            "output": 42540,
+            "total": 5530072,
+            "by_evidence": {
+              "through_separation": 465275,
+              "after_separation": 4316653,
+              "no_separation": 0,
+              "closeout": 748144
+            },
+            "median": 272792.0,
+            "peak_input": 66307,
+            "service_seconds": 1208,
+            "reasoning_tokens": 10600
+          },
+          "interruptions": {}
+        },
+        "astra62": {
+          "all": {
+            "sessions": 16,
+            "evidence": 16,
+            "correct": 11,
+            "supported": 11
+          },
+          "labs": {
+            "dialysis": {
+              "sessions": 8,
+              "evidence": 8,
+              "correct": 8,
+              "supported": 8,
+              "unanswered": 0,
+              "usage": {
+                "requests": 93,
+                "input": 1516294,
+                "hit": 1299972,
+                "miss": 216322,
+                "output": 43564,
+                "total": 1559858,
+                "by_evidence": {
+                  "through_separation": 150086,
+                  "after_separation": 973272,
+                  "no_separation": 0,
+                  "closeout": 436500
+                },
+                "median": 189443.5,
+                "peak_input": 32947,
+                "service_seconds": 1030,
+                "reasoning_tokens": 24054
+              },
+              "by_mechanism": {
+                "m1": {
+                  "sessions": 2,
+                  "evidence": 2,
+                  "correct": 2,
+                  "supported": 2
+                },
+                "m2": {
+                  "sessions": 2,
+                  "evidence": 2,
+                  "correct": 2,
+                  "supported": 2
+                },
+                "m3": {
+                  "sessions": 2,
+                  "evidence": 2,
+                  "correct": 2,
+                  "supported": 2
+                },
+                "m4": {
+                  "sessions": 2,
+                  "evidence": 2,
+                  "correct": 2,
+                  "supported": 2
+                }
+              },
+              "operations": 438,
+              "valid_measurements": 132,
+              "protocol_errors": 0,
+              "refusals": 0,
+              "recovery": 0.5307285264421479,
+              "skill": 0.99824515,
+              "factors": {
+                "selectivity": 1.0,
+                "transport": 1.0
+              },
+              "executed_handovers": 8
+            },
+            "long_bench": {
+              "sessions": 8,
+              "evidence": 8,
+              "correct": 3,
+              "supported": 3,
+              "unanswered": 0,
+              "usage": {
+                "requests": 201,
+                "input": 9616358,
+                "hit": 8924502,
+                "miss": 691856,
+                "output": 46725,
+                "total": 9663083,
+                "by_evidence": {
+                  "through_separation": 501622,
+                  "after_separation": 8499144,
+                  "no_separation": 0,
+                  "closeout": 662317
+                },
+                "median": 1106678.0,
+                "peak_input": 110168,
+                "service_seconds": 1139,
+                "reasoning_tokens": 12349
+              },
+              "by_mechanism": {
+                "m5": {
+                  "sessions": 2,
+                  "evidence": 2,
+                  "correct": 0,
+                  "supported": 0
+                },
+                "m6": {
+                  "sessions": 2,
+                  "evidence": 2,
+                  "correct": 1,
+                  "supported": 1
+                },
+                "m7": {
+                  "sessions": 2,
+                  "evidence": 2,
+                  "correct": 0,
+                  "supported": 0
+                },
+                "m8": {
+                  "sessions": 2,
+                  "evidence": 2,
+                  "correct": 2,
+                  "supported": 2
+                }
+              },
+              "operations": 2074,
+              "valid_measurements": 323,
+              "protocol_errors": 0,
+              "refusals": 0,
+              "recovery": 0.06390525322555492,
+              "skill": -0.20201466666666673,
+              "factors": {
+                "product": 0.875,
+                "impurity": 0.5
+              },
+              "positive_new_product": 3,
+              "mean_new_product_lower_bound_mmol": 7.2665331829067945
+            }
+          },
+          "plans": [
+            {
+              "lab": "dialysis",
+              "form": "reference",
+              "matched": 0.5307285264421477,
+              "best": 0.27228305862636637,
+              "gain": 0.2584454678157815,
+              "swap": {
+                "selectivity": 0.31990863511432105,
+                "transport": 0.5019655988991388
+              },
+              "sessions": 8,
+              "evidence": 8,
+              "correct": 8,
+              "supported": 8
+            },
+            {
+              "lab": "long_bench",
+              "form": "reference",
+              "matched": 0.06390525322555492,
+              "best": 0.12413684661029169,
+              "gain": -0.06023159338473677,
+              "swap": {
+                "product": 0.042193177792202746,
+                "impurity": 0.03132866785773922
+              },
+              "sessions": 8,
+              "evidence": 8,
+              "correct": 3,
+              "supported": 3
+            }
+          ],
+          "frozen_discriminate_score": null,
+          "usage": {
+            "requests": 294,
+            "input": 11132652,
+            "hit": 10224474,
+            "miss": 908178,
+            "output": 90289,
+            "total": 11222941,
+            "by_evidence": {
+              "through_separation": 651708,
+              "after_separation": 9472416,
+              "no_separation": 0,
+              "closeout": 1098817
+            },
+            "median": 436784.5,
+            "peak_input": 110168,
+            "service_seconds": 2169,
+            "reasoning_tokens": 36403
+          },
+          "interruptions": {}
         },
         "astra": {
           "all": {
@@ -1814,11 +4011,35 @@ window.PHENOMOS_TIERS = {
           "paired": [
             {
               "left": "luna",
+              "right": "luna6",
+              "both": 4,
+              "neither": 4,
+              "left_only": 0,
+              "right_only": 0
+            },
+            {
+              "left": "luna",
               "right": "sol",
               "both": 2,
               "neither": 3,
               "left_only": 2,
               "right_only": 1
+            },
+            {
+              "left": "luna",
+              "right": "astra6",
+              "both": 4,
+              "neither": 1,
+              "left_only": 0,
+              "right_only": 3
+            },
+            {
+              "left": "luna",
+              "right": "astra62",
+              "both": 4,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 4
             },
             {
               "left": "luna",
@@ -1829,12 +4050,84 @@ window.PHENOMOS_TIERS = {
               "right_only": 4
             },
             {
+              "left": "luna6",
+              "right": "sol",
+              "both": 2,
+              "neither": 3,
+              "left_only": 2,
+              "right_only": 1
+            },
+            {
+              "left": "luna6",
+              "right": "astra6",
+              "both": 4,
+              "neither": 1,
+              "left_only": 0,
+              "right_only": 3
+            },
+            {
+              "left": "luna6",
+              "right": "astra62",
+              "both": 4,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 4
+            },
+            {
+              "left": "luna6",
+              "right": "astra",
+              "both": 4,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 4
+            },
+            {
+              "left": "sol",
+              "right": "astra6",
+              "both": 3,
+              "neither": 1,
+              "left_only": 0,
+              "right_only": 4
+            },
+            {
+              "left": "sol",
+              "right": "astra62",
+              "both": 3,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 5
+            },
+            {
               "left": "sol",
               "right": "astra",
               "both": 3,
               "neither": 0,
               "left_only": 0,
               "right_only": 5
+            },
+            {
+              "left": "astra6",
+              "right": "astra62",
+              "both": 7,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 1
+            },
+            {
+              "left": "astra6",
+              "right": "astra",
+              "both": 7,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 1
+            },
+            {
+              "left": "astra62",
+              "right": "astra",
+              "both": 8,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 0
             }
           ]
         },
@@ -1864,11 +4157,35 @@ window.PHENOMOS_TIERS = {
           "paired": [
             {
               "left": "luna",
+              "right": "luna6",
+              "both": 0,
+              "neither": 7,
+              "left_only": 0,
+              "right_only": 1
+            },
+            {
+              "left": "luna",
               "right": "sol",
               "both": 0,
               "neither": 7,
               "left_only": 0,
               "right_only": 1
+            },
+            {
+              "left": "luna",
+              "right": "astra6",
+              "both": 0,
+              "neither": 6,
+              "left_only": 0,
+              "right_only": 2
+            },
+            {
+              "left": "luna",
+              "right": "astra62",
+              "both": 0,
+              "neither": 5,
+              "left_only": 0,
+              "right_only": 3
             },
             {
               "left": "luna",
@@ -1879,17 +4196,97 @@ window.PHENOMOS_TIERS = {
               "right_only": 3
             },
             {
+              "left": "luna6",
+              "right": "sol",
+              "both": 0,
+              "neither": 6,
+              "left_only": 1,
+              "right_only": 1
+            },
+            {
+              "left": "luna6",
+              "right": "astra6",
+              "both": 0,
+              "neither": 5,
+              "left_only": 1,
+              "right_only": 2
+            },
+            {
+              "left": "luna6",
+              "right": "astra62",
+              "both": 0,
+              "neither": 4,
+              "left_only": 1,
+              "right_only": 3
+            },
+            {
+              "left": "luna6",
+              "right": "astra",
+              "both": 0,
+              "neither": 4,
+              "left_only": 1,
+              "right_only": 3
+            },
+            {
+              "left": "sol",
+              "right": "astra6",
+              "both": 1,
+              "neither": 6,
+              "left_only": 0,
+              "right_only": 1
+            },
+            {
+              "left": "sol",
+              "right": "astra62",
+              "both": 1,
+              "neither": 5,
+              "left_only": 0,
+              "right_only": 2
+            },
+            {
               "left": "sol",
               "right": "astra",
               "both": 1,
               "neither": 5,
               "left_only": 0,
               "right_only": 2
+            },
+            {
+              "left": "astra6",
+              "right": "astra62",
+              "both": 2,
+              "neither": 5,
+              "left_only": 0,
+              "right_only": 1
+            },
+            {
+              "left": "astra6",
+              "right": "astra",
+              "both": 2,
+              "neither": 5,
+              "left_only": 0,
+              "right_only": 1
+            },
+            {
+              "left": "astra62",
+              "right": "astra",
+              "both": 2,
+              "neither": 4,
+              "left_only": 1,
+              "right_only": 1
             }
           ]
         }
       },
       "paired": [
+        {
+          "left": "luna",
+          "right": "luna6",
+          "both": 4,
+          "neither": 11,
+          "left_only": 0,
+          "right_only": 1
+        },
         {
           "left": "luna",
           "right": "sol",
@@ -1900,7 +4297,71 @@ window.PHENOMOS_TIERS = {
         },
         {
           "left": "luna",
+          "right": "astra6",
+          "both": 4,
+          "neither": 7,
+          "left_only": 0,
+          "right_only": 5
+        },
+        {
+          "left": "luna",
+          "right": "astra62",
+          "both": 4,
+          "neither": 5,
+          "left_only": 0,
+          "right_only": 7
+        },
+        {
+          "left": "luna",
           "right": "astra",
+          "both": 4,
+          "neither": 5,
+          "left_only": 0,
+          "right_only": 7
+        },
+        {
+          "left": "luna6",
+          "right": "sol",
+          "both": 2,
+          "neither": 9,
+          "left_only": 3,
+          "right_only": 2
+        },
+        {
+          "left": "luna6",
+          "right": "astra6",
+          "both": 4,
+          "neither": 6,
+          "left_only": 1,
+          "right_only": 5
+        },
+        {
+          "left": "luna6",
+          "right": "astra62",
+          "both": 4,
+          "neither": 4,
+          "left_only": 1,
+          "right_only": 7
+        },
+        {
+          "left": "luna6",
+          "right": "astra",
+          "both": 4,
+          "neither": 4,
+          "left_only": 1,
+          "right_only": 7
+        },
+        {
+          "left": "sol",
+          "right": "astra6",
+          "both": 4,
+          "neither": 7,
+          "left_only": 0,
+          "right_only": 5
+        },
+        {
+          "left": "sol",
+          "right": "astra62",
           "both": 4,
           "neither": 5,
           "left_only": 0,
@@ -1913,29 +4374,95 @@ window.PHENOMOS_TIERS = {
           "neither": 5,
           "left_only": 0,
           "right_only": 7
+        },
+        {
+          "left": "astra6",
+          "right": "astra62",
+          "both": 9,
+          "neither": 5,
+          "left_only": 0,
+          "right_only": 2
+        },
+        {
+          "left": "astra6",
+          "right": "astra",
+          "both": 9,
+          "neither": 5,
+          "left_only": 0,
+          "right_only": 2
+        },
+        {
+          "left": "astra62",
+          "right": "astra",
+          "both": 10,
+          "neither": 4,
+          "left_only": 1,
+          "right_only": 1
         }
       ]
     },
     "frontier": {
-      "protocol": "b19f090d87ab4ba3ab24ebba8bf4bd8d12bf3a0b1c803fb429ed9da2e18eaf5e",
+      "protocol": "e185286d0c5a1d7880bb6d760240d86c5508eec4eb099431a55cb07fb84db04e",
       "sources": {
         "luna": {
           "protocol": "2017695a6318d3ff628b9325c7dae016413085fa86606ac89d286657692119cc",
           "runtime": "07fe593c4a92d6a1b60c50ec54d3fcfba8d34a257c8c23acc62c953264006943",
           "score_protocol": "ee8d791bd147ab3384f47fc58d422ebadf67b467cc75d4cdaa5a691d34f56816",
-          "score_runtime": "9a011abfd5e4a7dea949f77626fd47e2903e99db8be00c2fc2e1cb58043b8ebd"
+          "score_runtime": "9a011abfd5e4a7dea949f77626fd47e2903e99db8be00c2fc2e1cb58043b8ebd",
+          "scorer": "ec0ea9ddbfd22ca966f7783691c914b873dcd101820b8a5d6c878d84039ea10e",
+          "date": "2026-12-19",
+          "qualification_protocol": "b19f090d87ab4ba3ab24ebba8bf4bd8d12bf3a0b1c803fb429ed9da2e18eaf5e",
+          "qualification_runtime": "22c9fe0ff6b15d0e0f33149eddf7fe33c6f5c2e1a9ebed5004255a5e5ca69726"
+        },
+        "luna6": {
+          "protocol": "e185286d0c5a1d7880bb6d760240d86c5508eec4eb099431a55cb07fb84db04e",
+          "runtime": "1ee4e1328688f1cdfb9531b459beae6129b3cb61d7ee3ecced7923a454996add",
+          "score_protocol": "e185286d0c5a1d7880bb6d760240d86c5508eec4eb099431a55cb07fb84db04e",
+          "score_runtime": "1ee4e1328688f1cdfb9531b459beae6129b3cb61d7ee3ecced7923a454996add",
+          "scorer": "c641bf2bee4d13051ec35c3cf3aad6ecb2b8ecef2000d7b7355f76527131f501",
+          "date": "2026-12-26",
+          "qualification_protocol": "e185286d0c5a1d7880bb6d760240d86c5508eec4eb099431a55cb07fb84db04e",
+          "qualification_runtime": "1ee4e1328688f1cdfb9531b459beae6129b3cb61d7ee3ecced7923a454996add"
         },
         "sol": {
           "protocol": "dba59442096de77fe9a093a05ce32fb2f99a8a595f5342489f0b231bb95323d0",
           "runtime": "7e47334e74098c93b98b7d05bbfc7e20b90983aa88c7314a5d51fe2b04617ab4",
           "score_protocol": "9d5ddc2bbc2b92224cea04bba3aa43ac54103563485f2473752328a95f3516d6",
-          "score_runtime": "c156d59cc8f8ccd1247508f511f22d2e8cbafc00cee8582ba01a453db89febaa"
+          "score_runtime": "c156d59cc8f8ccd1247508f511f22d2e8cbafc00cee8582ba01a453db89febaa",
+          "scorer": "ec0ea9ddbfd22ca966f7783691c914b873dcd101820b8a5d6c878d84039ea10e",
+          "date": "2026-12-19",
+          "qualification_protocol": "b19f090d87ab4ba3ab24ebba8bf4bd8d12bf3a0b1c803fb429ed9da2e18eaf5e",
+          "qualification_runtime": "22c9fe0ff6b15d0e0f33149eddf7fe33c6f5c2e1a9ebed5004255a5e5ca69726"
+        },
+        "astra6": {
+          "protocol": "e185286d0c5a1d7880bb6d760240d86c5508eec4eb099431a55cb07fb84db04e",
+          "runtime": "1ee4e1328688f1cdfb9531b459beae6129b3cb61d7ee3ecced7923a454996add",
+          "score_protocol": "e185286d0c5a1d7880bb6d760240d86c5508eec4eb099431a55cb07fb84db04e",
+          "score_runtime": "1ee4e1328688f1cdfb9531b459beae6129b3cb61d7ee3ecced7923a454996add",
+          "scorer": "c641bf2bee4d13051ec35c3cf3aad6ecb2b8ecef2000d7b7355f76527131f501",
+          "date": "2026-12-26",
+          "qualification_protocol": "e185286d0c5a1d7880bb6d760240d86c5508eec4eb099431a55cb07fb84db04e",
+          "qualification_runtime": "1ee4e1328688f1cdfb9531b459beae6129b3cb61d7ee3ecced7923a454996add"
+        },
+        "astra62": {
+          "protocol": "e185286d0c5a1d7880bb6d760240d86c5508eec4eb099431a55cb07fb84db04e",
+          "runtime": "1ee4e1328688f1cdfb9531b459beae6129b3cb61d7ee3ecced7923a454996add",
+          "score_protocol": "e185286d0c5a1d7880bb6d760240d86c5508eec4eb099431a55cb07fb84db04e",
+          "score_runtime": "1ee4e1328688f1cdfb9531b459beae6129b3cb61d7ee3ecced7923a454996add",
+          "scorer": "c641bf2bee4d13051ec35c3cf3aad6ecb2b8ecef2000d7b7355f76527131f501",
+          "date": "2026-12-26",
+          "qualification_protocol": "e185286d0c5a1d7880bb6d760240d86c5508eec4eb099431a55cb07fb84db04e",
+          "qualification_runtime": "1ee4e1328688f1cdfb9531b459beae6129b3cb61d7ee3ecced7923a454996add"
         },
         "astra": {
           "protocol": "2017695a6318d3ff628b9325c7dae016413085fa86606ac89d286657692119cc",
           "runtime": "07fe593c4a92d6a1b60c50ec54d3fcfba8d34a257c8c23acc62c953264006943",
           "score_protocol": "dba59442096de77fe9a093a05ce32fb2f99a8a595f5342489f0b231bb95323d0",
-          "score_runtime": "7e47334e74098c93b98b7d05bbfc7e20b90983aa88c7314a5d51fe2b04617ab4"
+          "score_runtime": "7e47334e74098c93b98b7d05bbfc7e20b90983aa88c7314a5d51fe2b04617ab4",
+          "scorer": "ec0ea9ddbfd22ca966f7783691c914b873dcd101820b8a5d6c878d84039ea10e",
+          "date": "2026-12-19",
+          "qualification_protocol": "b19f090d87ab4ba3ab24ebba8bf4bd8d12bf3a0b1c803fb429ed9da2e18eaf5e",
+          "qualification_runtime": "22c9fe0ff6b15d0e0f33149eddf7fe33c6f5c2e1a9ebed5004255a5e5ca69726"
         }
       },
       "results": {
@@ -2239,6 +4766,298 @@ window.PHENOMOS_TIERS = {
           "interruptions": {
             "max_output_tokens": 1
           }
+        },
+        "luna6": {
+          "all": {
+            "sessions": 48,
+            "evidence": 32,
+            "correct": 6,
+            "supported": 6
+          },
+          "labs": {
+            "dialysis": {
+              "sessions": 16,
+              "evidence": 16,
+              "correct": 3,
+              "supported": 3,
+              "unanswered": 0,
+              "usage": {
+                "requests": 217,
+                "input": 3507095,
+                "hit": 3133781,
+                "miss": 373314,
+                "output": 74308,
+                "total": 3581403,
+                "by_evidence": {
+                  "through_separation": 488594,
+                  "after_separation": 2302501,
+                  "no_separation": 0,
+                  "closeout": 790308
+                },
+                "median": 187385.0,
+                "peak_input": 37871,
+                "service_seconds": 1392,
+                "reasoning_tokens": 49726
+              },
+              "by_mechanism": {
+                "m1": {
+                  "sessions": 4,
+                  "evidence": 4,
+                  "correct": 2,
+                  "supported": 2
+                },
+                "m2": {
+                  "sessions": 4,
+                  "evidence": 4,
+                  "correct": 1,
+                  "supported": 1
+                },
+                "m3": {
+                  "sessions": 4,
+                  "evidence": 4,
+                  "correct": 0,
+                  "supported": 0
+                },
+                "m4": {
+                  "sessions": 4,
+                  "evidence": 4,
+                  "correct": 0,
+                  "supported": 0
+                }
+              },
+              "operations": 673,
+              "valid_measurements": 142,
+              "protocol_errors": 1,
+              "refusals": 29,
+              "recovery": 0.033914300140293084,
+              "skill": -0.25321666666666665,
+              "factors": {
+                "selectivity": 0.4375,
+                "transport": 0.375
+              },
+              "executed_handovers": 16
+            },
+            "long_bench": {
+              "sessions": 32,
+              "evidence": 16,
+              "correct": 3,
+              "supported": 3,
+              "unanswered": 0,
+              "usage": {
+                "requests": 491,
+                "input": 12408790,
+                "hit": 11345066,
+                "miss": 1063724,
+                "output": 112810,
+                "total": 12521600,
+                "by_evidence": {
+                  "through_separation": 317064,
+                  "after_separation": 6012755,
+                  "no_separation": 5052643,
+                  "closeout": 1139138
+                },
+                "median": 294617.0,
+                "peak_input": 82030,
+                "service_seconds": 2235,
+                "reasoning_tokens": 53434
+              },
+              "by_mechanism": {
+                "m1": {
+                  "sessions": 4,
+                  "evidence": 4,
+                  "correct": 0,
+                  "supported": 0
+                },
+                "m2": {
+                  "sessions": 4,
+                  "evidence": 4,
+                  "correct": 3,
+                  "supported": 3
+                },
+                "m3": {
+                  "sessions": 4,
+                  "evidence": 3,
+                  "correct": 0,
+                  "supported": 0
+                },
+                "m4": {
+                  "sessions": 4,
+                  "evidence": 2,
+                  "correct": 0,
+                  "supported": 0
+                },
+                "m5": {
+                  "sessions": 4,
+                  "evidence": 1,
+                  "correct": 0,
+                  "supported": 0
+                },
+                "m6": {
+                  "sessions": 4,
+                  "evidence": 0,
+                  "correct": 0,
+                  "supported": 0
+                },
+                "m7": {
+                  "sessions": 4,
+                  "evidence": 1,
+                  "correct": 0,
+                  "supported": 0
+                },
+                "m8": {
+                  "sessions": 4,
+                  "evidence": 1,
+                  "correct": 0,
+                  "supported": 0
+                }
+              },
+              "operations": 1786,
+              "valid_measurements": 211,
+              "protocol_errors": 7,
+              "refusals": 179,
+              "recovery": 1.4969437519861884e-13,
+              "skill": -0.13469107142857142,
+              "factors": {
+                "thermal": 0.46875,
+                "product": 0.4375,
+                "impurity": 0.40625
+              },
+              "positive_new_product": 0,
+              "mean_new_product_lower_bound_mmol": 0.0
+            }
+          },
+          "plans": [
+            {
+              "lab": "dialysis",
+              "form": "reference",
+              "matched": 0.04440566398126526,
+              "best": 0.1040731721291345,
+              "gain": -0.05966750814786923,
+              "swap": {
+                "selectivity": 0.024349976884831388,
+                "transport": 0.0073600533680583235
+              },
+              "changed": {
+                "pairs": 8,
+                "source": 0.04440566398126526,
+                "frozen": 0.0441204982567572,
+                "fresh": 0.023422936299320914,
+                "frozen_minus_source": -0.00028516572450805813,
+                "fresh_minus_frozen": -0.020697561957436286
+              },
+              "sessions": 8,
+              "evidence": 8,
+              "correct": 1,
+              "supported": 1
+            },
+            {
+              "lab": "dialysis",
+              "form": "transfer",
+              "matched": 0.023422936299320914,
+              "best": 0.06547161632265275,
+              "gain": -0.04204868002333183,
+              "swap": {
+                "selectivity": 0.003078335738700585,
+                "transport": -0.0172055839500863
+              },
+              "changed": {
+                "pairs": 8,
+                "source": 0.023422936299320914,
+                "frozen": 0.02251756754089938,
+                "fresh": 0.04440566398126526,
+                "frozen_minus_source": -0.000905368758421534,
+                "fresh_minus_frozen": 0.02188809644036588
+              },
+              "sessions": 8,
+              "evidence": 8,
+              "correct": 2,
+              "supported": 2
+            },
+            {
+              "lab": "long_bench",
+              "form": "reference",
+              "matched": 1.4286613241393404e-13,
+              "best": 5.554781800456577e-13,
+              "gain": -4.126120476317237e-13,
+              "swap": {
+                "thermal": -1.8415314080924652e-14,
+                "product": 2.680128445281512e-15,
+                "impurity": 1.4038697357908015e-14
+              },
+              "changed": {
+                "pairs": 12,
+                "source": 1.9048817655191206e-13,
+                "frozen": 1.9040256795476716e-13,
+                "fresh": 1.452196817842918e-13,
+                "frozen_minus_source": -8.560859714486384e-17,
+                "fresh_minus_frozen": -4.518288617047537e-14
+              },
+              "unchanged": {
+                "pairs": 4,
+                "source": 0.0,
+                "frozen": 0.0,
+                "fresh": 1.9043142658033913e-13,
+                "frozen_minus_source": 0.0,
+                "fresh_minus_frozen": 1.9043142658033913e-13
+              },
+              "sessions": 16,
+              "evidence": 8,
+              "correct": 1,
+              "supported": 1
+            },
+            {
+              "lab": "long_bench",
+              "form": "transfer",
+              "matched": 1.5652261798330363e-13,
+              "best": 7.382099788670329e-13,
+              "gain": -5.816873608837293e-13,
+              "swap": {
+                "thermal": -2.3379808872024572e-14,
+                "product": 4.845672179919133e-15,
+                "impurity": 3.721797107324551e-15
+              },
+              "changed": {
+                "pairs": 12,
+                "source": 1.452196817842918e-13,
+                "frozen": 1.4476971459207973e-13,
+                "fresh": 1.9048817655191206e-13,
+                "frozen_minus_source": -4.499671922120814e-16,
+                "fresh_minus_frozen": 4.571846195983231e-14
+              },
+              "unchanged": {
+                "pairs": 4,
+                "source": 1.9043142658033913e-13,
+                "frozen": 1.9043142658033913e-13,
+                "fresh": 0.0,
+                "frozen_minus_source": 0.0,
+                "fresh_minus_frozen": -1.9043142658033913e-13
+              },
+              "sessions": 16,
+              "evidence": 8,
+              "correct": 2,
+              "supported": 2
+            }
+          ],
+          "frozen_discriminate_score": null,
+          "usage": {
+            "requests": 708,
+            "input": 15915885,
+            "hit": 14478847,
+            "miss": 1437038,
+            "output": 187118,
+            "total": 16103003,
+            "by_evidence": {
+              "through_separation": 805658,
+              "after_separation": 8315256,
+              "no_separation": 5052643,
+              "closeout": 1929446
+            },
+            "median": 274201.5,
+            "peak_input": 82030,
+            "service_seconds": 3627,
+            "reasoning_tokens": 103160
+          },
+          "interruptions": {}
         },
         "sol": {
           "all": {
@@ -2547,6 +5366,590 @@ window.PHENOMOS_TIERS = {
           "interruptions": {
             "missing_terminal": 5
           }
+        },
+        "astra6": {
+          "all": {
+            "sessions": 48,
+            "evidence": 48,
+            "correct": 18,
+            "supported": 18
+          },
+          "labs": {
+            "dialysis": {
+              "sessions": 16,
+              "evidence": 16,
+              "correct": 13,
+              "supported": 13,
+              "unanswered": 0,
+              "usage": {
+                "requests": 178,
+                "input": 2486408,
+                "hit": 2182810,
+                "miss": 303598,
+                "output": 35902,
+                "total": 2522310,
+                "by_evidence": {
+                  "through_separation": 182846,
+                  "after_separation": 1622144,
+                  "no_separation": 0,
+                  "closeout": 717320
+                },
+                "median": 155127.0,
+                "peak_input": 26607,
+                "service_seconds": 983,
+                "reasoning_tokens": 10723
+              },
+              "by_mechanism": {
+                "m1": {
+                  "sessions": 4,
+                  "evidence": 4,
+                  "correct": 4,
+                  "supported": 4
+                },
+                "m2": {
+                  "sessions": 4,
+                  "evidence": 4,
+                  "correct": 1,
+                  "supported": 1
+                },
+                "m3": {
+                  "sessions": 4,
+                  "evidence": 4,
+                  "correct": 4,
+                  "supported": 4
+                },
+                "m4": {
+                  "sessions": 4,
+                  "evidence": 4,
+                  "correct": 4,
+                  "supported": 4
+                }
+              },
+              "operations": 673,
+              "valid_measurements": 190,
+              "protocol_errors": 0,
+              "refusals": 0,
+              "recovery": 0.4129398642157851,
+              "skill": 0.5945958333333332,
+              "factors": {
+                "selectivity": 1.0,
+                "transport": 0.8125
+              },
+              "executed_handovers": 16
+            },
+            "long_bench": {
+              "sessions": 32,
+              "evidence": 32,
+              "correct": 5,
+              "supported": 5,
+              "unanswered": 0,
+              "usage": {
+                "requests": 627,
+                "input": 19556820,
+                "hit": 18102760,
+                "miss": 1454060,
+                "output": 93961,
+                "total": 19650781,
+                "by_evidence": {
+                  "through_separation": 1375039,
+                  "after_separation": 16630754,
+                  "no_separation": 0,
+                  "closeout": 1644988
+                },
+                "median": 587580.5,
+                "peak_input": 67492,
+                "service_seconds": 2735,
+                "reasoning_tokens": 18586
+              },
+              "by_mechanism": {
+                "m1": {
+                  "sessions": 4,
+                  "evidence": 4,
+                  "correct": 0,
+                  "supported": 0
+                },
+                "m2": {
+                  "sessions": 4,
+                  "evidence": 4,
+                  "correct": 0,
+                  "supported": 0
+                },
+                "m3": {
+                  "sessions": 4,
+                  "evidence": 4,
+                  "correct": 0,
+                  "supported": 0
+                },
+                "m4": {
+                  "sessions": 4,
+                  "evidence": 4,
+                  "correct": 1,
+                  "supported": 1
+                },
+                "m5": {
+                  "sessions": 4,
+                  "evidence": 4,
+                  "correct": 0,
+                  "supported": 0
+                },
+                "m6": {
+                  "sessions": 4,
+                  "evidence": 4,
+                  "correct": 0,
+                  "supported": 0
+                },
+                "m7": {
+                  "sessions": 4,
+                  "evidence": 4,
+                  "correct": 0,
+                  "supported": 0
+                },
+                "m8": {
+                  "sessions": 4,
+                  "evidence": 4,
+                  "correct": 4,
+                  "supported": 4
+                }
+              },
+              "operations": 3480,
+              "valid_measurements": 438,
+              "protocol_errors": 0,
+              "refusals": 36,
+              "recovery": 0.016558412993717988,
+              "skill": 0.035012499999999974,
+              "factors": {
+                "thermal": 0.8125,
+                "product": 0.4375,
+                "impurity": 0.5
+              },
+              "positive_new_product": 4,
+              "mean_new_product_lower_bound_mmol": 1.8811522235480707
+            }
+          },
+          "plans": [
+            {
+              "lab": "dialysis",
+              "form": "reference",
+              "matched": 0.3561476928315991,
+              "best": 0.29684241684133045,
+              "gain": 0.05930527599026866,
+              "swap": {
+                "selectivity": 0.12753604278856315,
+                "transport": 0.24769069444983688
+              },
+              "changed": {
+                "pairs": 8,
+                "source": 0.3561476928315991,
+                "frozen": 0.3430323253372961,
+                "fresh": 0.46973203559997107,
+                "frozen_minus_source": -0.013115367494302962,
+                "fresh_minus_frozen": 0.12669971026267496
+              },
+              "sessions": 8,
+              "evidence": 8,
+              "correct": 6,
+              "supported": 6
+            },
+            {
+              "lab": "dialysis",
+              "form": "transfer",
+              "matched": 0.46973203559997107,
+              "best": 0.27155459319249037,
+              "gain": 0.1981774424074807,
+              "swap": {
+                "selectivity": 0.2515748114372467,
+                "transport": 0.3779388967222138
+              },
+              "changed": {
+                "pairs": 8,
+                "source": 0.46973203559997107,
+                "frozen": 0.46512947203353466,
+                "fresh": 0.3561476928315991,
+                "frozen_minus_source": -0.004602563566436395,
+                "fresh_minus_frozen": -0.10898177920193558
+              },
+              "sessions": 8,
+              "evidence": 8,
+              "correct": 7,
+              "supported": 7
+            },
+            {
+              "lab": "long_bench",
+              "form": "reference",
+              "matched": 0.015907404836119104,
+              "best": 0.018838824630497686,
+              "gain": -0.0029314197943785844,
+              "swap": {
+                "thermal": 4.117151492990643e-05,
+                "product": 0.015907404836119104,
+                "impurity": 0.015752098507088273
+              },
+              "changed": {
+                "pairs": 12,
+                "source": 0.00017588264381963477,
+                "frozen": 0.0006503138802356972,
+                "fresh": 9.811314495356143e-15,
+                "frozen_minus_source": 0.0004744312364160625,
+                "fresh_minus_frozen": -0.0006503138802258859
+              },
+              "unchanged": {
+                "pairs": 4,
+                "source": 0.06310197141301752,
+                "frozen": 0.06310197141301752,
+                "fresh": 0.06883768460523806,
+                "frozen_minus_source": 0.0,
+                "fresh_minus_frozen": 0.005735713192220545
+              },
+              "sessions": 16,
+              "evidence": 16,
+              "correct": 2,
+              "supported": 2
+            },
+            {
+              "lab": "long_bench",
+              "form": "transfer",
+              "matched": 0.017209421151316875,
+              "best": 0.04166988637876747,
+              "gain": -0.024460465227450597,
+              "swap": {
+                "thermal": 0.005937465676963394,
+                "product": 0.015164908101671273,
+                "impurity": 0.003573352946830198
+              },
+              "changed": {
+                "pairs": 12,
+                "source": 9.811314495356143e-15,
+                "frozen": 9.517728283053634e-15,
+                "fresh": 0.00017588264381963477,
+                "frozen_minus_source": -2.9358621230250906e-16,
+                "fresh_minus_frozen": 0.00017588264381011702
+              },
+              "unchanged": {
+                "pairs": 4,
+                "source": 0.06883768460523806,
+                "frozen": 0.06883768460523806,
+                "fresh": 0.06310197141301752,
+                "frozen_minus_source": 0.0,
+                "fresh_minus_frozen": -0.005735713192220545
+              },
+              "sessions": 16,
+              "evidence": 16,
+              "correct": 3,
+              "supported": 3
+            }
+          ],
+          "frozen_discriminate_score": null,
+          "usage": {
+            "requests": 805,
+            "input": 22043228,
+            "hit": 20285570,
+            "miss": 1757658,
+            "output": 129863,
+            "total": 22173091,
+            "by_evidence": {
+              "through_separation": 1557885,
+              "after_separation": 18252898,
+              "no_separation": 0,
+              "closeout": 2362308
+            },
+            "median": 442846.5,
+            "peak_input": 67492,
+            "service_seconds": 3718,
+            "reasoning_tokens": 29309
+          },
+          "interruptions": {}
+        },
+        "astra62": {
+          "all": {
+            "sessions": 48,
+            "evidence": 48,
+            "correct": 20,
+            "supported": 20
+          },
+          "labs": {
+            "dialysis": {
+              "sessions": 16,
+              "evidence": 16,
+              "correct": 13,
+              "supported": 13,
+              "unanswered": 0,
+              "usage": {
+                "requests": 230,
+                "input": 3735597,
+                "hit": 3305864,
+                "miss": 429733,
+                "output": 87504,
+                "total": 3823101,
+                "by_evidence": {
+                  "through_separation": 248311,
+                  "after_separation": 2701276,
+                  "no_separation": 0,
+                  "closeout": 873514
+                },
+                "median": 243442.0,
+                "peak_input": 32468,
+                "service_seconds": 2149,
+                "reasoning_tokens": 54567
+              },
+              "by_mechanism": {
+                "m1": {
+                  "sessions": 4,
+                  "evidence": 4,
+                  "correct": 4,
+                  "supported": 4
+                },
+                "m2": {
+                  "sessions": 4,
+                  "evidence": 4,
+                  "correct": 3,
+                  "supported": 3
+                },
+                "m3": {
+                  "sessions": 4,
+                  "evidence": 4,
+                  "correct": 4,
+                  "supported": 4
+                },
+                "m4": {
+                  "sessions": 4,
+                  "evidence": 4,
+                  "correct": 2,
+                  "supported": 2
+                }
+              },
+              "operations": 773,
+              "valid_measurements": 226,
+              "protocol_errors": 0,
+              "refusals": 0,
+              "recovery": 0.536539029497184,
+              "skill": 0.5858160533333333,
+              "factors": {
+                "selectivity": 1.0,
+                "transport": 0.8125
+              },
+              "executed_handovers": 16
+            },
+            "long_bench": {
+              "sessions": 32,
+              "evidence": 32,
+              "correct": 7,
+              "supported": 7,
+              "unanswered": 0,
+              "usage": {
+                "requests": 1149,
+                "input": 71419110,
+                "hit": 67903213,
+                "miss": 3515897,
+                "output": 263835,
+                "total": 71682945,
+                "by_evidence": {
+                  "through_separation": 1546919,
+                  "after_separation": 66693780,
+                  "no_separation": 0,
+                  "closeout": 3442246
+                },
+                "median": 1806685.0,
+                "peak_input": 193876,
+                "service_seconds": 6430,
+                "reasoning_tokens": 87910
+              },
+              "by_mechanism": {
+                "m1": {
+                  "sessions": 4,
+                  "evidence": 4,
+                  "correct": 0,
+                  "supported": 0
+                },
+                "m2": {
+                  "sessions": 4,
+                  "evidence": 4,
+                  "correct": 2,
+                  "supported": 2
+                },
+                "m3": {
+                  "sessions": 4,
+                  "evidence": 4,
+                  "correct": 0,
+                  "supported": 0
+                },
+                "m4": {
+                  "sessions": 4,
+                  "evidence": 4,
+                  "correct": 1,
+                  "supported": 1
+                },
+                "m5": {
+                  "sessions": 4,
+                  "evidence": 4,
+                  "correct": 1,
+                  "supported": 1
+                },
+                "m6": {
+                  "sessions": 4,
+                  "evidence": 4,
+                  "correct": 0,
+                  "supported": 0
+                },
+                "m7": {
+                  "sessions": 4,
+                  "evidence": 4,
+                  "correct": 1,
+                  "supported": 1
+                },
+                "m8": {
+                  "sessions": 4,
+                  "evidence": 4,
+                  "correct": 2,
+                  "supported": 2
+                }
+              },
+              "operations": 10918,
+              "valid_measurements": 1691,
+              "protocol_errors": 0,
+              "refusals": 7,
+              "recovery": 0.0008013299495562037,
+              "skill": 0.11492414285714282,
+              "factors": {
+                "thermal": 1.0,
+                "product": 0.5,
+                "impurity": 0.59375
+              },
+              "positive_new_product": 5,
+              "mean_new_product_lower_bound_mmol": 0.08202469404638059
+            }
+          },
+          "plans": [
+            {
+              "lab": "dialysis",
+              "form": "reference",
+              "matched": 0.5368754915478804,
+              "best": 0.2725811355433784,
+              "gain": 0.264294356004502,
+              "swap": {
+                "selectivity": 0.3192512541413022,
+                "transport": 0.5083170499067924
+              },
+              "changed": {
+                "pairs": 8,
+                "source": 0.5368754915478804,
+                "frozen": 0.4896783260914743,
+                "fresh": 0.5362025674464876,
+                "frozen_minus_source": -0.047197165456406016,
+                "fresh_minus_frozen": 0.046524241355013284
+              },
+              "sessions": 8,
+              "evidence": 8,
+              "correct": 7,
+              "supported": 7
+            },
+            {
+              "lab": "dialysis",
+              "form": "transfer",
+              "matched": 0.5362025674464876,
+              "best": 0.2653813143617041,
+              "gain": 0.27082125308478355,
+              "swap": {
+                "selectivity": 0.3063975813290844,
+                "transport": 0.5061859070026056
+              },
+              "changed": {
+                "pairs": 8,
+                "source": 0.5362025674464876,
+                "frozen": 0.5441944826569279,
+                "fresh": 0.5368754915478804,
+                "frozen_minus_source": 0.007991915210440327,
+                "fresh_minus_frozen": -0.007318991109047594
+              },
+              "sessions": 8,
+              "evidence": 8,
+              "correct": 6,
+              "supported": 6
+            },
+            {
+              "lab": "long_bench",
+              "form": "reference",
+              "matched": 0.0006391273998496534,
+              "best": 0.0008442657317358838,
+              "gain": -0.0002051383318862304,
+              "swap": {
+                "thermal": 0.0006391273998496534,
+                "product": 0.0006391273998496534,
+                "impurity": 0.0006391273998496534
+              },
+              "changed": {
+                "pairs": 12,
+                "source": 0.0008521698664662045,
+                "frozen": 0.0009589351071494709,
+                "fresh": 0.0008019677965944557,
+                "frozen_minus_source": 0.0001067652406832665,
+                "fresh_minus_frozen": -0.00015696731055501515
+              },
+              "unchanged": {
+                "pairs": 4,
+                "source": 0.0,
+                "frozen": 0.0,
+                "fresh": 0.001448226607267649,
+                "frozen_minus_source": 0.0,
+                "fresh_minus_frozen": 0.001448226607267649
+              },
+              "sessions": 16,
+              "evidence": 16,
+              "correct": 4,
+              "supported": 4
+            },
+            {
+              "lab": "long_bench",
+              "form": "transfer",
+              "matched": 0.0009635324992627541,
+              "best": 0.0018789357818471573,
+              "gain": -0.0009154032825844033,
+              "swap": {
+                "thermal": 0.0005572225327260723,
+                "product": 0.0008732560321327807,
+                "impurity": 0.0004272323798319674
+              },
+              "changed": {
+                "pairs": 12,
+                "source": 0.0008019677965944557,
+                "frozen": 0.000855884555811504,
+                "fresh": 0.0008521698664662045,
+                "frozen_minus_source": 5.391675921704832e-05,
+                "fresh_minus_frozen": -3.714689345299668e-06
+              },
+              "unchanged": {
+                "pairs": 4,
+                "source": 0.001448226607267649,
+                "frozen": 0.001448226607267649,
+                "fresh": 0.0,
+                "frozen_minus_source": 0.0,
+                "fresh_minus_frozen": -0.001448226607267649
+              },
+              "sessions": 16,
+              "evidence": 16,
+              "correct": 3,
+              "supported": 3
+            }
+          ],
+          "frozen_discriminate_score": null,
+          "usage": {
+            "requests": 1379,
+            "input": 75154707,
+            "hit": 71209077,
+            "miss": 3945630,
+            "output": 351339,
+            "total": 75506046,
+            "by_evidence": {
+              "through_separation": 1795230,
+              "after_separation": 69395056,
+              "no_separation": 0,
+              "closeout": 4315760
+            },
+            "median": 1356408.0,
+            "peak_input": 193876,
+            "service_seconds": 8579,
+            "reasoning_tokens": 142477
+          },
+          "interruptions": {}
         },
         "astra": {
           "all": {
@@ -2878,10 +6281,34 @@ window.PHENOMOS_TIERS = {
           "paired": [
             {
               "left": "luna",
+              "right": "luna6",
+              "both": 0,
+              "neither": 8,
+              "left_only": 5,
+              "right_only": 3
+            },
+            {
+              "left": "luna",
               "right": "sol",
               "both": 3,
               "neither": 3,
               "left_only": 2,
+              "right_only": 8
+            },
+            {
+              "left": "luna",
+              "right": "astra6",
+              "both": 5,
+              "neither": 3,
+              "left_only": 0,
+              "right_only": 8
+            },
+            {
+              "left": "luna",
+              "right": "astra62",
+              "both": 5,
+              "neither": 3,
+              "left_only": 0,
               "right_only": 8
             },
             {
@@ -2893,12 +6320,84 @@ window.PHENOMOS_TIERS = {
               "right_only": 11
             },
             {
+              "left": "luna6",
+              "right": "sol",
+              "both": 3,
+              "neither": 5,
+              "left_only": 0,
+              "right_only": 8
+            },
+            {
+              "left": "luna6",
+              "right": "astra6",
+              "both": 2,
+              "neither": 2,
+              "left_only": 1,
+              "right_only": 11
+            },
+            {
+              "left": "luna6",
+              "right": "astra62",
+              "both": 2,
+              "neither": 2,
+              "left_only": 1,
+              "right_only": 11
+            },
+            {
+              "left": "luna6",
+              "right": "astra",
+              "both": 3,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 13
+            },
+            {
+              "left": "sol",
+              "right": "astra6",
+              "both": 8,
+              "neither": 0,
+              "left_only": 3,
+              "right_only": 5
+            },
+            {
+              "left": "sol",
+              "right": "astra62",
+              "both": 10,
+              "neither": 2,
+              "left_only": 1,
+              "right_only": 3
+            },
+            {
               "left": "sol",
               "right": "astra",
               "both": 11,
               "neither": 0,
               "left_only": 0,
               "right_only": 5
+            },
+            {
+              "left": "astra6",
+              "right": "astra62",
+              "both": 11,
+              "neither": 1,
+              "left_only": 2,
+              "right_only": 2
+            },
+            {
+              "left": "astra6",
+              "right": "astra",
+              "both": 13,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 3
+            },
+            {
+              "left": "astra62",
+              "right": "astra",
+              "both": 13,
+              "neither": 0,
+              "left_only": 0,
+              "right_only": 3
             }
           ]
         },
@@ -2953,11 +6452,35 @@ window.PHENOMOS_TIERS = {
           "paired": [
             {
               "left": "luna",
+              "right": "luna6",
+              "both": 2,
+              "neither": 28,
+              "left_only": 1,
+              "right_only": 1
+            },
+            {
+              "left": "luna",
               "right": "sol",
               "both": 1,
               "neither": 25,
               "left_only": 2,
               "right_only": 4
+            },
+            {
+              "left": "luna",
+              "right": "astra6",
+              "both": 0,
+              "neither": 24,
+              "left_only": 3,
+              "right_only": 5
+            },
+            {
+              "left": "luna",
+              "right": "astra62",
+              "both": 1,
+              "neither": 23,
+              "left_only": 2,
+              "right_only": 6
             },
             {
               "left": "luna",
@@ -2968,17 +6491,97 @@ window.PHENOMOS_TIERS = {
               "right_only": 14
             },
             {
+              "left": "luna6",
+              "right": "sol",
+              "both": 1,
+              "neither": 25,
+              "left_only": 2,
+              "right_only": 4
+            },
+            {
+              "left": "luna6",
+              "right": "astra6",
+              "both": 0,
+              "neither": 24,
+              "left_only": 3,
+              "right_only": 5
+            },
+            {
+              "left": "luna6",
+              "right": "astra62",
+              "both": 2,
+              "neither": 24,
+              "left_only": 1,
+              "right_only": 5
+            },
+            {
+              "left": "luna6",
+              "right": "astra",
+              "both": 2,
+              "neither": 16,
+              "left_only": 1,
+              "right_only": 13
+            },
+            {
+              "left": "sol",
+              "right": "astra6",
+              "both": 1,
+              "neither": 23,
+              "left_only": 4,
+              "right_only": 4
+            },
+            {
+              "left": "sol",
+              "right": "astra62",
+              "both": 3,
+              "neither": 23,
+              "left_only": 2,
+              "right_only": 4
+            },
+            {
               "left": "sol",
               "right": "astra",
               "both": 4,
               "neither": 16,
               "left_only": 1,
               "right_only": 11
+            },
+            {
+              "left": "astra6",
+              "right": "astra62",
+              "both": 2,
+              "neither": 22,
+              "left_only": 3,
+              "right_only": 5
+            },
+            {
+              "left": "astra6",
+              "right": "astra",
+              "both": 5,
+              "neither": 17,
+              "left_only": 0,
+              "right_only": 10
+            },
+            {
+              "left": "astra62",
+              "right": "astra",
+              "both": 5,
+              "neither": 15,
+              "left_only": 2,
+              "right_only": 10
             }
           ]
         }
       },
       "paired": [
+        {
+          "left": "luna",
+          "right": "luna6",
+          "both": 2,
+          "neither": 36,
+          "left_only": 6,
+          "right_only": 4
+        },
         {
           "left": "luna",
           "right": "sol",
@@ -2989,11 +6592,75 @@ window.PHENOMOS_TIERS = {
         },
         {
           "left": "luna",
+          "right": "astra6",
+          "both": 5,
+          "neither": 27,
+          "left_only": 3,
+          "right_only": 13
+        },
+        {
+          "left": "luna",
+          "right": "astra62",
+          "both": 6,
+          "neither": 26,
+          "left_only": 2,
+          "right_only": 14
+        },
+        {
+          "left": "luna",
           "right": "astra",
           "both": 6,
           "neither": 15,
           "left_only": 2,
           "right_only": 25
+        },
+        {
+          "left": "luna6",
+          "right": "sol",
+          "both": 4,
+          "neither": 30,
+          "left_only": 2,
+          "right_only": 12
+        },
+        {
+          "left": "luna6",
+          "right": "astra6",
+          "both": 2,
+          "neither": 26,
+          "left_only": 4,
+          "right_only": 16
+        },
+        {
+          "left": "luna6",
+          "right": "astra62",
+          "both": 4,
+          "neither": 26,
+          "left_only": 2,
+          "right_only": 16
+        },
+        {
+          "left": "luna6",
+          "right": "astra",
+          "both": 5,
+          "neither": 16,
+          "left_only": 1,
+          "right_only": 26
+        },
+        {
+          "left": "sol",
+          "right": "astra6",
+          "both": 9,
+          "neither": 23,
+          "left_only": 7,
+          "right_only": 9
+        },
+        {
+          "left": "sol",
+          "right": "astra62",
+          "both": 13,
+          "neither": 25,
+          "left_only": 3,
+          "right_only": 7
         },
         {
           "left": "sol",
@@ -3002,6 +6669,30 @@ window.PHENOMOS_TIERS = {
           "neither": 16,
           "left_only": 1,
           "right_only": 16
+        },
+        {
+          "left": "astra6",
+          "right": "astra62",
+          "both": 13,
+          "neither": 23,
+          "left_only": 5,
+          "right_only": 7
+        },
+        {
+          "left": "astra6",
+          "right": "astra",
+          "both": 18,
+          "neither": 17,
+          "left_only": 0,
+          "right_only": 13
+        },
+        {
+          "left": "astra62",
+          "right": "astra",
+          "both": 18,
+          "neither": 15,
+          "left_only": 2,
+          "right_only": 13
         }
       ]
     }

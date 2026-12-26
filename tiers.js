@@ -221,9 +221,8 @@ window.ChemWorldTiers = (() => {
   const detail = (key, heading, content) =>
     `<details id="${key}"><summary>${heading}</summary>${content}</details>`;
   const note = text => `<p class="info">${text}</p>`;
-  const modelHeads = () => models.map(m => m === "flash" ? zh("Flash 预览","Flash preview") : name(m));
-
-  const markName = m => m === "flash" ? "Flash*" : name(m);
+  const markName = m => m === "flash" ? "Flash*" : model(m).replace(/^GPT-([\d.]+) (.+)$/, "$2 $1");
+  const modelHeads = () => models.map(m => m === "flash" ? zh("Flash 预览","Flash preview") : markName(m));
   const fullName = m => model(m) + (m === "flash" ? zh("（预览）"," (preview)") : "");
   const success = r => r.supported / r.sessions;
   const meanTokens = r => r.usage.total / r.sessions;
@@ -249,9 +248,9 @@ window.ChemWorldTiers = (() => {
       const value = delivery ? percent(rate,2) : shortPercent(rate);
       const countText = delivery ? "" : zh(`${r.sessions} 场中 ${r.supported} 场`, `${r.supported} of ${r.sessions} sessions`);
       const hint = [fullName(m),delivery ? heading : zh("有证据且选对","Supported correct"),countText,value].filter(Boolean).join(" · ");
-      return `<div class="column-mark ${m}" data-model="${m}" role="img" aria-label="${hint}" title="${hint}">
-        <div class="column-ink" style="height:${rate * 10000 / ceiling}%"><b>${value}</b></div>
-        <span class="column-caption">${markName(m)}${delivery ? "" : `<small>${times(r.supported)}</small>`}</span>
+      return `<div class="column-mark ${m}" style="--rate:${rate * 10000 / ceiling}%;--share:${rate * 100}%" data-model="${m}" role="img" aria-label="${hint}" title="${hint}">
+        <div class="column-ink"></div><b>${value}</b>
+        <span class="column-caption">${markName(m)}</span>${delivery ? "" : `<small>${times(r.supported)}</small>`}
       </div>`;
     }).join("");
     return `<figure class="column-chart" data-metric="${metric}">
@@ -284,7 +283,7 @@ window.ChemWorldTiers = (() => {
       </div>`;
     }).join("");
     return `<figure class="scatter-chart">
-      <figcaption>${zh("Token 用量与判断成绩","Token usage vs. score")}
+      <figcaption>${zh("Token 用量与判断成绩","Token usage vs. score")}<a class="task-jump" href="#usage-${lab}">${zh("用量明细 ↓","Token details ↓")}</a>
         <small>${zh("纵轴为有证据且选对的比例","Vertical axis · Supported correct (%)")}</small>
       </figcaption>
       <div class="plot-area" data-token-min="${base * 2 ** lo}" data-token-max="${base * 2 ** hi}">${grid(100)}${ticks}${points}</div>
@@ -303,18 +302,31 @@ window.ChemWorldTiers = (() => {
     const occupied = dots.map(({x,y}) => ({x:x-7,y:y-7,w:14,h:14}));
     for (const {x,y,label} of dots) {
       const width = label.offsetWidth, height = label.offsetHeight;
-      const left = x - width - 11, right = x + 11, center = x - width / 2;
-      const mid = y - height / 2, below = y + 11, above = y - height - 11;
-      const centered = Math.max(0,Math.min(center,w-width));
-      const sides = x < w / 2 ? [right,left] : [left,right];
-      const candidates = [
-        ...sides.map(u => [u,mid]),
-        ...[below,above].flatMap(v => [centered,x-4,x-width+4].map(u => [u,v])),
-        ...sides.flatMap(u => [[u,y],[u,y-height]]),
-      ];
-      const [u,v] = candidates.find(([a,b]) => a >= 0 && a+width <= w && b >= -12 && b+height <= h+4 &&
-        occupied.every(o => a+width+3 <= o.x || o.x+o.w+3 <= a || b+height+2 <= o.y || o.y+o.h+2 <= b)
-      ) || [centered,y < h/2 ? below : above];
+      // Search outwards from the point, allowing labels above the 100% line.
+      // A thin connector identifies the point when close ties push text away.
+      const clamp = (v,lo,hi) => Math.max(lo,Math.min(hi,v));
+      const xs = [x+15,x-width-15,x-width/2,x-5,x-width+5,0,w-width];
+      const ys = [y-height/2,y-height-11,y+11,-24,h-height+3];
+      for (const o of occupied) {
+        xs.push(o.x-width-9,o.x+o.w+9);
+        ys.push(o.y-height-4,o.y+o.h+4);
+      }
+      let best = Infinity, u, v, dx, dy;
+      for (const a of xs) for (const b of ys) {
+        if (a < 0 || a+width > w || b < -24 || b+height > h+3) continue;
+        const px = clamp(x,a,a+width)-x, py = clamp(y,b,b+height)-y;
+        const cost = Math.hypot(px,py) + .09 * Math.hypot(a+width/2-x,b+height/2-y);
+        if (cost >= best || occupied.some(o =>
+          a+width+8 > o.x && a < o.x+o.w+8 && b+height+3 > o.y && b < o.y+o.h+3)) continue;
+        [best,u,v,dx,dy] = [cost,a,b,px,py];
+      }
+      // Fall back to the data point's accessible tooltip in a very small plot.
+      label.style.visibility = Number.isFinite(best) ? "" : "hidden";
+      if (!Number.isFinite(best)) continue;
+      const line = label.parentElement.style;
+      const length = Math.hypot(dx,dy);
+      line.setProperty("--line", (length > 14 ? length-2 : 0) + "px");
+      line.setProperty("--angle", Math.atan2(dy,dx) + "rad");
       label.style.left = (u-x) + "px";
       label.style.top = (v-y) + "px";
       occupied.push({x:u,y:v,w:width,h:height});
@@ -327,11 +339,11 @@ window.ChemWorldTiers = (() => {
 
   function identification(lab) {
     const heads = [modelHead(),title("evidence"),title("correct"),title("supported"),
-      zh("每场平均 token", "Tokens per session")];
+      zh("每场平均 token", "Tokens per session"), zh("任务总 token", "Total tokens")];
     const rows = models.map(m => {
       const r = score(lab,m);
       return [label(m), times(r.evidence), times(r.correct), `<span class="joint">${times(r.supported)} ${ncell(shortPercent(success(r)))}</span>`,
-        num(Math.round(r.usage.total / r.sessions))];
+        num(Math.round(meanTokens(r))), num(r.usage.total)];
     });
     return box(heads, rows, title(lab) + " · " + perModel(count(lab)), "identification");
   }
@@ -403,7 +415,7 @@ window.ChemWorldTiers = (() => {
       (hasPlans() ? zh("Brier 技能分衡量概率预测，完全正确为 1，均匀猜测为 0。", " Brier skill scores perfect forecasts at 1 and uniform guesses at 0.") : ""));
     body += box(heads,rows,title(lab) + " · " + heading);
     const pairs = tasks()[lab].paired.map(p => [
-      name(p.left) + " · " + name(p.right), times(p.both),times(p.left_only),times(p.right_only),times(p.neither),
+      markName(p.left) + " · " + markName(p.right), times(p.both),times(p.left_only),times(p.right_only),times(p.neither),
     ]);
     const pairTitle = zh("相同条件下的模型配对", "Matched model pairs");
     body += `<h4>${pairTitle}</h4>` + note(zh(
@@ -509,7 +521,7 @@ window.ChemWorldTiers = (() => {
     body += `<h4>${phasesHeading}</h4>` + box(heads,phaseRows,phasesHeading,"meters");
     body += note(zh("首次区分全部备选的整批操作计入第一阶段。各阶段用量都按本任务的全部场次计算，分项取整可能产生尾差。",
       "The first phase includes the entire batch that distinguished all alternatives. All phases use the full task sample. Rounding can affect sums."));
-    body += box([zh("统计量","Statistic"),...modelHeads()],stats,title(lab) + " · " + zh("用量分布","Usage distribution"));
+    body += box([zh("统计量","Statistic"),...modelHeads()],stats,title(lab) + " · " + zh("用量分布","Usage distribution"),"meters");
     if (extra.length) {
       const heading = zh("中断产生的额外用量","Additional usage from interruptions");
       body += `<h4>${heading}</h4>` + box([modelHead(),zh("有回执","Metered"),zh("输入","Input"),
@@ -567,8 +579,8 @@ window.ChemWorldTiers = (() => {
     const explanation = zh(
       "测到能区分所有备选机理的读数，且最终选对，才计入判断成绩。散点越靠左上，表示每场用的 token 越少、判断成绩越高。",
       "A choice counts when the readings distinguish every alternative and the answer is correct. Points toward the upper left combine higher scores with fewer tokens per session.");
-    const protocol = zh(`订阅模型使用 ${data.condition.effort} 推理。`,`Subscription models use ${data.condition.effort} reasoning. `) +
-      (data.preview ? zh("* Flash 为关闭思考的预览成绩。","* Flash used the preview protocol with thinking off.") : "");
+    const protocol = zh(`${official.length} 款订阅模型均使用 ${data.condition.effort} 推理。`,`${official.length} subscription models used ${data.condition.effort} reasoning. `) +
+      (data.preview ? zh("* Flash 使用预览协议，关闭思考，仅供参考。","* Flash ran with thinking off under a separate preview protocol.") : "");
     chartResize?.disconnect();
     id("leaderboard").innerHTML = `<div class="sec-head"><div><h2>${heading}</h2>
       <p>${explanation}</p><div class="chart-key">${models.map(label).join("")}</div>
@@ -618,7 +630,8 @@ window.ChemWorldTiers = (() => {
                      "reasoning_tokens","service_seconds",
                      ...phases.map(k => k + "_tokens"),
                      "interrupted_input","interrupted_output","interrupted_unmetered",
-                     "collection_protocol","score_protocol","collection_runtime","score_runtime"]];
+                     "collection_protocol","score_protocol","collection_runtime","score_runtime",
+                     "scorer","snapshot_date","qualification_protocol","qualification_runtime"]];
       for (const t of Object.keys(payload.tiers)) for (const m of models) {
         const edition = m === "flash" ? data.preview.tiers[t].edition : data.condition.edition;
         const modelId = m === "flash" ? data.preview.model : data.models[m];
@@ -633,7 +646,9 @@ window.ChemWorldTiers = (() => {
                      u.reasoning_tokens,u.service_seconds,
                      ...phases.map(k => u.by_evidence[k]),
                      extra?.input,extra?.output,extra?.unknown,source.protocol,source.score_protocol,
-                     source.runtime,source.score_runtime]);
+                     source.runtime,source.score_runtime,source.scorer ?? data.condition.scorer,
+                     source.date ?? (m === "flash" ? "" : data.date),
+                     source.qualification_protocol,source.qualification_runtime]);
         }
       }
       text = rows.map(row => row.join(",")).join("\r\n") + "\r\n";
@@ -672,26 +687,39 @@ window.ChemWorldTiers = (() => {
 
     const interruptNames = {
       max_output_tokens:zh("输出截断","truncated"),
+      partial_prompt_rejection:zh("部分请求被拒","partial prompt rejection"),
       missing_terminal:zh("断流","dropped streams"), request_blocked:zh("服务端拒绝","blocked"),
     };
     const interruptions = official.flatMap(m => Object.entries(result(m).interruptions)
-      .map(([k,n]) => zh(`${name(m)} ${interruptNames[k]} ${n} 次`,`${name(m)} · ${n} ${interruptNames[k]}`)));
+      .map(([k,n]) => zh(`${markName(m)} ${interruptNames[k]} ${n} 次`,`${markName(m)} · ${n} ${interruptNames[k]}`)));
     const current = data.tiers[t];
-    const ids = [
-      [zh("验收内核","Qualification runtime"),meta.runtime],
-      [zh("评分器","Scorer"),meta.scorer],
-      [zh("验收协议","Qualification protocol"),current.protocol],
-    ];
+    const ids = [];
+    const batches = new Map();
     for (const m of official) {
-      const s = current.sources[m];
-      ids.push([name(m) + zh(" 采集内核"," collection runtime"),s.runtime],
-        [name(m) + zh(" 计分内核"," scoring runtime"),s.score_runtime],
-        [name(m) + zh(" 采集协议"," collection protocol"),s.protocol],
-        [name(m) + zh(" 计分协议"," scoring protocol"),s.score_protocol]);
+      const s = current.sources[m], date = s.date ?? data.date;
+      if (!batches.has(date)) batches.set(date,[]);
+      batches.get(date).push(m);
+    }
+    for (const [date, batch] of batches) {
+      const s = current.sources[batch[0]];
+      ids.push([date,batch.map(markName).join(" · ")],
+        [zh("验收内核","Qualification runtime"),s.qualification_runtime ?? meta.runtime],
+        [zh("验收协议","Qualification protocol"),s.qualification_protocol ?? current.protocol],
+        [zh("评分器","Scorer"),s.scorer ?? meta.scorer]);
+      for (const m of batch) {
+        const source = current.sources[m];
+        ids.push([markName(m) + zh(" 采集内核"," collection runtime"),source.runtime],
+          [markName(m) + zh(" 计分内核"," scoring runtime"),source.score_runtime],
+          [markName(m) + zh(" 采集协议"," collection protocol"),source.protocol],
+          [markName(m) + zh(" 计分协议"," scoring protocol"),source.score_protocol]);
+      }
     }
     const notes = [zh(
       `每个条件开启独立对话，模型只接收公开协议消息，不开放工具。订阅组使用 ${meta.effort} 推理，每项任务覆盖全部登记条件。`,
       `Each session is independent and tool-free. The researcher receives only public messages. Subscription runs use ${meta.effort} reasoning. Each task covers all registered conditions.`)];
+    if (batches.size > 1) notes.push(zh(
+      "两批成绩保留各自的评分器版本。配对逐场核对任务、机理、物性和随机种子，预览组不参与配对。",
+      "Each batch retains its original scorer. Pairs match on task, mechanism, physical setting and seed. The preview is excluded from pairs."));
     if (interruptions.length) notes.push(zh(
       `中断后按原种子重开。${interruptions.join("，")}。`,
       `Interrupted sessions restarted with the original seed. ${interruptions.join(", ")}.`));
@@ -822,7 +850,11 @@ window.ChemWorldTiers = (() => {
       const control = event.target.closest("button, .task-result .task-jump");
       if (!control) return;
       // Open before the browser scrolls, including repeat clicks on the same hash.
-      if (control.hash) id(control.hash.slice(1)).open = true;
+      if (control.hash) {
+        const target = id(control.hash.slice(1));
+        target.closest(".task-data").open = true;
+        target.open = true;
+      }
       if (control.dataset.export) return exportData(control.dataset.export);
       if (control.dataset.field) changeControl(control,control.dataset.option);
     });
